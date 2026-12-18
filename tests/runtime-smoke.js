@@ -5,15 +5,17 @@ const path = require('node:path');
 const vm = require('node:vm');
 
 const html = fs.readFileSync(path.join(__dirname, '..', 'index.html'), 'utf8');
-const match = html.match(/<script>([\\s\\S]*?)<\\/script>/);
-assert.ok(match, 'inline application script exists');
-new Function(match[1]);
+const scriptStart = html.indexOf('<script>') + '<script>'.length;
+const scriptEnd = html.indexOf('</script>', scriptStart);
+assert.ok(scriptStart >= 8 && scriptEnd > scriptStart, 'inline application script exists');
+const script = html.slice(scriptStart, scriptEnd);
+new Function(script);
 console.log('PASS: complete inline application JavaScript parses');
 
-const storageStart = match[1].indexOf('const PREFS_VERSION=2;');
-const storageEnd = match[1].indexOf('function savePrefs()', storageStart);
+const storageStart = script.indexOf('const PREFS_VERSION=2;');
+const storageEnd = script.indexOf('function savePrefs()', storageStart);
 assert.ok(storageStart >= 0 && storageEnd > storageStart, 'storage migration functions found');
-const storageCode = match[1].slice(storageStart, storageEnd) + '\\nglobalThis.storageApi={prefs,loadHistory};';
+const storageCode = script.slice(storageStart, storageEnd) + "\\nglobalThis.storageApi={prefs,loadHistory};";
 
 function storageCase(seed) {
   const values = new Map(Object.entries(seed || {}));
@@ -61,10 +63,10 @@ function storageCase(seed) {
   console.log('PASS: valid legacy history survives while malformed buckets are discarded');
 }
 {
-  const start=match[1].indexOf('function draw(){');
-  const end=match[1].indexOf('function animateGlobe()',start);
+  const start=script.indexOf('function draw(){');
+  const end=script.indexOf('function animateGlobe()',start);
   assert.ok(start>=0&&end>start,'globe draw wrapper exists');
-  const drawCode=match[1].slice(start,end)+'\\nglobalThis.draw=draw;';
+  const drawCode=script.slice(start,end)+'\\nglobalThis.draw=draw;';
   const fallback={hidden:true}, canvas={style:{visibility:'visible'}};
   let message='';
   const context={$:id=>id==='globeFallback'?fallback:canvas,drawUnsafe(){throw new Error('Canvas 2D context unavailable')},reportRuntimeError:(label,error)=>{message=label+': '+error.message},console};
@@ -76,9 +78,8 @@ function storageCase(seed) {
   console.log('PASS: canvas failure reveals static Earth fallback and preserves exact error');
 }
 {
-  const init=match[1].slice(match[1].indexOf('function init(){'));
-  assert.ok(init.indexOf("setInterval(()=>safeRun('metrics timer',stats),1000)") < init.indexOf("safeRun('stream connection',connect)"));
-  assert.ok(init.indexOf("setInterval(()=>safeRun('metrics timer',stats),1000)") < init.indexOf("safeRun('globe initialization',animateGlobe)"));
+  assert.ok(script.indexOf("setInterval(()=>safeRun('metrics timer',stats),1000)") < script.indexOf("safeRun('stream connection',connect)"));
+  assert.ok(script.indexOf("setInterval(()=>safeRun('metrics timer',stats),1000)") < script.indexOf("safeRun('globe initialization',animateGlobe)"));
   console.log('PASS: independent metrics timer is armed before stream/globe/view work');
 }
 console.log('ALL RUNTIME SMOKE TESTS PASSED');
