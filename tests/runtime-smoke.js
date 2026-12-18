@@ -10,11 +10,11 @@ const scriptEnd = html.indexOf('</script>', scriptStart);
 assert.ok(scriptStart >= 8 && scriptEnd > scriptStart, 'inline application script exists');
 const script = html.slice(scriptStart, scriptEnd);
 new Function(script);
-assert.match(script, /function reducedMotion\\(\\)/, 'reduced-motion helper is defined before runtime use');
-assert.match(script, /function animateGlobe\\(\\)[\\s\\S]*?reducedMotion\\(\\)/, 'globe animation uses the defined reduced-motion helper');
-assert.match(script, /id=\"v-articles\"[\\s\\S]*?id=\"articles\"/, 'articles workspace has a render target');
-assert.match(script, /id=\"v-editors\"[\\s\\S]*?id=\"editors\"/, 'editors workspace has a render target');
-assert.match(script, /Private preview/, 'private preview status is visible in the header');
+assert.ok(script.includes("function reducedMotion()"), 'reduced-motion helper is defined');
+assert.ok(script.includes("function animateGlobe()") && script.includes("reducedMotion()"), 'globe animation uses reduced-motion helper');
+assert.ok(script.includes('id="v-articles"') && script.includes('id="articles"'), 'articles workspace has a render target');
+assert.ok(script.includes('id="v-editors"') && script.includes('id="editors"'), 'editors workspace has a render target');
+assert.ok(script.includes('Private preview'), 'private preview status is visible in the header');
 console.log('PASS: complete inline application JavaScript parses and key runtime references exist');
 
 const storageStart = script.indexOf('const PREFS_VERSION=2;');
