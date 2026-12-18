@@ -455,7 +455,7 @@ function inPoly(lon,lat,p){let hit=false;for(let i=0,j=p.length-1;i<p.length;j=i
 let landDots=null,globeVisible=true,globeRAF=0,lastFrame=0;
 function drawGlobeUnsafe(){
  const c=$('globe');if(!c)throw new Error('Globe canvas missing');const x=c.getContext('2d');if(!x)throw new Error('Canvas 2D context unavailable');
- const w=c.clientWidth||600,h=c.clientHeight||340,d=Math.min(1.4,devicePixelRatio||1);
+ const w=c.clientWidth||600,h=c.clientHeight||340,d=Math.min(1.2,devicePixelRatio||1);
  if(c.width!==Math.round(w*d)||c.height!==Math.round(h*d)){c.width=Math.round(w*d);c.height=Math.round(h*d)}
  x.setTransform(d,0,0,d,0,0);x.clearRect(0,0,w,h);
  const cx=w/2,cy=h/2,r=Math.min(w*.30,h*.44)*S.zoom,t=S.angle;
@@ -596,7 +596,7 @@ async function loadArticleHistory(wiki,title,zone){
  zone.querySelector('[data-histchips]').onclick=e=>{const b=e.target.closest('[data-hrange]');if(b)run(b.dataset.hrange)};run('daily');
 }
 function drawBars(c,items,col){
- const w=c.clientWidth||520,h=c.clientHeight||220,d=Math.min(2,devicePixelRatio||1),x=c.getContext('2d');
+ const w=c.clientWidth||520,h=c.clientHeight||220,d=Math.min(1.25,devicePixelRatio||1),x=c.getContext('2d');
  c.width=w*d;c.height=h*d;x.setTransform(d,0,0,d,0,0);x.clearRect(0,0,w,h);
  if(!items.length)return;
  const max=Math.max(...items.map(z=>z.value),1),slot=(w-46)/items.length,bw=Math.max(2,slot*.68);
@@ -609,7 +609,7 @@ function drawBars(c,items,col){
  if(items.length>1){const last=items[items.length-1].label;x.fillText(last,w-40-x.measureText(last).width,h-8)}
 }
 function drawLine(c,series){
- const w=c.clientWidth||520,h=c.clientHeight||220,d=Math.min(2,devicePixelRatio||1),x=c.getContext('2d');
+ const w=c.clientWidth||520,h=c.clientHeight||220,d=Math.min(1.25,devicePixelRatio||1),x=c.getContext('2d');
  c.width=w*d;c.height=h*d;x.setTransform(d,0,0,d,0,0);x.clearRect(0,0,w,h);
  const max=Math.max(1,...series.flatMap(s=>s.values));
  x.strokeStyle='#23405a';x.fillStyle='#93aebe';x.font='10px system-ui';
@@ -830,14 +830,13 @@ function init(){
  /* one calm scheduler: counters 1s, feed/rankings only when dirty + visible */
  setInterval(()=>{if(!document.hidden)stats()},1000);
  let lastRender=0;
- (function renderLoop(now){requestAnimationFrame(renderLoop);
-   if(document.hidden||now-lastRender<700)return;lastRender=now;
+ setInterval(()=>{if(document.hidden)return;const now=performance.now();if(now-lastRender<700)return;lastRender=now;
    const live=$('v-live').classList.contains('active');
    if(S.feedDirty&&live&&!S.paused){feed();S.feedDirty=false}
    if(S.rankDirty&&($('v-rank').classList.contains('active')||
        $('v-articles').classList.contains('active')||$('v-editors').classList.contains('active')||
        $('v-globe').classList.contains('active'))){rankings();S.rankDirty=false}
- })(0);
+ },250);
 }
 init();
 
