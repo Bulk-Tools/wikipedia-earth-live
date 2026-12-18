@@ -41,9 +41,10 @@ Open http://127.0.0.1:8080.
     pkg install git python -y
     git clone https://github.com/Bulk-Tools/wikipedia-earth-live.git
     cd wikipedia-earth-live
+    git switch feat/observatory-v1
     python -m http.server 8080
 
-Open http://127.0.0.1:8080 in Chrome. Keep Termux running while using the page. For better battery life, reduce animation intensity or pause the feed.
+The branch switch is needed until pull request #1 is merged. After merge, a fresh clone of main needs no branch switch. Open http://127.0.0.1:8080 in Chrome. Keep Termux running while using the page. For better battery life, reduce animation intensity or pause the feed.
 
 ## Deploy free
 
