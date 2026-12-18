@@ -12,8 +12,8 @@ const script = html.slice(scriptStart, scriptEnd);
 new Function(script);
 assert.ok(script.includes("function reducedMotion()"), 'reduced-motion helper is defined');
 assert.ok(script.includes("function animateGlobe()") && script.includes("reducedMotion()"), 'globe animation uses reduced-motion helper');
-assert.ok(script.includes('id="v-articles"') && script.includes('id="articles"'), 'articles workspace has a render target');
-assert.ok(script.includes('id="v-editors"') && script.includes('id="editors"'), 'editors workspace has a render target');
+assert.ok(html.includes('id="v-articles"') && html.includes('id="articles"'), 'articles workspace has a render target');
+assert.ok(html.includes('id="v-editors"') && html.includes('id="editors"'), 'editors workspace has a render target');
 assert.ok(script.includes('Private preview'), 'private preview status is visible in the header');
 console.log('PASS: complete inline application JavaScript parses and key runtime references exist');
 
