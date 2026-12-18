@@ -21,7 +21,7 @@ This is a static browser application. It connects directly to Wikimedia EventStr
 
 ### Data accuracy and historical rankings
 
-Wikimedia EventStreams is a live feed, not a historical query API. Rankings count events this browser has received during its current session. The history view stores aggregate hourly/daily counts locally, starting when the app is first used. It cannot reconstruct prior events or claim global totals for periods before collection began.
+Wikimedia EventStreams is primarily a live stream; its documentation describes a bounded replay window (roughly 7–31 days depending on stream configuration) when a consumer explicitly requests a start time. This v1 starts at the live edge and does not request replay. Rankings count events this browser has received during its current session. The history view stores aggregate minute/daily counts locally, starting when the app is first used. It cannot reconstruct prior events or claim global totals for periods before collection began.
 
 Reliable shared 7/30-day or all-time rankings require a continuously running collector and persistent database. That is intentionally not part of this no-server static v1.
 
