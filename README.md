@@ -135,3 +135,14 @@ Vercel preview stays private (wikipedia-multiverse); not public until Saud says.
 - Mobile DPR caps: globe 1.2 and charts 1.25. These are performance safeguards, not a promise of 60 FPS.
 
 - Globe activity ripples are aggregated by language edition instead of spawning one ripple per event; the milestone heart-catcher animation is retained and respects reduced-motion preferences.
+
+## Hatnote-inspired stream techniques (18 Dec 2026)
+Original implementation only — no Hatnote code or assets copied. Slim retained
+events (no raw payload), deterministic per-article globe position from a hash of
+edition+title, square-root capped edit size, long-fade (7.2s) pooled rings
+(96) and pooled editor labels (12, 6.5s fade), additions ring bells and
+removals pluck with pitch deepening by edit size, maximum 15 simultaneous
+edit voices, exponentially weighted edits/min (recent edits count most),
+log feed/visual cap of 3/sec (counters still count every log), early
+canary/non-edition/type filtering before queueing, and pooled canvas
+stars/gradients/land dots.
