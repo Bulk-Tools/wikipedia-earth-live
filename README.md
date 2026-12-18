@@ -133,3 +133,5 @@ Vercel preview stays private (wikipedia-multiverse); not public until Saud says.
 - Live feed has a collapsible event-type filter and defaults to grouping rapid consecutive edits to the same article by the same editor. Grouping can be disabled in Settings. Bot and log hiding remain enabled by default.
 - The dirty-render scheduler now uses a throttled timer rather than an idle animation-frame loop; ranking tables are refreshed only while a Rankings, Articles, Editors, or Globe workspace is active.
 - Mobile DPR caps: globe 1.2 and charts 1.25. These are performance safeguards, not a promise of 60 FPS.
+
+- Globe activity ripples are aggregated by language edition instead of spawning one ripple per event; the milestone heart-catcher animation is retained and respects reduced-motion preferences.
