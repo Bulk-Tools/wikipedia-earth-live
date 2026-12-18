@@ -42,6 +42,12 @@ body.light .nav{background:#edf3f4ef}
 .focus .globe{min-height:80vh}
 .focus .orb{height:60vh}
 @media(max-width:580px){.event{grid-template-columns:48px 88px minmax(0,1fr) 48px;gap:6px;padding:10px 8px}.filterToggle{font-size:9px}.filterToggle input{margin:0}.globeHint{top:6px}}
+
+/* Round 7 workspace layout and accessible inspection panel */
+#v-live .globe .orb{height:225px}#v-globe .globe{min-height:72vh}#v-globe .globe .orb{height:min(66vh,680px)}
+.detail{justify-content:flex-end;align-items:stretch;padding:0}.detailbox{width:min(520px,94vw);height:100%;max-height:100vh;border-radius:18px 0 0 18px}
+@media(max-width:580px){.detail{align-items:flex-end;justify-content:center;padding:8px}.detailbox{width:100%;height:auto;max-height:86vh;border-radius:18px 18px 0 0}.nav{overflow-x:auto;overscroll-behavior-x:contain}.moreNavLabel .field{min-height:44px}}
+@media(prefers-reduced-motion:reduce){#v-live .globe .orb,#v-globe .globe .orb{scroll-behavior:auto}}
 </style></head>
 <body><div class="shell" id="shell">
 <header class="top"><div class="brand"><div class="logo" aria-hidden="true">◎</div><div><h1>WIKIPEDIA EARTH</h1><p>Live knowledge observatory</p></div></div><div class="actions"><span class="status" role="status"><i class="dot" id="dot"></i><span id="status">Connecting</span></span><span class="pill" title="Protected Vercel preview; not a public launch">🔒 Private preview</span><button class="btn" id="sound">Sound off</button><button class="btn" id="focus">Focus</button></div></header><button class="btn primary" id="exitFocus" hidden style="position:fixed;right:14px;top:14px;z-index:20">Exit focus · Esc</button>
@@ -84,7 +90,8 @@ function prefs(){let stored=localStorage.getItem(KEY+':prefs'),p=parseStored(KEY
 function savePrefs(){try{localStorage.setItem(KEY+':prefs',JSON.stringify({version:PREFS_VERSION,selected:s.selected,all:s.all,sound:s.sound,ambient:s.ambient,volume:s.volume,motion:s.motion,minimal:s.minimal,light:s.light,hideBots:s.hideBots,hideMinor:s.hideMinor,limit:s.limit,muted:Array.from(s.muted),projects:s.projects,rankWindow:s.rankWindow,hideLogs:s.hideLogs,collapseBursts:s.collapseBursts,showPerf:s.showPerf}))}catch(e){}}
 function saveHistory(){try{localStorage.setItem(KEY+':history',JSON.stringify(s.history))}catch(e){}}
 function esc(v){return String(v==null?'':v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-function fmt(n){return Number(n||0).toLocaleString()}\nfunction reducedMotion(){return !!(s.minimal||(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches))}
+function fmt(n){return Number(n||0).toLocaleString()}
+function reducedMotion(){return !!(s.minimal||(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches))}
 function hash(code){let h=0;for(let i=0;i<code.length;i++)h=(h*31+code.charCodeAt(i))%360;return h}
 function color(code){let p={enwiki:'#75c8bd',dewiki:'#d7b47b',frwiki:'#b6a0e1',eswiki:'#e39b83',jawiki:'#e48ba2',ruwiki:'#8fb8e8',zhwiki:'#d9cf86',arwiki:'#86c7a0',ptwiki:'#81b9d4',itwiki:'#d3a17d',commonswiki:'#a4b8c9',wikidatawiki:'#a5a0df'};return p[code]||'hsl('+hash(code)+' 58% 70%)'}
 function language(code){if(!langs.has(code)){let short=code.replace(/wiki$/,'');let special={'simple':'Simple English','zh_min_nan':'Min Nan Chinese','be_x_old':'Belarusian (Taraškievica)','bat_smg':'Samogitian','roa_rup':'Aromanian'};let tag=short.replace(/_/g,'-').split('-')[0],name=special[short];if(!name){try{name=new Intl.DisplayNames(['en'],{type:'language'}).of(tag)}catch(e){}}if(!name||name.toLowerCase()===tag.toLowerCase()||name.toLowerCase()===short.toLowerCase())name=short.toUpperCase();langs.set(code,{code,name,short})}return langs.get(code)}
