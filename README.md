@@ -12,7 +12,7 @@ This is a static browser application. It connects directly to Wikimedia EventStr
 - Article, contributor, revision/diff, edit summary, timestamp, wiki, bot/minor flags and byte delta where supplied by the event.
 - English default, multiple language editions, all editions, language search and custom wiki codes.
 - Stable per-language colours, animated activity globe and locally synthesized language tones.
-- Opt-in audio, master volume, ambient tones, preview controls and sound throttling.
+- Opt-in audio, master volume, ambient tones, per-language mute, preview controls and sound throttling.
 - Pause/resume display queue, search, event-type filter, bot/minor filters and an edit detail panel.
 - Session rankings for language editions, articles and editors.
 - Local observed-history charts, language counts and byte-change distribution.
@@ -52,8 +52,7 @@ The branch switch is needed until pull request #1 is merged. After merge, a fres
 
 1. Push/merge the project into the repository's main branch.
 2. Open repository Settings → Pages.
-3. Under Build and deployment, select Deploy from a branch.
-4. Select GitHub Actions as the source if the Pages workflow is present, or choose main and /(root) for branch deployment.
+3. Under Build and deployment, select GitHub Actions as the source.
 5. Wait for the deployment. The expected URL is https://bulk-tools.github.io/wikipedia-earth-live/ if Pages is enabled.
 
 Cloudflare Pages and Netlify can also host this as a static site. Use the repository root as the publish directory and no build command.
