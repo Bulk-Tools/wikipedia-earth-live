@@ -109,7 +109,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
  #toast{bottom:92px}.table th,.table td{padding:8px 5px;font-size:11px}.chart{height:190px}
 }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
-</style></head>
+.detail{z-index:40}.view#v-globe #globeCard{width:100%;min-height:calc(100vh - 170px)}.view#v-globe #globeCard .orb{height:68vh;min-height:420px}.view.active{animation-duration:.16s}@media(max-width:650px){.view#v-globe #globeCard .orb{height:55vh;min-height:280px}.detailbox{width:100vw}}[hidden]{display:none!important}</style></head>
 <body><div class="shell">
 <header class="top">
  <div class="brand"><div class="logo" aria-hidden="true">◎</div><div><h1>WIKIPEDIA MULTIVERSE</h1><p>Live knowledge observatory</p></div></div>
@@ -142,7 +142,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
     <div class="metric"><strong id="mNew">0</strong><span>New pages</span></div>
     <div class="metric"><strong id="mBots">0%</strong><span>Bot share</span></div>
    </section>
-   <section class="card pulseCard"><div class="eyebrow">Activity pulse</div>
+   <section class="card pulseCard" id="pulseCard"><div class="eyebrow">Activity pulse</div>
     <div class="line"><span>Edits in last minute</span><b id="pMinute">0</b></div><div class="bar"><i id="pBar"></i></div>
     <div class="line"><span>Watching since</span><b id="pStarted">—</b></div>
     <div class="line"><span>Uptime</span><b id="pUptime">00:00</b></div>
@@ -157,14 +157,13 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
   <button class="btn" id="pauseBtn">⏸ Pause</button></div></div>
  <div class="chips" id="quickLangs" style="margin-bottom:11px"></div>
  <div class="card feed" id="feed"><div class="empty"><span class="spinner"></span>Connecting to Wikimedia's live stream…</div></div>
- <div class="head"><div><h2>Language leaders</h2><p>Live counts, moving like a subscriber race.</p></div><button class="btn" data-goto="rank">Full rankings →</button></div>
- <div class="card pad" id="mini"></div>
+
 </section>
 
 <section class="view" id="v-globe">
  <div class="head"><div><div class="eyebrow">Planetary activity</div><h2>Earth observatory</h2>
  <p>Drag to spin, pinch or scroll to zoom. Ripples are leading language editions — never editor locations.</p></div></div>
- <div id="globeStage"></div>
+ <div id="globeStage"></div><div id="pulseStage"></div>
  <div class="card pad" style="margin-top:12px"><h3 style="margin-top:0">Top editions right now</h3><div id="globeLeaders"></div></div>
 </section>
 
@@ -254,6 +253,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
    <label><input type="checkbox" id="hideBots" checked> Hide bot edits</label>
    <label><input type="checkbox" id="hideLogs" checked> Hide logs & categories</label>
    <label>Visible events <select class="field" id="feedLimit"><option>15</option><option selected>25</option><option>60</option><option>100</option></select></label></div>
+  <div class="card setting"><h3>📈 Performance monitor</h3><label><input type="checkbox" id="showPerf"> Show FPS & long tasks</label><div id="perfPanel" hidden><strong id="fpsValue">Measuring…</strong><p class="sub" id="longTaskValue">Long tasks: 0 · waiting</p><p class="sub">FPS measures the globe canvas loop, not the entire device. Long tasks are main-thread tasks over 50 ms when supported by the browser.</p></div></div>
   <div class="card setting"><h3>💾 Local data</h3><p class="sub">Export or clear locally observed history.</p>
    <div class="tools"><button class="btn" id="exportJson">Export JSON</button><button class="btn" id="exportCsv">Export CSV</button><button class="btn" id="eraseHist">Clear history</button></div></div>
  </div>
@@ -285,7 +285,7 @@ const S={events:[],counts:{},articles:{},editors:{},botBy:{},newBy:{},sizes:[],s
  selected:new Set(['enwiki']),all:true,paused:false,queue:[],source:null,start:Date.now(),lastAt:0,
  sound:false,ambient:false,volume:.18,motion:.65,minimal:false,hideBots:true,hideLogs:true,limit:25,
  muted:new Set(),audio:null,ambientNodes:[],lastSound:0,ripples:[],angle:0,velocity:0,zoom:1,pointers:new Map(),
- range:'1h',rankWindow:'session',rankStart:0,lastRank:{},history:{},lastSave:0,milestone:1000,feedDirty:true,rankDirty:true};
+ range:'1h',rankWindow:'session',rankStart:0,lastRank:{},history:{},lastSave:0,milestone:1000,feedDirty:true,rankDirty:true,recent:[],recentBy:{},showPerf:false,fpsFrames:0,fpsAt:0,longTasks:0};
 try{S.history=JSON.parse(localStorage.getItem('wm:history')||'{}')||{}}catch(e){S.history={}}
 function esc(v){return String(v==null?'':v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function fmt(n){return Number(n||0).toLocaleString('en-US')}
@@ -300,12 +300,12 @@ function base(e){if(e.server_url)return e.server_url.replace(/\/$/,'');const c=(
 function articleUrl(wiki,title){return 'https://'+wiki.replace(/wiki$/,'').replace(/_/g,'-')+'.wikipedia.org/wiki/'+encodeURIComponent(title.replace(/ /g,'_'))}
 function ago(ts){const n=Math.max(0,Math.floor(Date.now()/1000-ts));return n<5?'just now':n<60?n+'s ago':n<3600?Math.floor(n/60)+'m ago':Math.floor(n/3600)+'h ago'}
 function chosen(wiki){return S.all||S.selected.has(wiki)}
-function savePrefs(){try{localStorage.setItem('wm:prefs',JSON.stringify({selected:[...S.selected],all:S.all,sound:S.sound,ambient:S.ambient,volume:S.volume,motion:S.motion,minimal:S.minimal,hideBots:S.hideBots,hideLogs:S.hideLogs,limit:S.limit,muted:[...S.muted]}))}catch(e){}}
+function savePrefs(){try{localStorage.setItem('wm:prefs',JSON.stringify({selected:[...S.selected],all:S.all,sound:S.sound,ambient:S.ambient,volume:S.volume,motion:S.motion,minimal:S.minimal,hideBots:S.hideBots,hideLogs:S.hideLogs,limit:S.limit,muted:[...S.muted],showPerf:S.showPerf}))}catch(e){}}
 function loadPrefs(){try{const p=JSON.parse(localStorage.getItem('wm:prefs')||'null');if(!p){S.all=true;return}
  S.selected=new Set((p.selected||['enwiki']).filter(w=>/^[a-z0-9_-]+wiki$/.test(w)));S.all=!!p.all;S.sound=!!p.sound;S.ambient=!!p.ambient;
  S.volume=Math.min(1,Math.max(0,Number(p.volume)||.18));S.motion=Math.min(1,Math.max(0,Number(p.motion)||.65));S.minimal=!!p.minimal;
  S.hideBots=p.hideBots!==false;S.hideLogs=p.hideLogs!==false;S.limit=Math.min(60,Math.max(10,Number(p.limit)||25));
- S.muted=new Set(p.muted||[])}catch(e){}}
+ S.muted=new Set(p.muted||[]);S.showPerf=!!p.showPerf}catch(e){}}
 function toast(msg){const t=$('toast');t.textContent=msg;t.classList.add('show');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('show'),3000)}
 function reduced(){return S.minimal||matchMedia('(prefers-reduced-motion: reduce)').matches}
 /* ---- live stream: O(1) counters, throttled rendering (performance) ---- */
@@ -315,6 +315,8 @@ function normalize(r){const l=r.length||{};return{key:(r.wiki||'')+'|'+(r.id||''
  delta:(Number(l.new)||0)-(Number(l.old)||0),oldLen:l.old==null?null:Number(l.old),newLen:l.new==null?null:Number(l.new),
  rev:r.revision||{},server_url:r.server_url||''}}
 function record(e){
+ const arrived=Date.now()/1000;S.recent.push({at:arrived,wiki:e.wiki});S.recentBy[e.wiki]=(S.recentBy[e.wiki]||0)+1;
+ const cutoff=arrived-60;while(S.recent.length&&S.recent[0].at<cutoff){const old=S.recent.shift();S.recentBy[old.wiki]=Math.max(0,(S.recentBy[old.wiki]||1)-1)}
  S.total++;S.active.add(e.wiki);S.counts[e.wiki]=(S.counts[e.wiki]||0)+1;
  if(e.bot)S.botBy[e.wiki]=(S.botBy[e.wiki]||0)+1;
  if(e.type==='new')S.newBy[e.wiki]=(S.newBy[e.wiki]||0)+1;
@@ -361,15 +363,10 @@ function connect(){
 function setStatus(mode,msg){$('status').textContent=msg;$('footStatus').textContent=msg;
  $('dot').className='dot '+(mode==='live'?'live':mode==='off'?'off':'')}
 /* ---- counters: computed from aggregates, never rescanning events ---- */
-let lastMinuteCache={at:0,val:0};
 function stats(){
- const codes=selectedCodes();let n=0,bots=0,news=0,active=0;
- for(const k of codes){const c=S.counts[k]||0;n+=c;bots+=S.botBy[k]||0;news+=S.newBy[k]||0;if(c>0)active++}
- if(Date.now()-lastMinuteCache.at>2000){lastMinuteCache.at=Date.now();
-   const cut=Date.now()/1000-60;let m=0;
-   for(let i=S.session.length-1;i>=0;i--){const e=S.session[i];if(e.ts<cut)break;if(chosen(e.wiki))m++}
-   lastMinuteCache.val=m}
- const m=lastMinuteCache.val;
+ const cutoff=Date.now()/1000-60;while(S.recent.length&&S.recent[0].at<cutoff){const old=S.recent.shift();S.recentBy[old.wiki]=Math.max(0,(S.recentBy[old.wiki]||1)-1)}
+ const codes=selectedCodes();let n=0,bots=0,news=0,active=0,m=0;
+ for(const k of codes){const c=S.counts[k]||0;n+=c;bots+=S.botBy[k]||0;news+=S.newBy[k]||0;m+=S.recentBy[k]||0;if(c>0)active++}
  $('mTotal').textContent=fmt(n);$('mRate').textContent=fmt(m);$('mActive').textContent=fmt(active);
  $('mHuman').textContent=n?Math.round((n-bots)/n*100)+'%':'0%';
  $('mBots').textContent=n?Math.round(bots/n*100)+'%':'0%';
@@ -425,7 +422,6 @@ function rankings(){
  const max=items.length?items[0][1]:1;
  $('langRank').innerHTML=langTable(items,max);
  items.forEach(([code],i)=>S.lastRank[code]=i);
- $('mini').innerHTML=langTable(items.slice(0,5),max);
  $('globeLeaders').innerHTML=langTable(items.slice(0,8),max);
  const af=$('rankArticleLang').value;
  const arts=topOf(Object.fromEntries(Object.entries(S.articles).filter(([k])=>!af||k.startsWith(af+'|'))),12);
@@ -490,12 +486,13 @@ function drawGlobe(){
 }
 function animateGlobe(now){
  globeRAF=0;
- if(document.hidden||!globeVisible||reduced()||S.motion===0){drawGlobe();return}
+ if(document.hidden||!globeVisible||reduced()||S.motion===0){if(S.showPerf)$('fpsValue').textContent=document.hidden?'Paused · tab hidden':!globeVisible?'Paused · globe off-screen':'Paused · motion disabled';drawGlobe();return}
  const dt=lastFrame?Math.min(.05,(now-lastFrame)/1000):0;lastFrame=now;
  S.velocity*=Math.exp(-dt*1.6);S.angle+=dt*(.09*S.motion+S.velocity);
+ if(S.showPerf){S.fpsFrames++;if(!S.fpsAt)S.fpsAt=now;if(now-S.fpsAt>=1000){$('fpsValue').textContent=Math.round(S.fpsFrames*1000/(now-S.fpsAt))+' FPS · globe canvas';$('longTaskValue').textContent='Long tasks: '+S.longTasks+' · '+(perfSupported?'over 50 ms':'API unavailable');S.fpsFrames=0;S.fpsAt=now}}
  drawGlobe();globeRAF=requestAnimationFrame(animateGlobe);
 }
-function startGlobe(){drawGlobe();if(!globeRAF&&!reduced()&&S.motion>0)globeRAF=requestAnimationFrame(animateGlobe)}
+function startGlobe(){if(document.hidden||!globeVisible)return;drawGlobe();if(!globeRAF&&!reduced()&&S.motion>0)globeRAF=requestAnimationFrame(animateGlobe)}
 /* ---- sound: per-language gentle tones ---- */
 function audioCtx(){if(!S.audio){const C=window.AudioContext||window.webkitAudioContext;if(C)S.audio=new C()}
  if(S.audio&&S.audio.state==='suspended')S.audio.resume();return S.audio}
@@ -701,9 +698,9 @@ function nav(view,push=true){
  document.querySelectorAll('.view').forEach(v=>v.classList.toggle('active',v.id==='v-'+view));
  document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('active',b.dataset.view===view));
  if(push&&location.hash!=='#'+view)history.pushState({view},'','#'+view);
- const globeCard=$('globeCard');
- if(view==='globe')$('globeStage').appendChild(globeCard);
- else if(view==='live')document.querySelector('#v-live .hero').prepend(globeCard);
+ const globeCard=$('globeCard'),pulseCard=$('pulseCard');
+ if(view==='globe'){$('globeStage').appendChild(globeCard);$('pulseStage').appendChild(pulseCard)}
+ else if(view==='live'){document.querySelector('#v-live .hero').prepend(globeCard);document.querySelector('#v-live .side').appendChild(pulseCard)}
  const soundCard=$('soundSetting');
  if(view==='sound')$('soundStage').appendChild(soundCard);
  else if(view==='settings')document.querySelector('#v-settings .settings').prepend(soundCard);
@@ -740,7 +737,7 @@ function bind(){
     else{S.selected.has(c)?S.selected.delete(c):S.selected.add(c);if(!S.selected.size)S.selected.add('enwiki')}
     savePrefs();S.feedDirty=true;stats();feed();languageView();return}
  });
- $('search').oninput=()=>{S.feedDirty=true};
+ let feedSearchTimer=0;$('search').oninput=()=>{S.feedDirty=true;clearTimeout(feedSearchTimer);feedSearchTimer=setTimeout(()=>{if($('v-live').classList.contains('active')&&!S.paused){feed();S.feedDirty=false}},160)};
  $('typeSel').onchange=feed;
  $('pauseBtn').onclick=()=>{S.paused=!S.paused;
    $('pauseBtn').textContent=S.paused?'▶ Resume':'⏸ Pause';
@@ -756,6 +753,7 @@ function bind(){
  $('minimal').onchange=e=>{S.minimal=e.target.checked;savePrefs();startGlobe()};
  $('hideBots').onchange=e=>{S.hideBots=e.target.checked;savePrefs();feed()};
  $('hideLogs').onchange=e=>{S.hideLogs=e.target.checked;savePrefs();feed()};
+ $('showPerf').onchange=e=>{S.showPerf=e.target.checked;$('perfPanel').hidden=!S.showPerf;if(S.showPerf){$('fpsValue').textContent='Measuring…';$('longTaskValue').textContent='Long tasks: '+S.longTasks+' · '+(perfSupported?'observed':'not supported')}savePrefs()};
  $('feedLimit').onchange=e=>{S.limit=Number(e.target.value);savePrefs();feed()};
  $('rankWindow').onchange=e=>{S.rankWindow=e.target.value;rankings()};
  $('rankArticleLang').onchange=rankings;
@@ -805,15 +803,17 @@ function bind(){
 function download(name,text,type){const a=document.createElement('a');
  a.href=URL.createObjectURL(new Blob([text],{type}));a.download=name;a.click();
  setTimeout(()=>URL.revokeObjectURL(a.href),1500)}
+let perfSupported=false;
 function init(){
  loadPrefs();
+ if('PerformanceObserver'in window){try{const po=new PerformanceObserver(list=>{S.longTasks+=list.getEntries().length;if(S.showPerf)$('longTaskValue').textContent='Long tasks: '+S.longTasks+' · over 50 ms'});po.observe({type:'longtask',buffered:true});perfSupported=true}catch(e){perfSupported=false}}
  $('pStarted').textContent=new Date(S.start).toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'});
  $('soundOn').checked=S.sound;$('ambientOn').checked=S.ambient;
  $('volume').value=Math.round(S.volume*100);$('volText').textContent=Math.round(S.volume*100)+'%';
  $('motion').value=Math.round(S.motion*100);
  $('motionText').textContent=S.motion===0?'Off':S.motion<=.65?'Gentle':'Full';
  $('minimal').checked=S.minimal;$('hideBots').checked=S.hideBots;$('hideLogs').checked=S.hideLogs;
- $('feedLimit').value=String(S.limit);
+ $('feedLimit').value=String(S.limit);$('showPerf').checked=S.showPerf;$('perfPanel').hidden=!S.showPerf;
  fillLangSelects();bind();quickLangs();
  if(S.sound)setSound(true);
  connect();stats();drawGlobe();startGlobe();
