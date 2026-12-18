@@ -357,6 +357,11 @@ const S={events:[],counts:{},articles:{},editors:{},botBy:{},newBy:{},sizes:[],s
 try{S.history=JSON.parse(localStorage.getItem('wm:history')||'{}')||{}}catch(e){S.history={}}
 function esc(v){return String(v==null?'':v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function fmt(n){return Number(n||0).toLocaleString('en-US')}
+function fmtDateTime(v){const d=new Date(v);if(isNaN(d))return '—';
+ /* Always name the timezone: a bare time is ambiguous (UTC vs local). */
+ try{return d.toLocaleString(undefined,{day:'2-digit',month:'2-digit',year:'numeric',
+  hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:false,timeZoneName:'short'})}
+ catch(e){return d.toLocaleString()+' '+Intl.DateTimeFormat().resolvedOptions().timeZone}}
 function hash(s){let h=0;for(let i=0;i<s.length;i++)h=(h*31+s.charCodeAt(i))%360;return h}
 /* Hatnote-inspired techniques, original implementation (no copied code/assets):
    slim events, deterministic article spots, sqrt-capped size, long-fade pooled
@@ -581,21 +586,63 @@ function rankings(){
   eds.map(([k,v],i)=>{const[w,...rest]=k.split('|');return '<tr><td class="rank">'+(i+1)+'</td><td>'+esc(rest.join('|'))+'</td><td>'+esc(language(w).name)+'</td><td class="countCell">'+fmt(v)+'</td></tr>'}).join('')+'</tbody></table>'
   :'<div class="empty">Waiting for edits…</div>';
 }
-const thumbCache=new Map(),thumbPending=new Set();
+const thumbCache=new Map(),thumbPending=new Map();
+try{const saved=JSON.parse(localStorage.getItem('wm:thumbs')||'{}');
+ for(const[k,v]of Object.entries(saved))if(typeof v==='string'&&v)thumbCache.set(k,v)}catch(e){}
+function saveThumbCache(){try{const o={};
+ for(const[k,v]of[...thumbCache].filter(([,v])=>v).slice(-200))o[k]=v;
+ localStorage.setItem('wm:thumbs',JSON.stringify(o))}catch(e){}}
+function thumbImg(url){return '<img class="listThumb" src="'+esc(url)+'" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.outerHTML=\'<span class=listThumb>📄</span>\'">'}
 function thumbSpan(wiki,title){const k=wiki+'|'+title,url=thumbCache.get(k);
- return url?'<img class="listThumb" src="'+esc(url)+'" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.outerHTML=\'<span class=listThumb>📄</span>\'">'
- :'<span class="listThumb" data-thumb="'+esc(k)+'">📄</span>'}
-async function hydrateThumbs(root){if(!root)return;const els=[...root.querySelectorAll('[data-thumb]')];
- const byWiki={};els.forEach(el=>{const k=el.dataset.thumb;if(thumbCache.has(k)||thumbPending.has(k))return;
+ if(url)return thumbImg(url);
+ if(thumbCache.has(k))return '<span class="listThumb">📄</span>'; /* known: no image */
+ return '<span class="listThumb" data-thumb="'+esc(k)+'">📄</span>'}
+async function fetchThumbs(wiki,titles){
+ const short=wiki.replace(/wiki$/,'').replace(/_/g,'-');
+ for(let i=0;i<titles.length;i+=40){
+  const chunk=titles.slice(i,i+40);let done=false;
+  for(let attempt=0;attempt<2&&!done;attempt++){
+   try{const params=new URLSearchParams({origin:'*',format:'json',action:'query',prop:'pageimages',piprop:'thumbnail',pithumbsize:'92',titles:chunk.join('|')});
+    const r=await fetch('https://'+short+'.wikipedia.org/w/api.php?'+params.toString());
+    if(!r.ok)throw new Error('HTTP '+r.status);
+    const d=await r.json(),q=d.query||{},alias={};
+    (q.normalized||[]).forEach(x=>alias[x.from]=x.to);
+    (q.redirects||[]).forEach(x=>alias[x.from]=x.to);
+    const byTitle={};Object.values(q.pages||{}).forEach(pg=>{byTitle[pg.title]=pg.thumbnail?pg.thumbnail.source:null});
+    chunk.forEach(t=>{let canon=t;for(let hop=0;hop<4&&alias[canon];hop++)canon=alias[canon];
+     thumbCache.set(wiki+'|'+t,byTitle[canon]||null)});
+    done=true;
+   }catch(e){if(attempt===0)await new Promise(res=>setTimeout(res,600))}
+  } /* on total failure leave uncached so a later render retries */
+ }
+ saveThumbCache();
+}
+function ensureThumbs(keys){
+ const byWiki={};
+ [...new Set(keys)].forEach(k=>{if(thumbCache.has(k)||thumbPending.has(k))return;
   const i=k.indexOf('|');(byWiki[k.slice(0,i)]=byWiki[k.slice(0,i)]||[]).push(k.slice(i+1))});
- for(const[wiki,titles]of Object.entries(byWiki)){titles.forEach(t=>thumbPending.add(wiki+'|'+t));
-  try{const short=wiki.replace(/wiki$/,'').replace(/_/g,'-');
-   const params=new URLSearchParams({origin:'*',format:'json',action:'query',prop:'pageimages',piprop:'thumbnail',pithumbsize:'92',titles:titles.slice(0,40).join('|')});
-   const r=await fetch('https://'+short+'.wikipedia.org/w/api.php?'+params.toString());const d=await r.json();
-   Object.values((d.query&&d.query.pages)||{}).forEach(pg=>{if(pg.thumbnail)thumbCache.set(wiki+'|'+pg.title,pg.thumbnail.source)});
-  }catch(e){}titles.forEach(t=>thumbPending.delete(wiki+'|'+t))}
- root.querySelectorAll('[data-thumb]').forEach(el=>{const url=thumbCache.get(el.dataset.thumb);
-  if(url)el.outerHTML='<img class="listThumb" src="'+esc(url)+'" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.outerHTML=\'<span class=listThumb>📄</span>\'">'})}
+ for(const[wiki,titles]of Object.entries(byWiki)){
+  const p=fetchThumbs(wiki,titles).finally(()=>titles.forEach(t=>thumbPending.delete(wiki+'|'+t)));
+  titles.forEach(t=>thumbPending.set(wiki+'|'+t,p));
+ }
+ /* Every caller awaits the shared promise for its keys, even if another
+    list (e.g. My collection) started the fetch first — this was the race
+    that left Daily 3 showing 📄 while the collection showed the image. */
+ return Promise.all([...new Set(keys)].map(k=>thumbPending.get(k)||Promise.resolve()));
+}
+async function hydrateThumbs(root){if(!root)return;
+ for(let pass=0;pass<3;pass++){
+  const els=[...root.querySelectorAll('[data-thumb]')];
+  if(!els.length)return;
+  await ensureThumbs(els.map(el=>el.dataset.thumb));
+  let replaced=0;
+  root.querySelectorAll('[data-thumb]').forEach(el=>{const url=thumbCache.get(el.dataset.thumb);
+   if(url){el.outerHTML=thumbImg(url);replaced++}
+   else if(thumbCache.has(el.dataset.thumb)){el.removeAttribute('data-thumb');replaced++}});
+  if(!replaced)return; /* fetch failed twice; next render will retry */
+  /* loop again: the list may have re-rendered while we were fetching */
+ }
+}
 function articleTable(items){
  if(!items.length)return '<div class="empty">Waiting for article edits…</div>';
  const max=items[0][1];
@@ -724,8 +771,15 @@ const MUSIC={
   ['Rain against the window','Public domain',U+'4/41/Rain_against_the_window.ogg','Rain_against_the_window.ogg'],
   ['Rain and thunder','Public domain',U+'4/42/Rain_and_thunder.ogg','Rain_and_thunder.ogg'],
   ['Rain on a veranda','Public domain',U+'7/7c/Rain_on_a_veranda_and_t.ogg','Rain_on_a_veranda_and_t.ogg']]};
-let musicEl=null,musicIdx=0,musicGen=0,musicFailures=0;
-function stopAmbient(){musicGen++;if(musicEl){musicEl.pause();musicEl.removeAttribute('src')}const n=$('musicNow');if(n)n.textContent='Real recordings only — CC0 / public domain, streamed from Wikimedia Commons.'}
+let musicEl=null,musicIdx=0,musicGen=0,musicFailures=0,musicNeedsTap=false,musicCurrent=null;
+function musicNote(icon){const n=$('musicNow');if(!n||!musicCurrent)return;
+ const[title,lic,file,idx,total]=musicCurrent;
+ n.innerHTML=icon+' '+esc(title)+' · '+esc(lic)+' · <a target="_blank" rel="noopener" href="https://commons.wikimedia.org/wiki/File:'+encodeURIComponent(file)+'">source &amp; licence ↗</a> ('+idx+'/'+total+')'}
+function soundNote(){const note=$('soundStateNote');if(!note)return;
+ note.textContent=!S.sound?'Master sound is Off — edit sounds and music stay silent until you turn Sound on at the top.'
+  :musicNeedsTap?'Master sound is On. Your browser needs one tap before audio can start — tap anywhere on the page and the music will begin.'
+  :'Master sound is On. Edit sounds and background music below are live.'}
+function stopAmbient(){musicGen++;musicNeedsTap=false;musicCurrent=null;if(musicEl){musicEl.pause();musicEl.removeAttribute('src')}const n=$('musicNow');if(n)n.textContent='Real recordings only — CC0 / public domain, streamed from Wikimedia Commons.'}
 function playMusic(step){
  const list=MUSIC[S.ambient];if(!list||!list.length||!S.sound){stopAmbient();return}
  musicIdx=((musicIdx+(step||0))%list.length+list.length)%list.length;
@@ -736,18 +790,36 @@ function playMusic(step){
    if(++musicFailures>=list.length){toast('Music could not load — stopped trying');stopAmbient();return}
    toast('Track failed to load — trying next');setTimeout(()=>{if(S.sound)playMusic(1)},700)})}
  musicEl.src=url;musicEl.volume=Math.min(1,S.volume*1.6);
- musicEl.play().then(()=>{if(gen===musicGen)musicFailures=0}).catch(err=>{
+ musicCurrent=[title,lic,file,musicIdx+1,list.length];musicNote('🎵');
+ musicEl.play().then(()=>{if(gen!==musicGen)return;musicFailures=0;musicNeedsTap=false;musicNote('▶');soundNote()}).catch(err=>{
   if(gen!==musicGen||(err&&err.name==='AbortError'))return;
-  if(err&&err.name==='NotAllowedError')toast('Tap Sound on to start music')});
- const n=$('musicNow');if(n)n.innerHTML='▶ '+esc(title)+' · '+esc(lic)+' · <a target="_blank" rel="noopener" href="https://commons.wikimedia.org/wiki/File:'+encodeURIComponent(file)+'">source &amp; licence ↗</a> ('+(musicIdx+1)+'/'+list.length+')';
+  if(err&&err.name==='NotAllowedError'){musicNeedsTap=true;musicNote('⏸ Tap anywhere to start:');soundNote();
+   toast('Sound is On — tap anywhere to start music')}});
 }
 function ambient(){if(!S.sound||!S.ambient||S.ambient==='none'){stopAmbient();return}musicIdx=0;musicFailures=0;playMusic(0)}
 
-function setSound(on){S.sound=on;const b=$('soundBtn');b.textContent=on?'🔊 Sound: On':'🔇 Sound: Off';
+function setSound(on,opts){S.sound=on;const b=$('soundBtn');b.textContent=on?'🔊 Sound: On':'🔇 Sound: Off';
  b.classList.toggle('on',on);b.setAttribute('aria-pressed',String(on));
  b.setAttribute('aria-label',on?'Turn sound off':'Turn sound on');b.title=on?'Turn sound off':'Turn sound on';
- const note=$('soundStateNote');if(note)note.textContent=on?'Master sound is On. Edit sounds and background music below are live.':'Master sound is Off — edit sounds and music stay silent until you turn Sound on at the top.';
- if(on){audioCtx();ambient()}else stopAmbient();savePrefs()}
+ if(on&&opts&&opts.restore){
+  /* Restored preference after reload: browsers block autoplay, so do not
+     even try to play yet. Sound stays honestly On and the first tap
+     anywhere starts the music — no contradictory "Tap Sound on" prompt. */
+  musicNeedsTap=true;
+  const list=MUSIC[S.ambient];
+  if(list&&list.length){musicIdx=((musicIdx%list.length)+list.length)%list.length;
+   const[title,lic,file]=list[musicIdx];musicCurrent=[title,lic,file,musicIdx+1,list.length];
+   musicNote('⏸ Tap anywhere to start:')}
+ }else if(on){musicNeedsTap=false;audioCtx();ambient()}
+ else stopAmbient();
+ soundNote();savePrefs()}
+function resumeAudioOnTap(e){
+ if(!S.sound||!musicNeedsTap)return;
+ if(e.target&&e.target.closest&&e.target.closest('#soundBtn'))return; /* that tap means Off */
+ musicNeedsTap=false;audioCtx();ambient();soundNote();
+}
+document.addEventListener('pointerdown',resumeAudioOnTap,true);
+document.addEventListener('keydown',resumeAudioOnTap,true);
 /* ---- detail panel + real article history (Wikimedia APIs) ---- */
 let detailReturn=null;
 function openDetail(html,eyebrow,title){detailReturn=document.activeElement;
@@ -758,7 +830,7 @@ function inspect(key){
  const e=S.events.find(x=>x.key===key)||S.session.find(x=>x.key===key);if(!e)return;
  openDetail('<dl><dt>Edition</dt><dd><span class="lang"><i class="swatch" style="--c:'+color(e.wiki)+'"></i>'+esc(language(e.wiki).name)+'</span> · '+esc(e.wiki)+'</dd>'+
  '<dt>Editor</dt><dd>'+esc(e.user)+(e.bot?' (bot)':'')+'</dd><dt>Type</dt><dd>'+esc(e.type)+(e.minor?' · minor':'')+'</dd>'+
- '<dt>When</dt><dd>'+new Date(e.ts*1000).toLocaleString()+' ('+ago(e.ts)+')</dd>'+
+ '<dt>When</dt><dd>'+fmtDateTime(e.ts*1000)+' ('+ago(e.ts)+')</dd>'+
  '<dt>Summary</dt><dd>'+esc(e.comment||'No summary')+'</dd>'+
  '<dt>Size change</dt><dd class="'+(e.delta>=0?'pos':'neg')+'">'+(e.delta>0?'+':'')+fmt(e.delta)+' bytes'+(e.oldLen!=null?' ('+fmt(e.oldLen)+' → '+fmt(e.newLen)+')':'')+'</dd>'+
  '<dt>Open</dt><dd><a class="btn primary" target="_blank" rel="noopener" href="'+esc(articleUrl(e.wiki,e.title))+'">Open article ↗</a> '+
@@ -805,7 +877,7 @@ async function loadArticleHistory(wiki,title,zone){
    const editorSeries=rows.map(x=>x[1].editors.size),sizeSeries=rows.map(x=>x[1].size),topEditors=[...editors.entries()].sort((a,b)=>b[1]-a[1]).slice(0,10),peak=rows.reduce((best,row)=>!best||row[1].edits>best[1].edits?row:best,null);
    const views=viewsData&&viewsData.items?viewsData.items:[],totalViews=views.reduce((a,v)=>a+(Number(v.views)||0),0),oldest=revisions[0],newest=revisions[revisions.length-1],truncated=hasMore&&revisions.length>=25000;
    body.innerHTML='<div class="kpis"><div class="kpi"><strong>'+fmt(revisions.length)+(truncated?'+':'')+'</strong><span>'+(truncated?'Revisions fetched (sample)':'Revisions in range')+'</span></div><div class="kpi"><strong>'+fmt(editors.size)+'</strong><span>Distinct editors fetched</span></div><div class="kpi"><strong>'+fmt(totalViews)+'</strong><span>Pageviews in range</span></div><div class="kpi"><strong>'+fmt(newest?newest.size||0:0)+' B</strong><span>Latest fetched page size</span></div></div>'+
-    '<div class="two"><div><p class="sub">Oldest fetched: '+(oldest?new Date(oldest.timestamp).toLocaleString():'—')+'</p><p class="sub">Newest fetched: '+(newest?new Date(newest.timestamp).toLocaleString():'—')+'</p></div><div><p class="sub">Peak period: '+(peak?esc(peak[0])+' · '+fmt(peak[1].edits)+' edits':'—')+'</p><p class="sub">Top editor: '+(topEditors[0]?esc(topEditors[0][0])+' · '+fmt(topEditors[0][1]):'—')+'</p></div></div>'+
+    '<div class="two"><div><p class="sub">Oldest fetched: '+(oldest?fmtDateTime(oldest.timestamp):'—')+'</p><p class="sub">Newest fetched: '+(newest?fmtDateTime(newest.timestamp):'—')+'</p></div><div><p class="sub">Peak period: '+(peak?esc(peak[0])+' · '+fmt(peak[1].edits)+' edits':'—')+'</p><p class="sub">Top editor: '+(topEditors[0]?esc(topEditors[0][0])+' · '+fmt(topEditors[0][1]):'—')+'</p></div></div>'+
     '<h3>Edits over time</h3><canvas class="chart" data-edits-chart></canvas><h3>Cumulative revisions</h3><canvas class="chart" data-cumulative-chart></canvas><h3>Distinct editors over time</h3><canvas class="chart" data-editors-chart></canvas><h3>Page size growth · bytes</h3><canvas class="chart" data-size-chart></canvas>'+
     (views.length?'<h3>Pageviews ('+gran+')</h3><canvas class="chart" data-pvchart></canvas>':'<p class="sub">Pageview data unavailable for this period or article. This does not affect revision history.</p>')+
     '<h3>Top editors in fetched revisions</h3>'+(topEditors.length?'<table class="table"><thead><tr><th>Editor</th><th>Revisions</th></tr></thead><tbody>'+topEditors.map(x=>'<tr><td>'+esc(x[0])+'</td><td>'+fmt(x[1])+'</td></tr>').join('')+'</tbody></table>':'<div class="empty">No editor names supplied.</div>')+
@@ -980,8 +1052,8 @@ function openArticle(wiki,title){
 
 /* ---- home: most edited articles by period (real Wikimedia APIs) ---- */
 const topCache=new Map();
-try{const saved=JSON.parse(localStorage.getItem('wm:top')||'{}');for(const[k,v]of Object.entries(saved))topCache.set(k,v)}catch(e){}
-function saveTopCache(){try{const o={};for(const[k,v]of[...topCache].slice(-12))o[k]=v;localStorage.setItem('wm:top',JSON.stringify(o))}catch(e){}}
+try{const saved=JSON.parse(localStorage.getItem('wm:top:v2')||'{}');for(const[k,v]of Object.entries(saved))topCache.set(k,v)}catch(e){}
+function saveTopCache(){try{const o={};for(const[k,v]of[...topCache].slice(-12))o[k]=v;localStorage.setItem('wm:top:v2',JSON.stringify(o))}catch(e){}}
 let topRequest=0;
 async function loadTop(){
  const wiki=$('homeLang').value||'enwiki',period=S.topPeriod,short=wiki.replace(/wiki$/,'').replace(/_/g,'-');
@@ -1025,7 +1097,7 @@ async function loadTop(){
    const label=period==='today'?'today':period==='month'?'this month':'this year';
    noteText=complete
     ?'Complete count: all '+fmt(sampled)+' human article edits '+label+' in '+language(wiki).name+' Wikipedia. Tap for history.'
-    :'Sampled count: latest '+fmt(sampled)+' human article edits in '+language(wiki).name+' Wikipedia (back to '+(oldest?new Date(oldest).toLocaleString():'—')+'). Full '+label+' total is too large to count in-browser, so this is not the whole period. Tap for history.';
+    :'Sampled count: latest '+fmt(sampled)+' human article edits in '+language(wiki).name+' Wikipedia (back to '+(oldest?fmtDateTime(oldest):'—')+', your local time). Full '+label+' total is too large to count in-browser, so this is not the whole period. Tap for history.';
   }
   if(req!==topRequest)return;
   const html=articleTable(items);
@@ -1218,7 +1290,7 @@ function init(){
  $('minimal').checked=S.minimal;$('motion').disabled=S.minimal;if(S.minimal)$('motionText').textContent='Minimal (slider off)';$('hideBots').checked=S.hideBots;$('hideLogs').checked=S.hideLogs;
  $('feedLimit').value=String(S.limit);$('showPerf').checked=S.showPerf;$('perfPanel').hidden=!S.showPerf;
  fillLangSelects();bind();quickLangs();
- setSound(!!S.sound);
+ setSound(!!S.sound,{restore:true});
  connect();stats();drawGlobe();startGlobe();
  const startView=location.hash.slice(1);
  if(startView&&$('v-'+startView))nav(startView,false);
