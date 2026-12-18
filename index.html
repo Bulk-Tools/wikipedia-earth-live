@@ -197,8 +197,9 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
  <div class="head"><div><div class="eyebrow">Observed history</div><h2>Activity over time</h2>
  <p>What this browser has observed, saved locally. For an article's true long history, use Articles → Explore history.</p></div>
  <div class="chips" id="ranges">
-  <button class="chip on" data-range="1h">1 hour</button><button class="chip" data-range="24h">24 hours</button>
-  <button class="chip" data-range="7d">7 days</button><button class="chip" data-range="30d">30 days</button></div></div>
+  <button class="chip on" data-range="1h">1 hour</button><button class="chip" data-range="24h">24 hours</button><button class="chip" data-range="7d">7 days</button><button class="chip" data-range="30d">30 days</button>
+  <button class="chip" data-range="daily">Daily</button><button class="chip" data-range="monthly">Monthly</button><button class="chip" data-range="yearly">Yearly</button><button class="chip" data-range="3y">3 years</button><button class="chip" data-range="5y">5 years</button><button class="chip" data-range="all">All time</button></div></div>
+ <p class="sub">Language history is locally observed only. Longer ranges show only data this browser has collected; they do not reconstruct global history from before this observatory was running.</p>
  <div class="card pad">
   <div class="tools"><label class="sub">Language <select class="field" id="histLang"></select></label>
   <label class="sub">Compare <select class="field" id="histCompare"></select></label></div>
@@ -650,27 +651,28 @@ function fillHistSelectors(){
 }
 function historyView(){
  fillHistSelectors();
- const dur={'1h':3600,'24h':86400,'7d':604800,'30d':2592000}[S.range];
- const step=S.range==='1h'?60:S.range==='24h'?3600:86400;
- const now=Math.floor(Date.now()/1000),count=Math.min(90,Math.ceil(dur/step));
- const code=$('histLang').value||'enwiki',cmp=$('histCompare').value;
- const vals=new Array(count).fill(0),vals2=new Array(count).fill(0);
- for(const[k,row]of Object.entries(S.history)){
-   const ts=Number(k);if(!Number.isFinite(ts))continue;
-   const idx=count-1-Math.floor((now-ts)/step);
-   if(idx<0||idx>=count)continue;
-   vals[idx]+=row[code]||0;if(cmp)vals2[idx]+=row[cmp]||0;
- }
- $('chartTitle').textContent=language(code).name+' · observed edits · '+S.range;
+ const now=new Date(),nowSec=Math.floor(now.getTime()/1000);let start=new Date(now),bucket='minute',label=S.range;
+ if(S.range==='1h')start.setHours(start.getHours()-1);
+ else if(S.range==='24h'){start.setDate(start.getDate()-1);bucket='hour'}
+ else if(S.range==='7d'){start.setDate(start.getDate()-7);bucket='day'}
+ else if(S.range==='30d'||S.range==='daily'){start.setDate(start.getDate()-30);bucket='day'}
+ else if(S.range==='monthly'){start.setMonth(start.getMonth()-12);bucket='month'}
+ else if(S.range==='yearly'){start.setFullYear(start.getFullYear()-5);bucket='year'}
+ else if(S.range==='3y'){start.setFullYear(start.getFullYear()-3);bucket='month'}
+ else if(S.range==='5y'){start.setFullYear(start.getFullYear()-5);bucket='month'}
+ else{start=new Date(0);bucket='year'}
+ const startSec=Math.floor(start.getTime()/1000),code=$('histLang').value||'enwiki',cmp=$('histCompare').value;
+ const valsMap=new Map(),cmpMap=new Map();
+ function keyFor(ts){const d=new Date(ts*1000);if(bucket==='minute')return Math.floor(ts/60)*60;if(bucket==='hour')return d.toISOString().slice(0,13);if(bucket==='day')return d.toISOString().slice(0,10);if(bucket==='month')return d.toISOString().slice(0,7);return String(d.getUTCFullYear())}
+ for(const[k,row]of Object.entries(S.history)){const ts=Number(k);if(!Number.isFinite(ts)||ts<startSec||ts>nowSec)continue;const key=keyFor(ts);valsMap.set(key,(valsMap.get(key)||0)+(row[code]||0));if(cmp)cmpMap.set(key,(cmpMap.get(key)||0)+(row[cmp]||0))}
+ const keys=[...valsMap.keys()].sort((a,b)=>String(a).localeCompare(String(b))),vals=keys.map(k=>valsMap.get(k)||0),vals2=keys.map(k=>cmpMap.get(k)||0);
+ $('chartTitle').textContent=language(code).name+' · observed edits · '+label;
  $('histEmpty').hidden=vals.some(v=>v>0);
- const series=[{values:vals,col:color(code)}];
- if(cmp)series.push({values:vals2,col:color(cmp)});
+ $('histEmpty').textContent='No locally observed edits in this range. Data begins when this browser starts collecting events; older global history is not available here.';
+ const series=[{values:vals,col:color(code)}];if(cmp)series.push({values:vals2,col:color(cmp)});
  drawLine($('histChart'),series);
  drawBars($('shareChart'),topOf(S.counts,14).map(([k,v])=>({label:language(k).short,value:v})),'#7fe3cf');
- drawBars($('sizeChart'),[{label:'Removed',value:S.sizes.filter(x=>x<0).length},
-  {label:'Small +',value:S.sizes.filter(x=>x>=0&&x<200).length},
-  {label:'Medium +',value:S.sizes.filter(x=>x>=200&&x<2000).length},
-  {label:'Large +',value:S.sizes.filter(x=>x>=2000).length}],'#e3c88f');
+ drawBars($('sizeChart'),[{label:'Removed',value:S.sizes.filter(x=>x<0).length},{label:'Small +',value:S.sizes.filter(x=>x>=0&&x<200).length},{label:'Medium +',value:S.sizes.filter(x=>x>=200&&x<2000).length},{label:'Large +',value:S.sizes.filter(x=>x>=2000).length}],'#e3c88f');
 }
 /* ---- article search ---- */
 async function articleSearch(){
@@ -705,7 +707,7 @@ function nav(view,push=true){
  const soundCard=$('soundSetting');
  if(view==='sound')$('soundStage').appendChild(soundCard);
  else if(view==='settings')document.querySelector('#v-settings .settings').prepend(soundCard);
- if(view==='live'){feed();rankings()}
+ if(view==='live'){feed()}
  if(view==='rank'||view==='articles'||view==='editors'||view==='globe')rankings();
  if(view==='history')historyView();
  if(view==='languages')languageView();
@@ -827,7 +829,7 @@ function init(){
    if(document.hidden||now-lastRender<700)return;lastRender=now;
    const live=$('v-live').classList.contains('active');
    if(S.feedDirty&&live&&!S.paused){feed();S.feedDirty=false}
-   if(S.rankDirty&&(live||$('v-rank').classList.contains('active')||
+   if(S.rankDirty&&($('v-rank').classList.contains('active')||
        $('v-articles').classList.contains('active')||$('v-editors').classList.contains('active')||
        $('v-globe').classList.contains('active'))){rankings();S.rankDirty=false}
  })(0);
