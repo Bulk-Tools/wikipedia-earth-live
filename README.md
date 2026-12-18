@@ -4,7 +4,7 @@ A calm, responsive, local-first observatory for watching real public Wikipedia c
 
 ## Status and release safety
 
-This repository is under active development. **Do not publish a public deployment yet.** Saud will explicitly authorize public launch when the project is complete. Do not enable GitHub Pages or create a public Vercel deployment. The automatic GitHub Pages workflow has been removed. Muse reports that a protected Vercel preview is now deployed; this repository change does not create or alter that deployment.
+This repository is under active development. **Do not publish a public deployment yet.** Saud will explicitly authorize public launch when the project is complete. Do not enable GitHub Pages or create a public Vercel deployment. The automatic GitHub Pages workflow has been removed. Muse reports that protected Vercel previews are deployed automatically from the feature branch; repository changes do not themselves verify deployment or change its protection.
 
 ## Run locally (recommended)
 
@@ -18,7 +18,7 @@ Open http://127.0.0.1:8080 in your browser. On desktop, run the same Python comm
 
 ## Private preview only (optional)
 
-Saud selected the Vercel project name **`wikipedia-multiverse`**. Muse reports the project is connected to `Bulk-Tools/wikipedia-earth-live`, with Vercel Authentication (Require Log In) enabled for **all deployments** on the Hobby plan. Password protection is a Pro add-on and is not enabled. Muse's current private preview is `https://wikipedia-multiverse-6axyx717y-neonic-tools.vercel.app/` (reported tested on commit `79f7f39`; later branch commits should trigger a new preview). Production domain `https://wikipedia-multiverse.vercel.app/` currently serves the `main` branch README-only 404 and is also protected. This report comes from Muse; verify authentication again in a signed-out browser after each deployment. Never publish or promote a public deployment.
+Saud selected the Vercel project name **`wikipedia-multiverse`**. Muse reports the project is connected to `Bulk-Tools/wikipedia-earth-live`, with Vercel Authentication (Require Log In) enabled for **all deployments** on the Hobby plan. Password protection is a Pro add-on and is not enabled. Muse's earlier private preview was `https://wikipedia-multiverse-6axyx717y-neonic-tools.vercel.app/` (tested on `79f7f39`). The Round 5 preview reported by Saud was `https://wikipedia-multiverse-2z49z3dtb-neonic-tools.vercel.app/` on `5978a06`; it was protected by Vercel Authentication. A separate browser session used for this QA was redirected to Vercel login, so it could not inspect the application. Do not assume a later commit has deployed until Muse confirms the exact preview commit. Production domain `https://wikipedia-multiverse.vercel.app/` currently serves the `main` branch README-only 404 and is also protected. This report comes from Muse; verify authentication again in a signed-out browser after each deployment. Never publish or promote a public deployment.
 
 ## Features
 
@@ -34,7 +34,10 @@ Saud selected the Vercel project name **`wikipedia-multiverse`**. Muse reports t
 - Motion polish: eased view/card transitions, newest-row feed entrance, animated metric tweening, animated detail panel, gentle language preview pulse and milestone toast.
 - Responsive one-thumb bottom navigation on small screens, sticky desktop navigation, hash deep links with browser Back/Forward, and back-to-top control.
 - Animation intensity has Off / Gentle / Full ranges; reduced-motion preference is respected. The globe animation pauses when the tab is hidden or the globe is off-screen; canvas pixel ratio is capped for mobile.
-- True ambient focus mode showing the Earth and key counters while hiding the feed, rankings preview and normal navigation; floating exit and Escape key. Includes dark/light themes, reduced-motion support, local settings, optional canvas RAF estimate in Settings and JSON history export.
+- True ambient focus mode showing the Earth and key counters while hiding the feed, rankings preview and normal navigation; floating exit and Escape key. Includes dark/light themes, reduced-motion support, local settings, optional isolated canvas RAF estimate in Settings, JSON and CSV history export.
+- Runtime isolation: globe drawing, FPS sampling, event processing, feed rendering and metrics are guarded independently. Errors are logged to the console and surfaced in a visible retry banner; metrics use their own guarded timer. The globe paints immediately before starting its animation loop and has an IntersectionObserver fallback.
+- Feed empty states explain active filters and provide a one-tap Show all action; search matches article, editor, summary and readable language name and has a Clear control. Pausing explicitly says counters continue counting.
+- Article/editor rankings count only namespace-0 edit/new events; history chart counts edit/new events rather than logs/categorize events. All-edition language rankings remain event counts. Sound notes are throttled to no more than two per second.
 
 ## Data accuracy and scope
 
@@ -53,7 +56,11 @@ Some event types do not provide every metadata field. Missing namespace, revisio
 
 ## Testing and QA
 
-Muse's Round 4 live QA (reported by Muse) passed page loading, live Wikimedia stream, Earth rendering, mobile bottom navigation, hash routing, English-only selected feed/counters, All-editions selection, ranking population (224 events / 34 editions in under one minute), focus exit and counter tweening on a mobile-size browser viewport. The Round 4 fixes in this branch have not yet been re-tested by Muse.
+Muse's Round 5 report identified a release-blocking blank globe and frozen metrics on the `5978a06` preview, despite feed events arriving. The browser session available to this coding environment was redirected to `https://vercel.com/login` by Vercel Authentication; therefore it could not inspect the app, capture application console errors, or verify the reported runtime failure. No browser pass is claimed. Muse must retest the next protected preview while authenticated and confirm the exact deployed commit.
+
+The Round 5 code response is committed on `feat/observatory-v1` after the reported `5978a06` build. It removes the Round 4 cached-leader dependency from the event-to-globe ripple path, paints the globe immediately, adds independent error boundaries and a visible retry state, isolates the FPS callback, and keeps metrics on a separate guarded timer. This is a defensive repair; the exact triggering exception has not been observed because the preview was inaccessible to the browser session.
+
+Muse's Round 4 live QA (reported by Muse) passed page loading, live Wikimedia stream, Earth rendering, mobile bottom navigation, hash routing, English-only selected feed/counters, All-editions selection, ranking population (224 events / 34 editions in under one minute), focus exit and counter tweening on a mobile-size browser viewport. Round 4 fixes were not yet re-tested by Muse before the Round 5 regression report.
 
 Round 4 code-level checks performed in this environment:
 
@@ -66,6 +73,16 @@ Round 4 code-level checks performed in this environment:
 - Confirmed the public GitHub Pages workflow file is deleted and README deployment guidance is local-first/private-preview-only.
 
 Not yet performed by this code-editing environment: interactive Chrome rendering of the Round 4 fixes, physical Samsung Galaxy A16 run, actual audio playback, controlled network interruption/reconnect, or measured FPS/long-task/battery profiling. The Settings FPS indicator estimates the globe's own RAF callback rate; it is not a full-device FPS benchmark. Static code checks do not prove 60 FPS. Muse should re-test the latest protected preview.
+
+Round 5 code-level checks performed after the repair:
+
+- Complete embedded JavaScript compiles with `new Function` (syntax pass).
+- No duplicate HTML IDs.
+- Confirmed independent safe wrappers for metrics, globe drawing, FPS sampling, feed/event processing and startup; uncaught errors and rejected promises log to console and show a retry banner.
+- Confirmed immediate globe paint and an IntersectionObserver fallback; globe leaders are recalculated from selected counts in the event path rather than being dependent on the metrics timer's cached leader list.
+- Confirmed clear-search, language-name search, filter-aware Show all empty state, pause explanation, 44px mobile navigation controls, light-theme contrast overrides, edit/new-only history, namespace-0 edit/new article/editor rankings, stale-stream reconnect and CSV export.
+
+Still not performed: authenticated interactive browser testing of the app, actual sound output, controlled stream interruption, real mobile device testing or Samsung Galaxy A16 profiling. The private preview login blocked the available browser session. Static validation is not acceptance QA.
 
 ## Data source and attribution
 
