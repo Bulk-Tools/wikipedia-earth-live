@@ -14,7 +14,7 @@ assert.ok(script.includes("function reducedMotion()"), 'reduced-motion helper is
 assert.ok(script.includes("function animateGlobe()") && script.includes("reducedMotion()"), 'globe animation uses reduced-motion helper');
 assert.ok(html.includes('id="v-articles"') && html.includes('id="articles"'), 'articles workspace has a render target');
 assert.ok(html.includes('id="v-editors"') && html.includes('id="editors"'), 'editors workspace has a render target');
-assert.ok(script.includes('Private preview'), 'private preview status is visible in the header');
+assert.ok(html.includes('Private preview'), 'private preview status is visible in the header');
 console.log('PASS: complete inline application JavaScript parses and key runtime references exist');
 
 const storageStart = script.indexOf('const PREFS_VERSION=2;');
