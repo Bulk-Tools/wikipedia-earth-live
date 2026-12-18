@@ -31,7 +31,7 @@ button,input,select{font:inherit}button{cursor:pointer}a{color:#9ce6dc;text-deco
 .h2{font-size:22px;letter-spacing:-.03em;margin:7px 0 5px}.sub{color:var(--muted);font-size:12px;line-height:1.6}
 .hero{display:grid;grid-template-columns:1.35fr .65fr;gap:13px;margin-top:14px}
 .globeCard{padding:18px;overflow:hidden}.orb{position:relative;height:min(52vh,470px);min-height:290px}
-.orb canvas{width:100%;height:100%;display:block;touch-action:pan-y;cursor:grab}.orb canvas:active{cursor:grabbing}
+.orb canvas{width:100%;height:100%;display:block;touch-action:pan-y;cursor:grab}.globeFallback{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}.globeFallback[hidden]{display:none!important}.orb canvas:active{cursor:grabbing}
 .caption{position:absolute;bottom:2px;left:0;right:0;text-align:center;font-size:9px;color:#8aa9ba;letter-spacing:.14em;pointer-events:none}
 .side{display:grid;gap:12px;align-content:start}
 .metrics{padding:13px;display:grid;grid-template-columns:1fr 1fr;gap:9px}
@@ -109,7 +109,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
  #toast{bottom:92px}.table th,.table td{padding:8px 5px;font-size:11px}.chart{height:190px}
 }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
-.detail{z-index:40}.view#v-globe #globeCard{width:100%;min-height:calc(100vh - 170px)}.view#v-globe #globeCard .orb{height:68vh;min-height:420px}.view.active{animation-duration:.16s}@media(max-width:650px){.view#v-globe #globeCard .orb{height:55vh;min-height:280px}.detailbox{width:100vw}}[hidden]{display:none!important}</style></head>
+.detail{z-index:40}.view#v-globe #globeCard{width:100%;min-height:calc(100vh - 170px)}.view#v-globe #globeCard .orb{height:68vh;min-height:420px}.view.active{animation-duration:.16s}@media(max-width:650px){.view#v-globe #globeCard .orb{height:55vh;min-height:280px}.detailbox{width:100vw}}[hidden]{display:none!important}.articleTitle{border:0;background:transparent;color:#9ce6dc;text-align:left;padding:0;font:inherit;font-weight:650;cursor:pointer}.articleTitle:hover{text-decoration:underline}.globeFallback[hidden]{display:none!important}[hidden]{display:none!important}</style></head>
 <body><div class="shell">
 <header class="top">
  <div class="brand"><div class="logo" aria-hidden="true">◎</div><div><h1>WIKIPEDIA MULTIVERSE</h1><p>Live knowledge observatory</p></div></div>
@@ -130,7 +130,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
   <article class="card globeCard" id="globeCard">
    <div class="eyebrow">The living encyclopedia</div><h2 class="h2">A world of knowledge, in motion.</h2>
    <p class="sub">Every pulse is a real edit, happening now, somewhere in Wikipedia's many languages.</p>
-   <div class="orb"><canvas id="globe" aria-label="Animated Earth. Coloured pulses show language-edition activity, not editor locations."></canvas>
+   <div class="orb"><svg id="globeFallback" class="globeFallback" viewBox="0 0 600 340" role="img" aria-label="Static Earth fallback illustration" hidden><defs><radialGradient id="fallbackEarth"><stop offset="0" stop-color="#35738a"/><stop offset=".72" stop-color="#17465e"/><stop offset="1" stop-color="#071a2c"/></radialGradient></defs><circle cx="300" cy="170" r="126" fill="#5abecd" opacity=".12"/><circle cx="300" cy="170" r="108" fill="url(#fallbackEarth)" stroke="#96d2da" stroke-opacity=".65"/><g fill="#a5d8ac" opacity=".82"><path d="M208 116l25-26 40 5 22 23-13 20-30 3-15 26-22-9-18-22zM277 174l25 7 20 31-11 46-22 25-15-42-21-33zM331 105l43-16 40 20 35 31-19 26-39-10-22 20-27-15-25-30zM384 201l38-10 29 24-16 32-38 8-22-23z"/></g></svg><canvas id="globe" aria-label="Animated Earth. Coloured pulses show language-edition activity, not editor locations."></canvas>
    <div class="caption">LANGUAGE ACTIVITY · NOT EDITOR GEOGRAPHY · DRAG TO SPIN</div></div>
   </article>
   <div class="side">
@@ -448,8 +448,8 @@ const LAND=[[[-168,72],[-140,70],[-120,58],[-130,48],[-124,38],[-110,28],[-98,18
 function inPoly(lon,lat,p){let hit=false;for(let i=0,j=p.length-1;i<p.length;j=i++){const a=p[i],b=p[j];
  if(((a[1]>lat)!==(b[1]>lat))&&(lon<(b[0]-a[0])*(lat-a[1])/(b[1]-a[1])+a[0]))hit=!hit}return hit}
 let landDots=null,globeVisible=true,globeRAF=0,lastFrame=0;
-function drawGlobe(){
- const c=$('globe');if(!c)return;const x=c.getContext('2d');if(!x)return;
+function drawGlobeUnsafe(){
+ const c=$('globe');if(!c)throw new Error('Globe canvas missing');const x=c.getContext('2d');if(!x)throw new Error('Canvas 2D context unavailable');
  const w=c.clientWidth||600,h=c.clientHeight||340,d=Math.min(1.4,devicePixelRatio||1);
  if(c.width!==Math.round(w*d)||c.height!==Math.round(h*d)){c.width=Math.round(w*d);c.height=Math.round(h*d)}
  x.setTransform(d,0,0,d,0,0);x.clearRect(0,0,w,h);
@@ -484,6 +484,7 @@ function drawGlobe(){
    x.globalAlpha=Math.sin(Math.PI*age)*.5;x.strokeStyle=color(p.wiki);x.lineWidth=1.4;
    x.beginPath();x.arc(px,py,3+age*30,0,7);x.stroke();x.globalAlpha=1}
 }
+function drawGlobe(){try{drawGlobeUnsafe();$('globeFallback').hidden=true;$('globe').style.visibility='visible'}catch(error){$('globeFallback').hidden=false;$('globe').style.visibility='hidden';console.error('[Wikipedia Multiverse] Canvas unavailable; showing SVG fallback',error)}}
 function animateGlobe(now){
  globeRAF=0;
  if(document.hidden||!globeVisible||reduced()||S.motion===0){if(S.showPerf)$('fpsValue').textContent=document.hidden?'Paused · tab hidden':!globeVisible?'Paused · globe off-screen':'Paused · motion disabled';drawGlobe();return}
