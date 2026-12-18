@@ -52,7 +52,7 @@ Open http://127.0.0.1:8080 in Chrome. Keep Termux running while using the page. 
 1. Push/merge the project into the repository's main branch.
 2. Open repository Settings → Pages.
 3. Under Build and deployment, select Deploy from a branch.
-4. Select main and /(root), then Save.
+4. Select GitHub Actions as the source if the Pages workflow is present, or choose main and /(root) for branch deployment.
 5. Wait for the deployment. The expected URL is https://bulk-tools.github.io/wikipedia-earth-live/ if Pages is enabled.
 
 Cloudflare Pages and Netlify can also host this as a static site. Use the repository root as the publish directory and no build command.
