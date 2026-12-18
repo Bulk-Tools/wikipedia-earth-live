@@ -126,3 +126,10 @@ Vercel preview stays private (wikipedia-multiverse); not public until Saud says.
 - The globe uses one canvas Earth. The SVG fallback is hidden during normal canvas rendering and is shown only if canvas setup/drawing fails. Inspect overlay z-index is above the sticky navigation.
 - Validation: GitHub Actions npm run qa is required for this branch. Source-level checks are not a substitute for authenticated live preview QA or a physical Galaxy A16 performance measurement. Do not claim 60 FPS until measured on the target device.
 - Release guardrail unchanged: keep PR #1 open/unmerged, Vercel Authentication enabled for all deployments, and no public deployment until Saud explicitly approves.
+
+## Round 8.1 — history scope and rendering refinements
+
+- Language History now offers the same Daily / Monthly / Yearly / 3-year / 5-year / All-time windows. It is explicitly local-observation data only; it cannot reconstruct language-wide history from before this browser began collecting.
+- Live feed has a collapsible event-type filter and defaults to grouping rapid consecutive edits to the same article by the same editor. Grouping can be disabled in Settings. Bot and log hiding remain enabled by default.
+- The dirty-render scheduler now uses a throttled timer rather than an idle animation-frame loop; ranking tables are refreshed only while a Rankings, Articles, Editors, or Globe workspace is active.
+- Mobile DPR caps: globe 1.2 and charts 1.25. These are performance safeguards, not a promise of 60 FPS.
