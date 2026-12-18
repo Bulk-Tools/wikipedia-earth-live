@@ -109,7 +109,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
  #toast{bottom:92px}.table th,.table td{padding:8px 5px;font-size:11px}.chart{height:190px}
 }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
-.detail{z-index:40}.view#v-globe #globeCard{width:100%;min-height:calc(100vh - 170px)}.view#v-globe #globeCard .orb{height:68vh;min-height:420px}.view.active{animation-duration:.16s}@media(max-width:650px){.view#v-globe #globeCard .orb{height:55vh;min-height:280px}.detailbox{width:100vw}}[hidden]{display:none!important}.articleTitle{border:0;background:transparent;color:#9ce6dc;text-align:left;padding:0;font:inherit;font-weight:650;cursor:pointer}.articleTitle:hover{text-decoration:underline}.globeFallback[hidden]{display:none!important}[hidden]{display:none!important}</style></head>
+.detail{z-index:40}.view#v-globe #globeCard{width:100%;min-height:calc(100vh - 170px)}.view#v-globe #globeCard .orb{height:68vh;min-height:420px}.view.active{animation-duration:.16s}@media(max-width:650px){.view#v-globe #globeCard .orb{height:55vh;min-height:280px}.detailbox{width:100vw}}[hidden]{display:none!important}.articleTitle{border:0;background:transparent;color:#9ce6dc;text-align:left;padding:0;font:inherit;font-weight:650;cursor:pointer}.articleTitle:hover{text-decoration:underline}.globeFallback[hidden]{display:none!important}[hidden]{display:none!important}.filterDetails{display:flex;flex-direction:column;gap:5px}.filterDetails summary{cursor:pointer;color:var(--muted);font-size:11px;padding:8px 10px;border:1px solid var(--line);border-radius:10px}.filterDetails[open]{min-width:130px}.filterDetails select{margin-top:4px}[hidden]{display:none!important}</style></head>
 <body><div class="shell">
 <header class="top">
  <div class="brand"><div class="logo" aria-hidden="true">◎</div><div><h1>WIKIPEDIA MULTIVERSE</h1><p>Live knowledge observatory</p></div></div>
@@ -153,7 +153,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
  </div>
  <div class="head"><div><h2>Live edit stream</h2><p>Calm and readable — newest first, gently updated. Tap <b>Inspect</b> for the full story and history of any article.</p></div>
   <div class="tools"><input class="field search" id="search" type="search" placeholder="Search article, editor, language…" aria-label="Search edits">
-  <select class="field" id="typeSel" aria-label="Event type"><option value="all">All types</option><option value="edit">Edits</option><option value="new">New pages</option><option value="log">Logs</option></select>
+  <details class="filterDetails"><summary>Filters</summary><select class="field" id="typeSel" aria-label="Event type"><option value="all">All types</option><option value="edit">Edits</option><option value="new">New pages</option><option value="log">Logs</option></select></details>
   <button class="btn" id="pauseBtn">⏸ Pause</button></div></div>
  <div class="chips" id="quickLangs" style="margin-bottom:11px"></div>
  <div class="card feed" id="feed"><div class="empty"><span class="spinner"></span>Connecting to Wikimedia's live stream…</div></div>
@@ -252,7 +252,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
    <label><input type="checkbox" id="minimal"> Minimal motion</label></div>
   <div class="card setting"><h3>📰 Feed</h3>
    <label><input type="checkbox" id="hideBots" checked> Hide bot edits</label>
-   <label><input type="checkbox" id="hideLogs" checked> Hide logs & categories</label>
+   <label><input type="checkbox" id="hideLogs" checked> Hide logs & categories</label><label><input type="checkbox" id="groupBursts" checked> Group rapid edits to the same article</label>
    <label>Visible events <select class="field" id="feedLimit"><option>15</option><option selected>25</option><option>60</option><option>100</option></select></label></div>
   <div class="card setting"><h3>📈 Performance monitor</h3><label><input type="checkbox" id="showPerf"> Show FPS & long tasks</label><div id="perfPanel" hidden><strong id="fpsValue">Measuring…</strong><p class="sub" id="longTaskValue">Long tasks: 0 · waiting</p><p class="sub">FPS measures the globe canvas loop, not the entire device. Long tasks are main-thread tasks over 50 ms when supported by the browser.</p></div></div>
   <div class="card setting"><h3>💾 Local data</h3><p class="sub">Export or clear locally observed history.</p>
@@ -284,7 +284,7 @@ const POPULAR=[['en','English'],['de','German'],['fr','French'],['es','Spanish']
 const langs=new Map();POPULAR.forEach(([c,n])=>langs.set(c+'wiki',{code:c+'wiki',short:c,name:n}));
 const S={events:[],counts:{},articles:{},editors:{},botBy:{},newBy:{},sizes:[],session:[],total:0,active:new Set(),
  selected:new Set(['enwiki']),all:true,paused:false,queue:[],source:null,start:Date.now(),lastAt:0,
- sound:false,ambient:false,volume:.18,motion:.65,minimal:false,hideBots:true,hideLogs:true,limit:25,
+ sound:false,ambient:false,volume:.18,motion:.65,minimal:false,hideBots:true,hideLogs:true,limit:25,groupBursts:true,
  muted:new Set(),audio:null,ambientNodes:[],lastSound:0,ripples:[],angle:0,velocity:0,zoom:1,pointers:new Map(),
  range:'1h',rankWindow:'session',rankStart:0,lastRank:{},history:{},lastSave:0,milestone:1000,feedDirty:true,rankDirty:true,recent:[],recentBy:{},showPerf:false,fpsFrames:0,fpsAt:0,longTasks:0};
 try{S.history=JSON.parse(localStorage.getItem('wm:history')||'{}')||{}}catch(e){S.history={}}
@@ -301,12 +301,12 @@ function base(e){if(e.server_url)return e.server_url.replace(/\/$/,'');const c=(
 function articleUrl(wiki,title){return 'https://'+wiki.replace(/wiki$/,'').replace(/_/g,'-')+'.wikipedia.org/wiki/'+encodeURIComponent(title.replace(/ /g,'_'))}
 function ago(ts){const n=Math.max(0,Math.floor(Date.now()/1000-ts));return n<5?'just now':n<60?n+'s ago':n<3600?Math.floor(n/60)+'m ago':Math.floor(n/3600)+'h ago'}
 function chosen(wiki){return S.all||S.selected.has(wiki)}
-function savePrefs(){try{localStorage.setItem('wm:prefs',JSON.stringify({selected:[...S.selected],all:S.all,sound:S.sound,ambient:S.ambient,volume:S.volume,motion:S.motion,minimal:S.minimal,hideBots:S.hideBots,hideLogs:S.hideLogs,limit:S.limit,muted:[...S.muted],showPerf:S.showPerf}))}catch(e){}}
+function savePrefs(){try{localStorage.setItem('wm:prefs',JSON.stringify({selected:[...S.selected],all:S.all,sound:S.sound,ambient:S.ambient,volume:S.volume,motion:S.motion,minimal:S.minimal,hideBots:S.hideBots,hideLogs:S.hideLogs,limit:S.limit,muted:[...S.muted],showPerf:S.showPerf,groupBursts:S.groupBursts}))}catch(e){}}
 function loadPrefs(){try{const p=JSON.parse(localStorage.getItem('wm:prefs')||'null');if(!p){S.all=true;return}
  S.selected=new Set((p.selected||['enwiki']).filter(w=>/^[a-z0-9_-]+wiki$/.test(w)));S.all=!!p.all;S.sound=!!p.sound;S.ambient=!!p.ambient;
  S.volume=Math.min(1,Math.max(0,Number(p.volume)||.18));S.motion=Math.min(1,Math.max(0,Number(p.motion)||.65));S.minimal=!!p.minimal;
  S.hideBots=p.hideBots!==false;S.hideLogs=p.hideLogs!==false;S.limit=Math.min(60,Math.max(10,Number(p.limit)||25));
- S.muted=new Set(p.muted||[]);S.showPerf=!!p.showPerf}catch(e){}}
+ S.muted=new Set(p.muted||[]);S.showPerf=!!p.showPerf;S.groupBursts=p.groupBursts!==false}catch(e){}}
 function toast(msg){const t=$('toast');t.textContent=msg;t.classList.add('show');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('show'),3000)}
 function reduced(){return S.minimal||matchMedia('(prefers-reduced-motion: reduce)').matches}
 /* ---- live stream: O(1) counters, throttled rendering (performance) ---- */
@@ -389,7 +389,11 @@ function visibleEvents(){
    if(q&&!(e.title+' '+e.user+' '+language(e.wiki).name+' '+e.comment).toLowerCase().includes(q))continue;
    out.push(e);if(out.length>=S.limit)break;
  }
- return out;
+ if(!S.groupBursts)return out;
+ const grouped=[];for(const e of out){const last=grouped[grouped.length-1];
+  if(last&&last.wiki===e.wiki&&last.user===e.user&&last.type===e.type&&last.title===e.title&&Math.abs(last.ts-e.ts)<=45)last.burstCount=(last.burstCount||1)+1;
+  else grouped.push({...e,burstCount:1})}
+ return grouped;
 }
 function feed(){
  const list=visibleEvents();
@@ -399,7 +403,7 @@ function feed(){
   '<div class="langcol"><span class="lang" data-langpick="'+esc(e.wiki)+'"><i class="swatch" style="--c:'+color(e.wiki)+'"></i>'+esc(language(e.wiki).name)+'</span>'+
   '<div class="meta">'+esc(e.wiki)+'</div></div>'+
   '<div style="min-width:0"><button class="articleTitle" type="button" data-article="'+esc(e.wiki)+'|'+esc(e.title)+'">'+esc(e.title)+'</button>'+
-  '<div class="meta">'+esc(e.user)+(e.bot?' · bot':'')+(e.minor?' · minor':'')+' · '+esc(e.comment||'No summary')+'</div>'+
+  '<div class="meta">'+esc(e.user)+(e.bot?' · bot':'')+(e.minor?' · minor':'')+' · '+esc(e.comment||'No summary')+(e.burstCount>1?' · '+e.burstCount+' rapid edits grouped':'')+'</div>'+
   '<button class="btn inspect" data-inspect="'+esc(e.key)+'">🔍 Inspect + history</button></div>'+
   '<div><span class="type '+esc(e.type)+'">'+esc(e.type)+'</span><div class="delta '+(e.delta>=0?'pos':'neg')+'">'+(e.delta>0?'+':'')+fmt(e.delta)+' B</div></div></article>'
  ).join(''):'<div class="empty">'+(S.total?'No edits match these filters.<br><button class="btn" id="showAllBtn">Show all</button>':'<span class="spinner"></span>Waiting for live edits…')+'</div>';
@@ -756,6 +760,7 @@ function bind(){
  $('minimal').onchange=e=>{S.minimal=e.target.checked;savePrefs();startGlobe()};
  $('hideBots').onchange=e=>{S.hideBots=e.target.checked;savePrefs();feed()};
  $('hideLogs').onchange=e=>{S.hideLogs=e.target.checked;savePrefs();feed()};
+ $('groupBursts').checked=S.groupBursts;$('groupBursts').onchange=e=>{S.groupBursts=e.target.checked;savePrefs();feed()};
  $('showPerf').onchange=e=>{S.showPerf=e.target.checked;$('perfPanel').hidden=!S.showPerf;if(S.showPerf){$('fpsValue').textContent='Measuring…';$('longTaskValue').textContent='Long tasks: '+S.longTasks+' · '+(perfSupported?'observed':'not supported')}savePrefs()};
  $('feedLimit').onchange=e=>{S.limit=Number(e.target.value);savePrefs();feed()};
  $('rankWindow').onchange=e=>{S.rankWindow=e.target.value;rankings()};
