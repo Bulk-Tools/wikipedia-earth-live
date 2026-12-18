@@ -1,180 +1,832 @@
 <!doctype html>
 <html lang="en"><head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#08121e">
-<meta name="description" content="A calm real-time observatory of public Wikipedia edits."><title>Wikipedia Earth — Live Observatory</title>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#050b16"><meta name="robots" content="noindex,nofollow">
+<meta name="description" content="Wikipedia Multiverse — a calm, beautiful live observatory of Wikipedia edits across every language.">
+<title>Wikipedia Multiverse — Live Observatory</title>
 <style>
-:root{color-scheme:dark;--bg:#08121e;--card:#101f2e;--card2:#14283a;--line:#294052;--txt:#e8f1f5;--muted:#91a8b8;--soft:#bfd0d9;--mint:#83d5c9;--gold:#d9bd88;font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif}*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -20%,#1b3a4c,transparent 55%),var(--bg);color:var(--txt);min-height:100vh}button,input,select{font:inherit}button{cursor:pointer}a{color:#9ce6dc;text-decoration:none}a:hover{text-decoration:underline}.shell{max-width:1440px;margin:auto;padding:18px clamp(12px,2.5vw,34px) 40px}.top{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:7px 0 17px;border-bottom:1px solid var(--line)}.brand{display:flex;align-items:center;gap:12px}.logo{width:40px;height:40px;border:1px solid #477b7d;border-radius:50%;display:grid;place-items:center;color:var(--mint);font-size:23px}.brand h1{font-size:16px;letter-spacing:.13em;margin:0}.brand p{font-size:10px;color:var(--muted);letter-spacing:.14em;margin:4px 0 0;text-transform:uppercase}.actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.status,.pill{border:1px solid var(--line);border-radius:30px;padding:8px 11px;color:var(--muted);font-size:11px;display:inline-flex;gap:7px;align-items:center}.dot{width:7px;height:7px;border-radius:50%;background:#c7a96e}.dot.live{background:#75d5a9}.dot.off{background:#df898b}.btn,.nav button{border:1px solid var(--line);background:#132639;color:var(--soft);border-radius:10px;padding:9px 12px;font-size:12px;transition:.2s}.btn:hover,.nav button:hover{background:#1d3549;border-color:#5b7c8c}.btn.primary{background:#1c4547;color:#d9fffa;border-color:#397c78}.nav{display:flex;gap:6px;overflow:auto;padding:14px 0 18px;scrollbar-width:none;align-items:center}.moreNavLabel{display:flex;align-items:center;gap:6px;color:var(--muted);font-size:10px;white-space:nowrap}.moreNavLabel .field{padding:8px;min-width:112px}.nav button{background:transparent;border-color:transparent;white-space:nowrap}.nav button.active{background:#19383d;border-color:#38656a;color:#c7f4ed}.view{display:none}.view.active{display:block;animation:fade .3s ease}@keyframes fade{from{opacity:.4;transform:translateY(5px)}to{opacity:1;transform:none}}.card{background:linear-gradient(145deg,#132638ed,#0e1c2bf5);border:1px solid var(--line);border-radius:17px;box-shadow:0 16px 45px #0004}.hero{display:grid;grid-template-columns:1.25fr .75fr;gap:14px}.globe{padding:19px;min-height:355px;overflow:hidden}.eyebrow{color:var(--mint);font-size:10px;letter-spacing:.18em;text-transform:uppercase;font-weight:700}.h2{font-size:21px;letter-spacing:-.04em;margin:7px 0 5px}.sub{color:var(--muted);font-size:12px;line-height:1.6}.orb{height:360px;margin-top:10px;position:relative} .globeFallback{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}.orb canvas{width:100%;height:100%}.caption{position:absolute;bottom:0;left:0;right:0;text-align:center;font-size:9px;color:#8aa3b4;letter-spacing:.08em}.side{display:grid;gap:12px}.metrics{padding:14px;display:grid;grid-template-columns:repeat(2,1fr);gap:9px}.metric{background:#0c1a28;border:1px solid #273c4e;border-radius:12px;padding:11px}.metric strong{display:block;font-size:24px;font-weight:650;font-variant-numeric:tabular-nums}.metric strong.tick{animation:counterTick .35s ease-out}@keyframes counterTick{0%{opacity:.55;transform:translateY(3px)}100%{opacity:1;transform:none}}.metric span{display:block;color:var(--muted);font-size:9px;letter-spacing:.1em;text-transform:uppercase;margin-top:5px}.pulse{padding:15px}.line{display:flex;justify-content:space-between;color:var(--muted);font-size:11px;margin-top:12px}.bar{height:5px;background:#25394b;border-radius:8px;margin-top:7px;overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,#70c5ba,#d8bd88);width:0;transition:width .4s}.head{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;margin:22px 0 11px}.head h2{font-size:16px;margin:0}.head p{font-size:11px;color:var(--muted);margin:4px 0 0}.tools{display:flex;gap:8px;flex-wrap:wrap}.field{background:#0b1927;border:1px solid #2b4357;color:var(--txt);border-radius:10px;padding:10px 11px;min-width:0;outline:none}.field:focus{border-color:#75c9bd;box-shadow:0 0 0 3px #75c9bd22}.search{min-width:min(250px,100%);flex:1}.searchWrap{display:flex;gap:6px;min-width:min(310px,100%);flex:1}.searchWrap .search{min-width:0}.feed{overflow:hidden}.event{display:grid;grid-template-columns:70px 82px minmax(0,1fr) 82px;gap:10px;align-items:center;padding:12px 14px;border-bottom:1px solid #203447;cursor:pointer;animation:fade .25s}.event:hover{background:#172c3d}.event:last-child{border:0}.time,.meta{font-size:10px;color:var(--muted)}.meta{margin-top:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.lang{display:inline-flex;align-items:center;gap:6px;font-size:10px;color:var(--soft)}.swatch{width:8px;height:8px;border-radius:50%;background:var(--c);box-shadow:0 0 10px var(--c)}.title{font-size:12px;font-weight:650;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.type{display:inline-block;font-size:9px;letter-spacing:.08em;text-transform:uppercase;padding:5px 7px;border-radius:6px;background:#263c4d;color:#c2d9e3}.type.new{background:#183d34;color:#a6e9c7}.type.log{background:#392f49;color:#dfc0f0}.type.delete{background:#482e34;color:#f0b4b6}.delta{text-align:right;font-size:10px;font-variant-numeric:tabular-nums}.pos{color:#91dfb9}.neg{color:#e4a0a2}.pad{padding:17px}.two{display:grid;grid-template-columns:1fr 1fr;gap:13px}.table{width:100%;border-collapse:collapse;font-size:12px}.table th{text-align:left;color:var(--muted);font-size:9px;letter-spacing:.1em;text-transform:uppercase;padding:9px 7px;border-bottom:1px solid var(--line)}.table td{padding:10px 7px;border-bottom:1px solid #203447;color:var(--soft)}.rank{color:var(--gold);width:32px}.empty{text-align:center;color:var(--muted);padding:32px 14px;font-size:12px}.tabs{display:flex;gap:6px;flex-wrap:wrap}.tabs .selected{border-color:#477d78;background:#18383a}.chart{width:100%;height:210px;display:block}.langlist,.settings{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.langitem{display:flex;align-items:center;gap:8px;background:#0d1b29;border:1px solid var(--line);border-radius:11px;padding:10px;font-size:11px}.langitem input,.setting input{accent-color:#75c9bd}.count{margin-left:auto;color:var(--muted)}.setting{padding:16px}.setting h3{margin:0 0 8px;font-size:14px}.setting label{display:flex;align-items:center;gap:8px;color:var(--soft);font-size:11px;margin:10px 0}.setting input[type=range]{width:100%}.legend{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}.legenditem{display:flex;align-items:center;gap:8px;padding:9px;border:1px solid var(--line);border-radius:10px;font-size:10px}.legenditem button{margin-left:auto;padding:5px 8px;font-size:9px}.notice{background:#302c21;border:1px solid #655a3b;border-radius:11px;color:#e6d5a9;padding:12px;font-size:11px;line-height:1.5;margin-bottom:12px}.detail{display:none;position:fixed;inset:0;z-index:10;background:#020812bd;backdrop-filter:blur(7px);align-items:flex-end;justify-content:center;padding:15px}.detail.open{display:flex}.detailbox{width:min(740px,100%);max-height:88vh;overflow:auto;background:#112337;border:1px solid #3a596d;border-radius:18px;padding:20px;box-shadow:0 25px 80px #0009}.detailtop{display:flex;justify-content:space-between;gap:10px}.detailbox h2{font-size:19px;margin:8px 0 16px}.detailbox dl{display:grid;grid-template-columns:110px 1fr;gap:9px;font-size:11px}.detailbox dt{color:var(--muted)}.detailbox dd{margin:0;overflow-wrap:anywhere}.footer{border-top:1px solid var(--line);margin-top:28px;padding-top:14px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;color:var(--muted);font-size:9px}.focus .top,.focus .nav,.focus #feedTools,.focus #feedHead,.focus .footer{display:none}.focus .globe{min-height:80vh}.focus .orb{height:60vh}body.light{color-scheme:light;--bg:#edf3f4;--txt:#20313c;--soft:#3e5664;--muted:#657d8b;--line:#d2dfe2;background:#eef4f4}body.light .card{background:#ffffffed}body.light .metric,body.light .langitem,body.light .field{background:#f3f7f7;color:#20313c}body.light .event:hover{background:#edf5f4}body.light .btn{background:#eaf1f2;color:#263f4d;border-color:#b7c9ce}body.light .metric{background:#e8f0f1;border-color:#c2d2d6}body.light .table td{color:#263f4d}body.light .notice{background:#fff8e8;color:#55451f;border-color:#d8c58f}body.light .event{border-color:#d5e0e3}body.light .detailbox{background:#fff;color:#20313c}body.light a{color:#126b66}body.light .nav button,body.light .btn{color:#203a47;border-color:#aebfc5}body.light .nav button.active{background:#dcebea;color:#124f4b;border-color:#8fbab5}body.light .filterToggle{color:#344f5b}body.light .type{background:#dce7eb;color:#294452}body.light .meta{color:#526c79}body.light .status,body.light .pill{color:#405b68;border-color:#b8c9ce}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #75c9bd;outline-offset:2px}.table tbody tr{transition:background .25s,transform .25s}.table tbody tr:hover{background:#183344}.overtake{animation:overtakeFlash 1.2s ease-out}@keyframes overtakeFlash{0%{background:#315c4b;transform:translateX(5px)}100%{background:transparent;transform:none}}
-@media(max-width:850px){.hero{grid-template-columns:1fr}.two{grid-template-columns:1fr}}@media(max-width:580px){.orb{height:215px}.shell{padding:11px}.brand h1{font-size:13px}.brand p{font-size:8px}.logo{width:34px;height:34px}.top{align-items:flex-start}.actions{justify-content:flex-end}.status{font-size:9px;padding:7px}.actions .btn{padding:7px 9px}.globe{padding:14px;min-height:310px}.orb{height:215px}.metrics{padding:10px}.metric{padding:9px}.metric strong{font-size:21px}.head{align-items:flex-start;flex-direction:column}.tools{width:100%}.search{min-width:100%}.event{grid-template-columns:48px minmax(0,1fr) 60px;gap:7px;padding:11px 9px}.event .langcol{display:none}.title{font-size:11px}.type{font-size:8px}.time{font-size:9px}.langlist,.settings,.legend{grid-template-columns:1fr}.pad{padding:12px}.table th,.table td{padding:8px 5px;font-size:10px}.chart{height:185px}.detail{padding:8px}.detailbox{padding:15px}.detailbox dl{grid-template-columns:90px 1fr}}
+:root{color-scheme:dark;--bg:#050b16;--card:#0c1a2c;--card2:#102338;--line:#1f3a52;--txt:#eaf4f7;--muted:#93aebe;--soft:#c3d6df;--mint:#7fe3cf;--gold:#e3c88f;--rose:#f2a7b8;font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;color:var(--txt);background:radial-gradient(1000px 520px at 50% -12%,#173a52 0,transparent 60%),radial-gradient(700px 400px at 95% 10%,#2a2148 0,transparent 55%),var(--bg);min-height:100vh}
+button,input,select{font:inherit}button{cursor:pointer}a{color:#9ce6dc;text-decoration:none}a:hover{text-decoration:underline}
+.shell{max-width:1320px;margin:auto;padding:14px clamp(11px,2.4vw,30px) 96px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;padding:6px 0 12px}
+.brand{display:flex;align-items:center;gap:12px}.logo{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-size:22px;color:var(--mint);border:1px solid #3d7d7a;background:radial-gradient(circle at 35% 30%,#2b6b78,#0a2436);box-shadow:0 0 24px #7fe3cf33;animation:breathe 4s ease-in-out infinite}
+@keyframes breathe{0%,100%{box-shadow:0 0 14px #7fe3cf26}50%{box-shadow:0 0 30px #7fe3cf55}}
+.brand h1{font-size:17px;letter-spacing:.14em;margin:0}.brand p{font-size:10px;color:var(--muted);letter-spacing:.16em;margin:3px 0 0;text-transform:uppercase}
+.actions{display:flex;gap:7px;align-items:center;flex-wrap:wrap}
+.status,.pill{border:1px solid var(--line);border-radius:30px;padding:8px 11px;color:var(--muted);font-size:11px;display:inline-flex;gap:7px;align-items:center;background:#0a1828cc}
+.dot{width:8px;height:8px;border-radius:50%;background:#c7a96e}.dot.live{background:#6fe3a5;box-shadow:0 0 10px #6fe3a5;animation:pulseDot 1.6s infinite}.dot.off{background:#e58a8d}
+@keyframes pulseDot{50%{transform:scale(1.45);opacity:.65}}
+.btn{border:1px solid var(--line);background:#12273d;color:var(--soft);border-radius:11px;padding:9px 13px;font-size:12px;transition:transform .16s,background .2s,border-color .2s}
+.btn:hover{background:#1b3650;border-color:#4d7288;transform:translateY(-1px)}.btn:active{transform:scale(.97)}
+.btn.primary{background:#17494a;color:#dcfff8;border-color:#2f7d76}.btn.on{background:#1c4d46;color:#c9fff2;border-color:#3b9c8a}
+.nav{position:sticky;top:0;z-index:15;display:flex;gap:5px;overflow-x:auto;scrollbar-width:none;padding:9px 2px;background:#050b16e8;backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.nav::-webkit-scrollbar{display:none}
+.nav button{flex:0 0 auto;border:1px solid transparent;background:transparent;color:var(--muted);border-radius:999px;padding:10px 15px;font-size:12.5px;white-space:nowrap;transition:.2s}
+.nav button:hover{color:var(--txt);background:#12273d}.nav button.active{background:linear-gradient(135deg,#1c4d46,#173a52);color:#d8fff5;border-color:#3b9c8a;box-shadow:0 4px 18px #0006}
+.view{display:none}.view.active{display:block;animation:arrive .38s cubic-bezier(.2,.8,.25,1) both}
+@keyframes arrive{from{opacity:0;transform:translateY(9px)}to{opacity:1;transform:none}}
+.card{background:linear-gradient(150deg,#102338e8,#0a1a2cf2);border:1px solid var(--line);border-radius:18px;box-shadow:0 16px 44px #0005}
+.eyebrow{color:var(--mint);font-size:10px;letter-spacing:.2em;text-transform:uppercase;font-weight:700}
+.h2{font-size:22px;letter-spacing:-.03em;margin:7px 0 5px}.sub{color:var(--muted);font-size:12px;line-height:1.6}
+.hero{display:grid;grid-template-columns:1.35fr .65fr;gap:13px;margin-top:14px}
+.globeCard{padding:18px;overflow:hidden}.orb{position:relative;height:min(52vh,470px);min-height:290px}
+.orb canvas{width:100%;height:100%;display:block;touch-action:pan-y;cursor:grab}.orb canvas:active{cursor:grabbing}
+.caption{position:absolute;bottom:2px;left:0;right:0;text-align:center;font-size:9px;color:#8aa9ba;letter-spacing:.14em;pointer-events:none}
+.side{display:grid;gap:12px;align-content:start}
+.metrics{padding:13px;display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.metric{background:#0a1a2c;border:1px solid #23405a;border-radius:13px;padding:12px}
+.metric strong{display:block;font-size:25px;font-weight:650;font-variant-numeric:tabular-nums}
+.metric span{display:block;color:var(--muted);font-size:9px;letter-spacing:.1em;text-transform:uppercase;margin-top:5px;line-height:1.5}
+.pulseCard{padding:15px}.line{display:flex;justify-content:space-between;color:var(--muted);font-size:11.5px;margin-top:11px}.line b{color:var(--txt);font-variant-numeric:tabular-nums}
+.bar{height:6px;background:#22394f;border-radius:8px;margin-top:8px;overflow:hidden}.bar i{display:block;height:100%;width:0;border-radius:8px;background:linear-gradient(90deg,#6fd8c6,#e3c88f,#f2a7b8);transition:width .5s cubic-bezier(.2,.8,.25,1)}
+.head{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;margin:22px 0 11px;flex-wrap:wrap}
+.head h2{font-size:17px;margin:0}.head p{font-size:11.5px;color:var(--muted);margin:4px 0 0;line-height:1.55;max-width:640px}
+.tools{display:flex;gap:7px;flex-wrap:wrap;align-items:center}
+.field{background:#0a1929;border:1px solid #2b4357;color:var(--txt);border-radius:11px;padding:10px 11px;outline:none;min-width:0}
+.field:focus{border-color:#75c9bd;box-shadow:0 0 0 3px #75c9bd22}
+.search{flex:1;min-width:min(260px,100%)}
+.chips{display:flex;gap:6px;flex-wrap:wrap}.chip{border:1px solid var(--line);background:#0e2136;color:var(--muted);border-radius:999px;padding:8px 13px;font-size:11.5px;transition:.18s}
+.chip:hover{color:var(--txt)}.chip.on{background:#1c4d46;color:#d8fff5;border-color:#3b9c8a}
+.feed{overflow:hidden}
+.event{display:grid;grid-template-columns:64px 128px minmax(0,1fr) auto;gap:10px;align-items:center;padding:11px 14px;border-bottom:1px solid #1b3049;animation:feedIn .35s cubic-bezier(.2,.8,.25,1) both}
+@keyframes feedIn{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+.event:hover{background:#132a42}.event:last-child{border:0}
+.time{font-size:10px;color:var(--muted);font-variant-numeric:tabular-nums}.meta{font-size:10.5px;color:var(--muted);margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lang{display:inline-flex;align-items:center;gap:6px;font-size:11px;color:var(--soft);cursor:pointer}
+.swatch{width:9px;height:9px;border-radius:50%;background:var(--c);box-shadow:0 0 10px var(--c);flex:none}
+.title{font-size:13px;font-weight:650;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block;color:var(--txt)}
+.type{display:inline-block;font-size:9px;letter-spacing:.08em;text-transform:uppercase;padding:5px 7px;border-radius:6px;background:#263c4d;color:#c2d9e3}
+.type.new{background:#173d31;color:#a6e9c7}.type.log{background:#362c4c;color:#dfc0f0}
+.delta{text-align:right;font-size:10.5px;font-variant-numeric:tabular-nums;margin-top:4px}.pos{color:#91dfb9}.neg{color:#e8a3a5}
+.inspect{margin-top:6px;padding:6px 10px;font-size:10.5px}
+.pad{padding:17px}.two{display:grid;grid-template-columns:1fr 1fr;gap:13px}
+.table{width:100%;border-collapse:collapse;font-size:12.5px}
+.table th{text-align:left;color:var(--muted);font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;padding:9px 7px;border-bottom:1px solid var(--line)}
+.table td{padding:10px 7px;border-bottom:1px solid #1b3049;color:var(--soft);font-variant-numeric:tabular-nums}
+.table tbody tr{transition:background .2s}.table tbody tr:hover{background:#142c44}.table tr.clickable{cursor:pointer}
+.rank{color:var(--gold);font-weight:700;width:36px}.countCell{font-weight:700;color:var(--txt);font-size:14px}
+.move{font-size:10px}.move.up{color:#7fe3a8}.move.down{color:#e8a3a5}
+.rbar{height:5px;background:#1d344c;border-radius:6px;overflow:hidden;min-width:70px}.rbar i{display:block;height:100%;border-radius:6px;transition:width .6s cubic-bezier(.2,.8,.25,1)}
+.empty{text-align:center;color:var(--muted);padding:34px 14px;font-size:12.5px;line-height:1.7}
+.chart{width:100%;height:220px;display:block}
+.langlist{display:grid;grid-template-columns:repeat(auto-fill,minmax(215px,1fr));gap:8px;margin-top:12px}
+.langitem{display:flex;align-items:center;gap:8px;background:#0c1d30;border:1px solid var(--line);border-radius:12px;padding:11px;font-size:12px;transition:.18s;cursor:pointer}
+.langitem:hover{border-color:#3d6076;transform:translateY(-1px)}
+.langitem.sel{border-color:#3b9c8a;background:#12312f;box-shadow:0 0 0 1px #3b9c8a33}
+.langitem .count{margin-left:auto;color:var(--muted);font-variant-numeric:tabular-nums;font-size:11px}
+.legend{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:8px}
+.legenditem{display:flex;align-items:center;gap:8px;padding:10px;border:1px solid var(--line);border-radius:11px;font-size:11px}
+.legenditem button{margin-left:auto;padding:6px 9px;font-size:10px}
+.notice{background:#2c2a1e;border:1px solid #655a3b;border-radius:12px;color:#e8d8ab;padding:12px;font-size:11.5px;line-height:1.6;margin-bottom:12px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:9px;margin:12px 0}
+.kpi{background:#0a1a2c;border:1px solid #23405a;border-radius:13px;padding:12px}.kpi strong{display:block;font-size:21px;font-variant-numeric:tabular-nums}
+.kpi span{display:block;color:var(--muted);font-size:9.5px;letter-spacing:.09em;text-transform:uppercase;margin-top:5px;line-height:1.5}
+.detail{display:none;position:fixed;inset:0;z-index:30;background:#020812c9;backdrop-filter:blur(8px);justify-content:flex-end}
+.detail.open{display:flex;animation:veil .22s both}@keyframes veil{from{opacity:0}}
+.detailbox{width:min(560px,96vw);height:100%;overflow:auto;background:#0d2036;border-left:1px solid #33536e;padding:20px;animation:slideIn .34s cubic-bezier(.2,.8,.25,1) both}
+@keyframes slideIn{from{opacity:.5;transform:translateX(46px)}to{opacity:1;transform:none}}
+.detailtop{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}.detailbox h2{font-size:20px;margin:8px 0 14px;overflow-wrap:anywhere}
+.detailbox dl{display:grid;grid-template-columns:118px 1fr;gap:9px;font-size:12px}.detailbox dt{color:var(--muted)}.detailbox dd{margin:0;overflow-wrap:anywhere}
+.footer{border-top:1px solid var(--line);margin-top:30px;padding-top:14px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;color:var(--muted);font-size:10px}
+.setting{padding:16px}.setting h3{margin:0 0 8px;font-size:14px}.setting label{display:flex;align-items:center;gap:8px;color:var(--soft);font-size:12px;margin:11px 0}
+.setting input[type=range]{width:100%}.setting input{accent-color:#75c9bd}
+.settings{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+#toast{position:fixed;left:50%;bottom:26px;z-index:40;transform:translate(-50%,16px);opacity:0;pointer-events:none;padding:12px 18px;border:1px solid #4d9484;background:#0f2c31f2;color:#d9fff4;border-radius:999px;box-shadow:0 12px 40px #0007;font-size:12px;transition:.3s;white-space:nowrap;max-width:94vw;overflow:hidden;text-overflow:ellipsis}
+#toast.show{opacity:1;transform:translate(-50%,0)}
+.spinner{display:inline-block;width:14px;height:14px;border:2px solid #3b9c8a55;border-top-color:#7fe3cf;border-radius:50%;animation:spin .7s linear infinite;vertical-align:-2px;margin-right:7px}
+@keyframes spin{to{transform:rotate(360deg)}}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #75c9bd;outline-offset:2px}
+@media(max-width:900px){.hero{grid-template-columns:1fr}.two{grid-template-columns:1fr}.orb{height:340px}}
+@media(max-width:600px){
+ .shell{padding:10px 10px 104px}.brand h1{font-size:14px}.logo{width:37px;height:37px}
+ .nav{position:fixed;top:auto;bottom:0;left:0;right:0;z-index:25;padding:8px 8px calc(8px + env(safe-area-inset-bottom));background:#071222f2;border:0;border-top:1px solid var(--line);border-radius:16px 16px 0 0;box-shadow:0 -12px 34px #0008}
+ .nav button{min-height:46px;padding:11px 14px;font-size:12px}
+ .event{grid-template-columns:52px minmax(0,1fr) auto;gap:8px;padding:11px 10px}.event .langcol{display:none}
+ .orb{height:300px;min-height:260px}.metric strong{font-size:21px}.head{flex-direction:column;align-items:flex-start}.tools{width:100%}
+ .detail{justify-content:center;align-items:flex-end}.detailbox{width:100%;height:auto;max-height:90vh;border-radius:18px 18px 0 0;border-left:0;animation:sheetIn .34s cubic-bezier(.2,.8,.25,1) both}
+ @keyframes sheetIn{from{opacity:.5;transform:translateY(50px)}to{opacity:1;transform:none}}
+ #toast{bottom:92px}.table th,.table td{padding:8px 5px;font-size:11px}.chart{height:190px}
+}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
-
-/* Round 3 motion system */
-:root{scroll-behavior:smooth}
-.nav{position:sticky;top:0;z-index:12;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-bottom:1px solid color-mix(in srgb,var(--line) 72%,transparent);margin-bottom:8px}
-.nav button,.btn,.langitem,.legenditem{transition:transform .18s cubic-bezier(.2,.8,.2,1),background-color .22s,border-color .22s,color .22s,box-shadow .22s}
-.nav button:active,.btn:active{transform:translateY(1px) scale(.975)}.btn:hover{transform:translateY(-1px);box-shadow:0 7px 20px #0002}
-.view.active{animation:viewArrive .42s cubic-bezier(.2,.75,.25,1) both}
-@keyframes viewArrive{from{opacity:0;transform:translate3d(0,9px,0)}to{opacity:1;transform:translate3d(0,0,0)}}
-.view.active>.hero,.view.active>.head,.view.active>.card,.view.active>.two{animation:cardArrive .48s cubic-bezier(.2,.75,.25,1) both}
-@keyframes cardArrive{from{opacity:.45;transform:translate3d(0,8px,0)}to{opacity:1;transform:translate3d(0,0,0)}}
-.event.new-arrival{animation:feedArrive .42s cubic-bezier(.2,.75,.25,1) both}
-@keyframes feedArrive{from{opacity:0;transform:translate3d(0,-7px,0)}to{opacity:1;transform:translate3d(0,0,0)}}
-.event[data-wiki].is-highlighted,.table tr[data-wiki].is-highlighted,.lang.is-highlighted{background:color-mix(in srgb,var(--c,var(--mint)) 15%,transparent);border-color:var(--c,var(--mint));filter:brightness(1.12)}
-.lang{transition:filter .2s,transform .2s;cursor:pointer}.lang:hover{transform:translateY(-1px);filter:brightness(1.22)}
-.langitem:has(input:checked){border-color:#75c9bd;box-shadow:0 0 0 1px #75c9bd22,0 6px 18px #0002;transform:translateY(-1px)}
-.detail{opacity:0;transition:opacity .22s ease}.detail.open{display:flex;opacity:1;animation:veilIn .22s ease both}.detail.open .detailbox{animation:panelIn .32s cubic-bezier(.2,.8,.2,1) both}.detail.closing{display:flex;opacity:0;pointer-events:none}.detail.closing .detailbox{animation:panelOut .2s ease both}
-@keyframes veilIn{from{opacity:0}to{opacity:1}}@keyframes panelIn{from{opacity:.65;transform:translate3d(0,18px,0) scale(.985)}to{opacity:1;transform:translate3d(0,0,0) scale(1)}}@keyframes panelOut{to{opacity:0;transform:translate3d(0,12px,0) scale(.99)}}
-.feed.loading .empty{position:relative;overflow:hidden}.feed.loading .empty:after{content:"";display:block;height:5px;width:45%;margin:13px auto 0;border-radius:9px;background:linear-gradient(90deg,transparent,#83d5c955,transparent);animation:shimmer 1.5s ease-in-out infinite}@keyframes shimmer{0%{transform:translateX(-110%)}100%{transform:translateX(230%)}}
-.legenditem button.previewing{border-color:var(--mint);box-shadow:0 0 0 3px #83d5c922;animation:previewPulse .8s ease-out}@keyframes previewPulse{0%{transform:scale(.97)}45%{transform:scale(1.045)}100%{transform:scale(1)}}
-#globe{touch-action:pan-y;cursor:grab}#globe.dragging{cursor:grabbing}
-#backTop{position:fixed;right:20px;bottom:20px;z-index:14;opacity:0;pointer-events:none;transform:translateY(8px);transition:opacity .2s,transform .2s}#backTop.visible{opacity:1;pointer-events:auto;transform:translateY(0)}
-#milestoneToast{position:fixed;left:50%;bottom:24px;z-index:30;transform:translate(-50%,14px);opacity:0;pointer-events:none;padding:12px 18px;border:1px solid #5d9489;background:#102c31ee;color:#d9fff4;border-radius:999px;box-shadow:0 12px 40px #0006;font-size:12px;backdrop-filter:blur(12px);transition:opacity .28s,transform .35s cubic-bezier(.2,.8,.2,1);white-space:nowrap}#milestoneToast.show{opacity:1;transform:translate(-50%,0)}.runtimeError{position:fixed;z-index:40;top:12px;left:50%;transform:translateX(-50%);width:min(620px,calc(100vw - 24px));display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 14px;border:1px solid #b66d65;background:#321f22f2;color:#ffe4df;border-radius:12px;box-shadow:0 12px 40px #0007;font-size:12px}.runtimeError[hidden]{display:none}.runtimeError .btn{flex:none;border-color:#d38d82;color:#fff}
-body.light .nav{background:#edf3f4ef}
-@media(max-width:580px){.nav{position:fixed;top:auto;bottom:0;left:0;right:0;margin:0;padding:7px 7px calc(7px + env(safe-area-inset-bottom));border:0;border-top:1px solid var(--line);border-radius:15px 15px 0 0;z-index:20;background:#091725ed;backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);gap:3px;justify-content:flex-start;box-shadow:0 -10px 30px #0003}.nav button{flex:0 0 auto;min-height:44px;padding:10px 11px;font-size:10px}.shell{padding-bottom:92px}#backTop{right:12px;bottom:82px}#milestoneToast{bottom:84px;max-width:calc(100vw - 24px);font-size:11px}.focus .nav{display:none}}
-@media(prefers-reduced-motion:reduce){.view.active,.view.active>.hero,.view.active>.head,.view.active>.card,.view.active>.two,.event.new-arrival,.detail.open,.detail.open .detailbox,.detail.closing .detailbox{animation:none!important}#milestoneToast,.detail,.detailbox{transition:none!important}}
-
-
-.event{grid-template-columns:70px 118px minmax(0,1fr) 82px}
-.filterToggle{display:inline-flex;align-items:center;gap:5px;font-size:10px;color:var(--muted);white-space:nowrap}
-.filterToggle input{accent-color:#75c9bd}
-.globeHint{position:absolute;left:50%;top:8px;bottom:auto;transform:translateX(-50%);font-size:9px;color:#b6d6d0aa;letter-spacing:.04em;pointer-events:none;white-space:nowrap}
-.orb{position:relative}
-.focus .top,.focus .nav,.focus #feedTools,.focus #feedHead,.focus #feed,.focus #mini,.focus #v-live>.head,.focus .footer{display:none!important}
-.focus .globe{min-height:80vh}
-.focus .orb{height:60vh}
-@media(max-width:580px){.event{grid-template-columns:48px 88px minmax(0,1fr) 48px;gap:6px;padding:10px 8px}.filterToggle{font-size:9px}.filterToggle input{margin:0}.globeHint{top:6px}}
-
-/* Round 7 workspace layout and accessible inspection panel */
-#v-live .globe .orb{height:225px}#v-globe .globe{min-height:72vh}#v-globe .globe .orb{height:min(66vh,680px)}
-.detail{justify-content:flex-end;align-items:stretch;padding:0}.detailbox{width:min(520px,94vw);height:100%;max-height:100vh;border-radius:18px 0 0 18px}
-@media(max-width:580px){.detail{align-items:flex-end;justify-content:center;padding:8px}.detailbox{width:100%;height:auto;max-height:86vh;border-radius:18px 18px 0 0}.nav{overflow-x:auto;overscroll-behavior-x:contain}.moreNavLabel .field{min-height:44px}}
-@media(prefers-reduced-motion:reduce){#v-live .globe .orb,#v-globe .globe .orb{scroll-behavior:auto}}
 </style></head>
-<body><div class="shell" id="shell">
-<header class="top"><div class="brand"><div class="logo" aria-hidden="true">◎</div><div><h1>WIKIPEDIA EARTH</h1><p>Live knowledge observatory</p></div></div><div class="actions"><span class="status" role="status"><i class="dot" id="dot"></i><span id="status">Connecting</span></span><span class="pill" title="Protected Vercel preview; not a public launch">🔒 Private preview</span><button class="btn" id="sound">Sound off</button><button class="btn" id="focus">Focus</button></div></header><button class="btn primary" id="exitFocus" hidden style="position:fixed;right:14px;top:14px;z-index:20">Exit focus · Esc</button>
-<nav class="nav" aria-label="Main navigation"><button class="active" data-view="live">Live</button><button data-view="globe">Globe</button><button data-view="rank">Rankings</button><button data-view="history">History</button><button data-view="languages">Languages</button><label class="moreNavLabel">More <select class="field" id="moreNav" aria-label="More workspaces"><option value="">Choose…</option><option value="articles">Articles</option><option value="editors">Editors</option><option value="sound">Sound</option><option value="settings">Settings</option><option value="about">About</option></select></label></nav>
+<body><div class="shell">
+<header class="top">
+ <div class="brand"><div class="logo" aria-hidden="true">◎</div><div><h1>WIKIPEDIA MULTIVERSE</h1><p>Live knowledge observatory</p></div></div>
+ <div class="actions"><span class="status" role="status"><i class="dot" id="dot"></i><span id="status">Connecting…</span></span>
+ <span class="pill" title="Private preview — not public yet">🔒 Private preview</span>
+ <button class="btn" id="soundBtn">🔇 Sound off</button></div>
+</header>
+<nav class="nav" aria-label="Main navigation" id="nav">
+ <button class="active" data-view="live">🌍 Live</button><button data-view="globe">🪐 Globe</button>
+ <button data-view="rank">🏆 Rankings</button><button data-view="articles">📚 Articles</button>
+ <button data-view="history">🕰 History</button><button data-view="languages">🗣 Languages</button>
+ <button data-view="editors">✍️ Editors</button><button data-view="sound">🎵 Sound</button>
+ <button data-view="settings">⚙️ Settings</button><button data-view="about">ℹ️ About</button>
+</nav>
 <main>
-<section class="view active" id="v-live"><div class="hero">
-<article class="card globe"><div class="eyebrow">The living encyclopedia</div><h2 class="h2">A world of knowledge, in motion.</h2><p class="sub">A quiet window into public edits across Wikipedia language editions.</p><div class="orb"><svg id="globeFallback" class="globeFallback" viewBox="0 0 400 300" role="img" aria-label="Static Earth illustration fallback" hidden><defs><radialGradient id="earthFill" cx="34%" cy="28%"><stop offset="0" stop-color="#4f91a2"/><stop offset=".68" stop-color="#164257"/><stop offset="1" stop-color="#061725"/></radialGradient><radialGradient id="earthGlow"><stop offset=".68" stop-color="#69c7d8" stop-opacity=".22"/><stop offset="1" stop-color="#69c7d8" stop-opacity="0"/></radialGradient><clipPath id="earthClip"><circle cx="200" cy="150" r="94"/></clipPath></defs><circle cx="200" cy="150" r="126" fill="url(#earthGlow)"/><circle cx="200" cy="150" r="94" fill="url(#earthFill)" stroke="#91cad2" stroke-opacity=".6"/><g clip-path="url(#earthClip)" fill="#9dcda6" fill-opacity=".78"><path d="M120 94l22-24 31 4 14 19-12 16-25 2-11 21-17-7-13-19zM183 142l20 6 14 25-9 39-17 22-12-35-11-28zM222 78l34-13 33 17 23 26-15 21-31-8-17 16-21-12-20-25zM266 166l30-8 24 20-13 27-31 7-18-19z"/></g><g fill="#d7eee8" opacity=".55"><circle cx="70" cy="54" r="1.5"/><circle cx="320" cy="40" r="1.2"/><circle cx="345" cy="235" r="1.5"/><circle cx="55" cy="232" r="1"/><circle cx="110" cy="255" r="1.2"/></g></svg><canvas id="globe" aria-label="Abstract activity globe; pulses represent language editions, not editor locations"></canvas><div class="caption">LANGUAGE ACTIVITY · NOT EDITOR GEOGRAPHY</div><div class="globeHint">Drag to spin · pinch or scroll to zoom</div></div></article>
-<div class="side"><section class="card metrics"><div class="metric"><strong id="total">0</strong><span>Selected-edition events</span></div><div class="metric"><strong id="rate">0</strong><span>Selected events · last 60 seconds</span></div><div class="metric"><strong id="active">0</strong><span>Selected active editions</span></div><div class="metric"><strong id="human">0%</strong><span>Non-bot share · selected</span></div><div class="metric"><strong id="new">0</strong><span>New pages · selected</span></div><div class="metric"><strong id="bots">0%</strong><span>Bot share · selected</span></div></section>
-<section class="card pulse"><div class="eyebrow">Activity pulse</div><h2 class="h2">The stream, at a glance</h2><div class="line"><span>Events in last minute</span><b id="minute">0</b></div><div class="bar"><i id="bar"></i></div><div class="line"><span>Uptime</span><b id="uptime">00:00</b></div><div class="line"><span>Last event</span><b id="last">Waiting</b></div><div class="line"><span>Session started</span><b id="started">—</b></div></section></div></div>
-<div class="head" id="feedHead"><div><h2>Live edit stream</h2><p>Newest events first. Select an event to inspect its revision.</p></div><div class="tools" id="feedTools"><div class="searchWrap"><input class="field search" id="search" type="search" placeholder="Search article, editor, language or summary…" aria-label="Search edits"><button class="btn" id="clearSearch" type="button" aria-label="Clear search">Clear</button></div><select class="field" id="type" aria-label="Filter event type"><option value="all">All types</option><option>edit</option><option>new</option><option>log</option><option>categorize</option></select><label class="filterToggle"><input type="checkbox" id="feedHideBots"> Hide bots</label><label class="filterToggle"><input type="checkbox" id="feedHideLogs"> Hide logs</label><label class="filterToggle"><input type="checkbox" id="collapseBursts"> Group bursts</label><button class="btn" id="pause">Pause</button><span class="sub" id="pauseNote" hidden>Feed paused; counters continue counting.</span></div></div>
-<div class="card feed" id="feed" aria-label="Live Wikipedia edit events"><div class="empty">Connecting to Wikimedia's live public stream…</div></div>
-<div class="head"><div><h2>Language activity leaders</h2><p>Live session counts as events arrive.</p></div><button class="btn" data-goto="rank">Full rankings →</button></div><div class="card pad" id="mini"></div>
+<section class="view active" id="v-live">
+ <div class="hero">
+  <article class="card globeCard" id="globeCard">
+   <div class="eyebrow">The living encyclopedia</div><h2 class="h2">A world of knowledge, in motion.</h2>
+   <p class="sub">Every pulse is a real edit, happening now, somewhere in Wikipedia's many languages.</p>
+   <div class="orb"><canvas id="globe" aria-label="Animated Earth. Coloured pulses show language-edition activity, not editor locations."></canvas>
+   <div class="caption">LANGUAGE ACTIVITY · NOT EDITOR GEOGRAPHY · DRAG TO SPIN</div></div>
+  </article>
+  <div class="side">
+   <section class="card metrics">
+    <div class="metric"><strong id="mTotal">0</strong><span>Edits seen · selected</span></div>
+    <div class="metric"><strong id="mRate">0</strong><span>Edits · last 60 sec</span></div>
+    <div class="metric"><strong id="mActive">0</strong><span>Active editions</span></div>
+    <div class="metric"><strong id="mHuman">0%</strong><span>Human share</span></div>
+    <div class="metric"><strong id="mNew">0</strong><span>New pages</span></div>
+    <div class="metric"><strong id="mBots">0%</strong><span>Bot share</span></div>
+   </section>
+   <section class="card pulseCard"><div class="eyebrow">Activity pulse</div>
+    <div class="line"><span>Edits in last minute</span><b id="pMinute">0</b></div><div class="bar"><i id="pBar"></i></div>
+    <div class="line"><span>Watching since</span><b id="pStarted">—</b></div>
+    <div class="line"><span>Uptime</span><b id="pUptime">00:00</b></div>
+    <div class="line"><span>Last edit</span><b id="pLast">Waiting…</b></div>
+    <div class="line"><span>Showing</span><b id="pShowing">All languages</b></div>
+   </section>
+  </div>
+ </div>
+ <div class="head"><div><h2>Live edit stream</h2><p>Calm and readable — newest first, gently updated. Tap <b>Inspect</b> for the full story and history of any article.</p></div>
+  <div class="tools"><input class="field search" id="search" type="search" placeholder="Search article, editor, language…" aria-label="Search edits">
+  <select class="field" id="typeSel" aria-label="Event type"><option value="all">All types</option><option value="edit">Edits</option><option value="new">New pages</option><option value="log">Logs</option></select>
+  <button class="btn" id="pauseBtn">⏸ Pause</button></div></div>
+ <div class="chips" id="quickLangs" style="margin-bottom:11px"></div>
+ <div class="card feed" id="feed"><div class="empty"><span class="spinner"></span>Connecting to Wikimedia's live stream…</div></div>
+ <div class="head"><div><h2>Language leaders</h2><p>Live counts, moving like a subscriber race.</p></div><button class="btn" data-goto="rank">Full rankings →</button></div>
+ <div class="card pad" id="mini"></div>
 </section>
-<section class="view" id="v-globe"><div class="head"><div><div class="eyebrow">Planetary activity</div><h2>Earth observatory</h2><p>Explore live language-edition activity. This visualization does not show editor locations.</p></div></div><div id="globeStage"></div><div class="card pad"><p class="sub">Drag to rotate · pinch or scroll to zoom · ripples represent leading language editions.</p></div></section>
-<section class="view" id="v-rank"><div class="head"><div><div class="eyebrow">Live leaderboard</div><h2>Language editions, ranked</h2><p>Fair session leaderboard: all Wikipedia editions observed equally since page load or the last reset. Feed selection does not change these counts.</p></div><span class="pill">Live session</span></div><div class="two"><section class="card pad"><h3>Most active editions</h3><div class="tools"><label class="sub" for="rankArticleLang">Article edition filter</label><select class="field" id="rankArticleLang" aria-label="Filter article rankings by language"><option value="">All editions</option></select><label class="sub" for="rankWindow">Ranking window</label><select class="field" id="rankWindow" aria-label="Ranking time window"><option value="session">Session</option><option value="10m">Last 10 minutes</option><option value="1h">Last hour</option></select><label class="sub"><input type="checkbox" id="includeProjects"> Include other Wikimedia projects</label><button class="btn" id="resetRank">Reset ranking counts</button></div><p class="sub" id="rankResetMsg" role="status"></p><div id="langrank"></div></section><section class="card pad"><h3>Most active articles</h3><div id="artRank"></div></section></div><div class="head"><div><h2>Most active editors</h2><p>Public usernames or anonymous contributor labels where supplied.</p></div></div><div class="card pad" id="editRank"></div></section>
-<section class="view" id="v-history"><div class="head"><div><div class="eyebrow">Observed history</div><h2>Activity over time</h2><p>History starts when this browser first collects events.</p></div><div class="tabs" id="ranges"><button class="btn selected" data-range="1h">1 hour</button><button class="btn" data-range="24h">24 hours</button><button class="btn" data-range="7d">7 days</button><button class="btn" data-range="30d">30 days</button></div></div><div class="notice">This is locally collected history, not retroactive global history. It stays in this browser and accumulates while the dashboard is running. A shared historic leaderboard needs a persistent collector and database.</div><div class="card pad"><div class="tools"><label class="sub">Language <select class="field" id="historyLang" aria-label="History language"></select></label><label class="sub">Compare <select class="field" id="historyCompare" aria-label="Compare language"><option value="">No comparison</option></select></label></div><h3 id="chartTitle">Observed events · last hour</h3><canvas class="chart" id="historyChart" aria-label="Locally observed event count chart"></canvas><p class="notice" id="historyEmpty" hidden>Not enough locally collected history for this window yet. Data accumulates from the time this browser is running.</p></div><div class="two" style="margin-top:13px"><div class="card pad"><h3>Language activity counts</h3><canvas class="chart" id="shareChart" aria-label="Language counts chart"></canvas></div><div class="card pad"><h3>Edit size distribution</h3><canvas class="chart" id="sizeChart" aria-label="Edit byte delta distribution"></canvas></div></div></section>
-<section class="view" id="v-languages"><div class="head"><div><div class="eyebrow">Choose your signal</div><h2>Language editions</h2><p>Stable colour identities, gentle pulse styles and optional tones.</p></div><span class="pill" id="selectedLabel">1 selected</span></div><div class="card pad"><div class="tools"><input class="field search" id="langSearch" type="search" placeholder="Search language or wiki code"><button class="btn" id="all">All editions</button><button class="btn" id="clear">Clear</button><button class="btn primary" id="apply">Apply selection</button></div><div class="langlist" id="picker"></div><p class="notice" id="pickerMsg" hidden>No editions selected. Choose English or All editions, then Apply.</p><div class="tools"><button class="btn" id="recoverEnglish">Use English</button><button class="btn" id="recoverAll">Use all editions</button></div><p class="sub">Language filtering happens in your browser; the single global EventStreams connection remains open. Custom wiki codes can be added in Settings.</p></div><div class="head"><div><h2>Language identities</h2><p>Preview the gentle sound assigned to each edition.</p></div></div><div class="card pad"><div class="legend" id="legend"></div><p class="sub">Preview identity* triggers one visible language ripple and plays its gentle tone even when live event sounds are switched off. Muting a language affects live sounds; preview remains available.</p></div></section>
-<section class="view" id="v-articles"><div class="head"><div><div class="eyebrow">Knowledge in motion</div><h2>Most edited articles</h2><p>Session rankings based on events this browser received.</p></div></div><div class="card pad" id="articles"></div></section>
-<section class="view" id="v-editors"><div class="head"><div><div class="eyebrow">Contributor activity</div><h2>Most active editors</h2><p>Session counts from namespace-0 edit and new-page events.</p></div></div><div class="card pad" id="editors"></div></section>
-<section class="view" id="v-sound"><div class="head"><div><div class="eyebrow">Audio identity</div><h2>Sound & ambience</h2><p>Sound is opt-in and live tones are gently throttled. Preview language identities in Languages.</p></div></div><div id="soundStage"></div><div class="card pad"><button class="btn" data-goto="languages">Explore language identities →</button></div></section>
-<section class="view" id="v-settings"><div class="head"><div><div class="eyebrow">Personal observatory</div><h2>Settings</h2><p>Preferences and aggregate history stay in this browser.</p></div></div><div class="settings">
-<div class="card setting sound-setting"><h3>Sound & ambience</h3><label><input type="checkbox" id="soundOn"> Enable language tones</label><label><input type="checkbox" id="ambient"> Gentle ambient bed</label><label>Master volume <span id="volText">18%</span></label><input type="range" id="volume" min="0" max="50" value="18"><p class="sub">Audio is opt-in and gently throttled during busy periods.</p></div>
-<div class="card setting"><h3>Visual atmosphere</h3><label>Animation intensity <strong id="motionText">Gentle</strong></label><input type="range" id="motion" min="0" max="100" value="60"><label><input type="checkbox" id="minimal"> Minimal visual motion</label><label><input type="checkbox" id="light"> Light theme</label></div>
-<div class="card setting"><h3>Feed preferences</h3><label><input type="checkbox" id="hideBots"> Hide bot edits (default on)</label><label><input type="checkbox" id="hideMinor"> Hide minor edits</label><label>Visible events <select class="field" id="limit"><option>50</option><option selected>100</option><option>200</option><option>300</option></select></label></div>
-<div class="card setting"><h3>Performance monitor</h3><label><input type="checkbox" id="showPerf"> Show globe animation FPS</label><div id="perfPanel" hidden><strong id="fpsValue">Measuring…</strong><p class="sub">Canvas animation-loop estimate, not a full-device FPS benchmark.</p></div></div><div class="card setting"><h3>Add a language</h3><p class="sub">Enter a Wikipedia language wiki prefix, such as simplewiki or tawiki. It will be checked against Wikimedia site metadata.</p><div class="tools"><input class="field" id="custom" placeholder="e.g. simplewiki"><button class="btn" id="add">Add</button></div><p class="sub" id="customMsg" role="status"></p></div></div><div class="head"><div><h2>Local data</h2><p>Export or clear the history stored by this browser.</p></div></div><div class="card pad"><button class="btn" id="export">Export history JSON</button> <button class="btn" id="exportCsv">Export history CSV</button> <button class="btn" id="erase">Clear history</button></div></section>
-<section class="view" id="v-about"><div class="head"><div><div class="eyebrow">Open knowledge, observed quietly</div><h2>About this observatory</h2></div></div><div class="card pad"><h3>Data source</h3><p class="sub">Live public events arrive from <a href="https://stream.wikimedia.org/v2/stream/recentchange" target="_blank" rel="noopener">Wikimedia EventStreams recentchange</a>. Article, contribution and revision links lead to the relevant Wikimedia wiki.</p><h3>The globe</h3><p class="sub">The globe is an abstract visual metaphor. Pulses represent language-edition activity, not editors' physical locations. The stream does not provide reliable editor geolocation and this project does not infer it.</p><h3>Colour and sound</h3><p class="sub">Each wiki code has a stable colour and a deterministic, locally synthesized tone. Preview buttons demonstrate the identity. Sound is opt-in and can be muted by language.</p><h3>History accuracy</h3><p class="sub">EventStreams is primarily a live stream; its documentation describes a bounded replay window (roughly 7–31 days depending on stream configuration) when a consumer explicitly requests a start time. This v1 starts at the live edge and does not request replay. Rankings count events this browser has received. Local history buckets begin when collection starts. Shared 7/30-day or all-time global rankings require a continuously running collector and persistent database.</p><h3>Privacy</h3><p class="sub">No account, API key, analytics SDK or project backend is used. Only preferences and aggregate event counts are stored locally in browser storage. Wikimedia's service terms and privacy policy apply to its endpoints.</p><h3>Project</h3><p class="sub"><a href="https://github.com/Bulk-Tools/wikipedia-earth-live" target="_blank" rel="noopener">Bulk-Tools/wikipedia-earth-live</a>. Independent project; not affiliated with the Wikimedia Foundation.</p></div></section>
-</main><footer class="footer"><span>WIKIPEDIA EARTH · Independent community observatory</span><span>Public Wikimedia data · Local-first · No editor geolocation</span><span id="footStatus">Waiting</span></footer></div>
-<button class="btn" id="backTop" type="button" aria-label="Back to top" title="Back to top">↑ Top</button><div id="milestoneToast" role="status" aria-live="polite"></div><div id="runtimeError" class="runtimeError" role="alert" hidden><span id="runtimeErrorText">Something went wrong.</span><small id="runtimeErrorDetail" class="runtimeErrorDetail" aria-live="polite"></small><button class="btn" id="runtimeRetry" type="button">Retry</button></div><div class="detail" id="detail" role="dialog" aria-modal="true" aria-labelledby="detailTitle"><div class="detailbox"><div class="detailtop"><div><div class="eyebrow">Change details</div><h2 id="detailTitle">Wikipedia edit</h2></div><button class="btn" id="close">Close ✕</button></div><div id="detailBody"></div></div></div>
+
+<section class="view" id="v-globe">
+ <div class="head"><div><div class="eyebrow">Planetary activity</div><h2>Earth observatory</h2>
+ <p>Drag to spin, pinch or scroll to zoom. Ripples are leading language editions — never editor locations.</p></div></div>
+ <div id="globeStage"></div>
+ <div class="card pad" style="margin-top:12px"><h3 style="margin-top:0">Top editions right now</h3><div id="globeLeaders"></div></div>
+</section>
+
+<section class="view" id="v-rank">
+ <div class="head"><div><div class="eyebrow">Live leaderboard</div><h2>Language editions, ranked live</h2>
+ <p>Counts rise in real time and rows overtake each other — like a live subscriber race. Fair start: every edition counts from page load.</p></div>
+ <div class="tools"><select class="field" id="rankWindow" aria-label="Ranking window"><option value="session">Whole session</option><option value="10m">Last 10 minutes</option><option value="1h">Last hour</option></select>
+ <button class="btn" id="resetRank">↺ Reset counts</button></div></div>
+ <div class="two">
+  <section class="card pad"><h3 style="margin-top:0">🏆 Most active editions</h3><div id="langRank"></div></section>
+  <section class="card pad"><h3 style="margin-top:0">📚 Most edited articles</h3>
+   <div class="tools" style="margin-bottom:8px"><select class="field" id="rankArticleLang" aria-label="Article language filter"></select></div>
+   <div id="artRank"></div><p class="sub">Tap an article to open its full history.</p></section>
+ </div>
+</section>
+
+<section class="view" id="v-articles">
+ <div class="head"><div><div class="eyebrow">Knowledge in motion</div><h2>Articles & their history</h2>
+ <p>Most edited articles this session — or search any article in any language and explore its real history: daily, monthly, yearly, 3 years, 5 years, all time.</p></div></div>
+ <div class="card pad">
+  <div class="tools"><select class="field" id="artLang" aria-label="Article language"></select>
+  <input class="field search" id="artSearch" type="search" placeholder="Search any article… e.g. Pakistan, Earth, Cricket" aria-label="Search article">
+  <button class="btn primary" id="artGo">Explore history</button></div>
+  <div id="artResults"></div>
+ </div>
+ <div class="head"><div><h2>Most edited this session</h2><p>Tap a row for full history.</p></div></div>
+ <div class="card pad" id="articlesList"></div>
+</section>
+
+<section class="view" id="v-history">
+ <div class="head"><div><div class="eyebrow">Observed history</div><h2>Activity over time</h2>
+ <p>What this browser has observed, saved locally. For an article's true long history, use Articles → Explore history.</p></div>
+ <div class="chips" id="ranges">
+  <button class="chip on" data-range="1h">1 hour</button><button class="chip" data-range="24h">24 hours</button>
+  <button class="chip" data-range="7d">7 days</button><button class="chip" data-range="30d">30 days</button></div></div>
+ <div class="card pad">
+  <div class="tools"><label class="sub">Language <select class="field" id="histLang"></select></label>
+  <label class="sub">Compare <select class="field" id="histCompare"></select></label></div>
+  <h3 id="chartTitle">Observed edits</h3>
+  <canvas class="chart" id="histChart" aria-label="Observed edit count chart"></canvas>
+  <p class="sub" id="histEmpty" hidden>Not enough observed history yet — it grows while this page is open.</p>
+ </div>
+ <div class="two" style="margin-top:13px">
+  <div class="card pad"><h3 style="margin-top:0">Edits by language (session)</h3><canvas class="chart" id="shareChart"></canvas></div>
+  <div class="card pad"><h3 style="margin-top:0">Edit sizes</h3><canvas class="chart" id="sizeChart"></canvas></div>
+ </div>
+</section>
+
+<section class="view" id="v-languages">
+ <div class="head"><div><div class="eyebrow">Choose your signal</div><h2>Language editions</h2>
+ <p>Pick English only, a few favourites, or every language at once. Each edition has its own colour, pulse and gentle tone.</p></div>
+ <span class="pill" id="selLabel">All languages</span></div>
+ <div class="card pad">
+  <div class="tools"><input class="field search" id="langSearch" type="search" placeholder="Search language or code…">
+  <button class="btn primary" id="langAll">🌐 All languages</button><button class="btn" id="langEnglish">English only</button>
+  <button class="btn" id="langClear">Clear</button></div>
+  <div class="langlist" id="picker"></div>
+ </div>
+ <div class="head"><div><h2>Language identities</h2><p>Preview each edition's colour pulse and sound.</p></div></div>
+ <div class="card pad"><div class="legend" id="legend"></div></div>
+</section>
+
+<section class="view" id="v-editors">
+ <div class="head"><div><div class="eyebrow">Contributor activity</div><h2>Most active editors</h2>
+ <p>Session counts from article edits and new pages.</p></div></div>
+ <div class="card pad" id="editorsList"></div>
+</section>
+
+<section class="view" id="v-sound">
+ <div class="head"><div><div class="eyebrow">Audio identity</div><h2>Sound & ambience</h2>
+ <p>Every language sings in its own gentle tone. Sound is opt-in and softly throttled so it stays peaceful.</p></div></div>
+ <div id="soundStage"></div>
+ <div class="card pad" style="margin-top:12px"><button class="btn" data-goto="languages">Explore language sounds →</button></div>
+</section>
+
+<section class="view" id="v-settings">
+ <div class="head"><div><div class="eyebrow">Personal observatory</div><h2>Settings</h2><p>Preferences stay in this browser.</p></div></div>
+ <div class="settings">
+  <div class="card setting" id="soundSetting"><h3>🎵 Sound & ambience</h3>
+   <label><input type="checkbox" id="soundOn"> Language tones</label>
+   <label><input type="checkbox" id="ambientOn"> Gentle ambient bed</label>
+   <label>Volume <b id="volText">18%</b></label><input type="range" id="volume" min="0" max="50" value="18"></div>
+  <div class="card setting"><h3>✨ Motion</h3>
+   <label>Animation <b id="motionText">Gentle</b></label><input type="range" id="motion" min="0" max="100" value="65">
+   <label><input type="checkbox" id="minimal"> Minimal motion</label></div>
+  <div class="card setting"><h3>📰 Feed</h3>
+   <label><input type="checkbox" id="hideBots" checked> Hide bot edits</label>
+   <label><input type="checkbox" id="hideLogs" checked> Hide logs & categories</label>
+   <label>Visible events <select class="field" id="feedLimit"><option>20</option><option selected>35</option><option>60</option><option>100</option></select></label></div>
+  <div class="card setting"><h3>💾 Local data</h3><p class="sub">Export or clear locally observed history.</p>
+   <div class="tools"><button class="btn" id="exportJson">Export JSON</button><button class="btn" id="exportCsv">Export CSV</button><button class="btn" id="eraseHist">Clear history</button></div></div>
+ </div>
+</section>
+
+<section class="view" id="v-about">
+ <div class="head"><div><div class="eyebrow">Open knowledge, observed quietly</div><h2>About</h2></div></div>
+ <div class="card pad">
+  <h3>Data</h3><p class="sub">Live public events from <a href="https://stream.wikimedia.org/v2/stream/recentchange" target="_blank" rel="noopener">Wikimedia EventStreams</a>. Article history uses the public MediaWiki API and Wikimedia Pageviews API. No account, no key, no tracking.</p>
+  <h3>The globe</h3><p class="sub">An abstract visual metaphor. Pulses show language-edition activity, never editor locations — the stream has no reliable geolocation and this project never infers it.</p>
+  <h3>Honest counts</h3><p class="sub">Live rankings count edits this browser received since page load. Article history (revisions, editors, pageviews) is real data fetched from Wikimedia for the exact article you open.</p>
+  <h3>Project</h3><p class="sub"><a href="https://github.com/Bulk-Tools/wikipedia-earth-live" target="_blank" rel="noopener">Bulk-Tools/wikipedia-earth-live</a> · Independent project, not affiliated with the Wikimedia Foundation. Private preview — not public yet.</p>
+ </div>
+</section>
+</main>
+<footer class="footer"><span>WIKIPEDIA MULTIVERSE · Independent observatory</span><span>Public Wikimedia data · Local-first · No editor geolocation</span><span id="footStatus">Connecting…</span></footer>
+</div>
+<div id="toast" role="status" aria-live="polite"></div>
+<div class="detail" id="detail" role="dialog" aria-modal="true" aria-labelledby="detailTitle">
+ <div class="detailbox"><div class="detailtop"><div><div class="eyebrow" id="detailEyebrow">Change details</div><h2 id="detailTitle">Wikipedia edit</h2></div>
+ <button class="btn" id="detailClose">Close ✕</button></div><div id="detailBody"></div></div>
+</div>
 <script>
-(function(){
 'use strict';
-const ENDPOINT='https://stream.wikimedia.org/v2/stream/recentchange',KEY='wiki-earth';
-const popular=[['en','English','enwiki'],['de','German','dewiki'],['fr','French','frwiki'],['es','Spanish','eswiki'],['ja','Japanese','jawiki'],['ru','Russian','ruwiki'],['zh','Chinese','zhwiki'],['ar','Arabic','arwiki'],['pt','Portuguese','ptwiki'],['it','Italian','itwiki'],['pl','Polish','plwiki'],['uk','Ukrainian','ukwiki'],['fa','Persian','fawiki'],['nl','Dutch','nlwiki'],['sv','Swedish','svwiki'],['ko','Korean','kowiki'],['tr','Turkish','trwiki'],['id','Indonesian','idwiki'],['he','Hebrew','hewiki'],['simple','Simple English','simplewiki'],['bn','Bengali','bnwiki'],['hi','Hindi','hiwiki'],['ur','Urdu','urwiki'],['ta','Tamil','tawiki'],['vi','Vietnamese','viwiki'],['cs','Czech','cswiki'],['fi','Finnish','fiwiki'],['no','Norwegian','nowiki'],['el','Greek','elwiki'],['th','Thai','thwiki'],['commons','Wikimedia Commons','commonswiki'],['wikidata','Wikidata','wikidatawiki']];
-const langs=new Map(popular.map(x=>[x[2],{code:x[2],name:x[1],short:x[0]}]));
-const $=id=>document.getElementById(id),s={events:[],counts:{},articles:{},editors:{},sizes:[],total:0,newPages:0,bots:0,humans:0,active:new Set(),last:0,start:Date.now(),paused:false,queue:[],selected:['enwiki'],all:false,source:null,range:'1h',sound:false,ambient:false,volume:.18,motion:.6,minimal:false,light:false,globeAngle:0,globeVelocity:0,globeZoom:1,globePointers:new Map(),highlightWiki:'',lastFeedTopKey:'',metricFrames:{},hideLogs:true,collapseBursts:true,dedupeRecent:{},showPerf:false,fpsFrames:0,fpsAt:0,nextMilestone:1000,toastTimer:null,hideBots:false,hideMinor:false,limit:100,muted:new Set(),audio:null,ambientNodes:[],lastSound:0,history:loadHistory(),lastSave:0,session:new Date(),lastRank:{},sessionEvents:[],botByWiki:{},humanByWiki:{},newByWiki:{},sizeByWiki:{},projects:false,ripples:[],lastEventAt:0,wasReconnected:false,renderTimer:0,rankWindow:'session',rankStart:Date.now()/1000,reconnectAttempt:0,reconnectTimer:null};
-const PREFS_VERSION=2;
-function parseStored(key,fallback){try{let raw=localStorage.getItem(key);if(!raw)return fallback;let value=JSON.parse(raw);return value&&typeof value==='object'&&!Array.isArray(value)?value:fallback}catch(error){console.warn('[Wikipedia Earth] Ignoring invalid stored data for '+key,error);return fallback}}
-function loadHistory(){let raw=parseStored(KEY+':history',{}),out={};Object.entries(raw).forEach(([bucket,counts])=>{if(!/^(d)?\d+$/.test(bucket)||!counts||typeof counts!=='object'||Array.isArray(counts))return;let clean={};Object.entries(counts).forEach(([wiki,value])=>{let n=Number(value);if(/^[a-z0-9_-]+wiki$/.test(wiki)&&Number.isFinite(n)&&n>=0)clean[wiki]=Math.floor(n)});if(Object.keys(clean).length)out[bucket]=clean});return out}
-function prefs(){let stored=null;try{stored=localStorage.getItem(KEY+':prefs')}catch(error){console.warn('[Wikipedia Earth] Preferences storage unavailable; using safe defaults',error)}let p=parseStored(KEY+':prefs',{}),validCodes=Array.isArray(p.selected)?p.selected.map(v=>String(v).toLowerCase()).map(v=>v.endsWith('wiki')?v:v+'wiki').filter(v=>/^[a-z0-9_-]+wiki$/.test(v)):['enwiki'];s.selected=[...new Set(validCodes)];if(!s.selected.length&&!p.all)s.selected=['enwiki'];s.all=stored===null?true:!!p.all;s.sound=!!p.sound;s.ambient=!!p.ambient;s.volume=Number.isFinite(Number(p.volume))?Math.max(0,Math.min(1,Number(p.volume))):.18;s.motion=Number.isFinite(Number(p.motion))?Math.max(0,Math.min(1,Number(p.motion))):.6;s.minimal=!!p.minimal;s.light=!!p.light;s.hideBots=p.hideBots!==false;s.hideMinor=!!p.hideMinor;s.hideLogs=p.hideLogs!==false;s.collapseBursts=p.collapseBursts!==false;s.limit=Number.isFinite(Number(p.limit))?Math.max(20,Math.min(300,Math.floor(Number(p.limit)))):100;s.muted=new Set(Array.isArray(p.muted)?p.muted.filter(v=>typeof v==='string'&&/^[a-z0-9_-]+wiki$/.test(v)):[]);s.projects=!!p.projects;s.rankWindow=['session','10m','1h'].includes(p.rankWindow)?p.rankWindow:'session';s.showPerf=!!p.showPerf;try{localStorage.setItem(KEY+':prefs',JSON.stringify({version:PREFS_VERSION,selected:s.selected,all:s.all,sound:s.sound,ambient:s.ambient,volume:s.volume,motion:s.motion,minimal:s.minimal,light:s.light,hideBots:s.hideBots,hideMinor:s.hideMinor,limit:s.limit,muted:Array.from(s.muted),projects:s.projects,rankWindow:s.rankWindow,hideLogs:s.hideLogs,collapseBursts:s.collapseBursts,showPerf:s.showPerf}))}catch(error){console.warn('[Wikipedia Earth] Could not migrate preferences',error)}}
-function savePrefs(){try{localStorage.setItem(KEY+':prefs',JSON.stringify({version:PREFS_VERSION,selected:s.selected,all:s.all,sound:s.sound,ambient:s.ambient,volume:s.volume,motion:s.motion,minimal:s.minimal,light:s.light,hideBots:s.hideBots,hideMinor:s.hideMinor,limit:s.limit,muted:Array.from(s.muted),projects:s.projects,rankWindow:s.rankWindow,hideLogs:s.hideLogs,collapseBursts:s.collapseBursts,showPerf:s.showPerf}))}catch(e){}}
-function saveHistory(){try{localStorage.setItem(KEY+':history',JSON.stringify(s.history))}catch(e){}}
+const $=id=>document.getElementById(id);
+const POPULAR=[['en','English'],['de','German'],['fr','French'],['es','Spanish'],['ja','Japanese'],['ru','Russian'],['zh','Chinese'],['ar','Arabic'],['pt','Portuguese'],['it','Italian'],['pl','Polish'],['uk','Ukrainian'],['fa','Persian'],['nl','Dutch'],['sv','Swedish'],['ko','Korean'],['tr','Turkish'],['id','Indonesian'],['he','Hebrew'],['simple','Simple English'],['bn','Bengali'],['hi','Hindi'],['ur','Urdu'],['ta','Tamil'],['vi','Vietnamese'],['cs','Czech'],['fi','Finnish'],['no','Norwegian'],['el','Greek'],['th','Thai'],['ceb','Cebuano'],['vi','Vietnamese']];
+const langs=new Map();POPULAR.forEach(([c,n])=>langs.set(c+'wiki',{code:c+'wiki',short:c,name:n}));
+const S={events:[],counts:{},articles:{},editors:{},botBy:{},newBy:{},sizes:[],session:[],total:0,active:new Set(),
+ selected:new Set(['enwiki']),all:true,paused:false,queue:[],source:null,start:Date.now(),lastAt:0,
+ sound:false,ambient:false,volume:.18,motion:.65,minimal:false,hideBots:true,hideLogs:true,limit:35,
+ muted:new Set(),audio:null,ambientNodes:[],lastSound:0,ripples:[],angle:0,velocity:0,zoom:1,pointers:new Map(),
+ range:'1h',rankWindow:'session',rankStart:0,lastRank:{},history:{},lastSave:0,milestone:1000,feedDirty:true,rankDirty:true};
+try{S.history=JSON.parse(localStorage.getItem('wm:history')||'{}')||{}}catch(e){S.history={}}
 function esc(v){return String(v==null?'':v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-function fmt(n){return Number(n||0).toLocaleString()}
-function reducedMotion(){return !!(s.minimal||(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches))}
-function hash(code){let h=0;for(let i=0;i<code.length;i++)h=(h*31+code.charCodeAt(i))%360;return h}
-function color(code){let p={enwiki:'#75c8bd',dewiki:'#d7b47b',frwiki:'#b6a0e1',eswiki:'#e39b83',jawiki:'#e48ba2',ruwiki:'#8fb8e8',zhwiki:'#d9cf86',arwiki:'#86c7a0',ptwiki:'#81b9d4',itwiki:'#d3a17d',commonswiki:'#a4b8c9',wikidatawiki:'#a5a0df'};return p[code]||'hsl('+hash(code)+' 58% 70%)'}
-function language(code){if(!langs.has(code)){let short=code.replace(/wiki$/,'');let special={'simple':'Simple English','zh_min_nan':'Min Nan Chinese','be_x_old':'Belarusian (Taraškievica)','bat_smg':'Samogitian','roa_rup':'Aromanian'};let tag=short.replace(/_/g,'-').split('-')[0],name=special[short];if(!name){try{name=new Intl.DisplayNames(['en'],{type:'language'}).of(tag)}catch(e){}}if(!name||name.toLowerCase()===tag.toLowerCase()||name.toLowerCase()===short.toLowerCase())name=short.toUpperCase();langs.set(code,{code,name,short})}return langs.get(code)}
-
-function ago(ts){let n=Math.max(0,Math.floor(Date.now()/1000-ts));return n<5?'just now':n<60?n+'s ago':n<3600?Math.floor(n/60)+'m ago':Math.floor(n/3600)+'h ago'}
-function projectBase(e){let w=e.wiki||'';if(e.server_url)return e.server_url.replace(/\/$/,'');if(w==='commonswiki')return 'https://commons.wikimedia.org';if(w==='wikidatawiki')return 'https://www.wikidata.org';if(w==='specieswiki')return 'https://species.wikimedia.org';if(w==='metawiki')return 'https://meta.wikimedia.org';let code=w.replace(/wiki$/,'');return 'https://'+code+'.wikipedia.org'}
-function articleUrl(e){return projectBase(e)+'/wiki/'+encodeURIComponent(e.title||'').replace(/%20/g,'_').replace(/%2F/gi,'/').replace(/%3A/gi,':')}
-function userUrl(e){let name=e.user||'';return name&&name!=='Anonymous editor'?projectBase(e)+'/wiki/Special:Contributions/'+encodeURIComponent(name).replace(/%20/g,'_'):projectBase(e)+'/wiki/Special:RecentChanges'}
-function diffUrl(e){let b=projectBase(e),n=e.revision&&e.revision.new,o=e.revision&&e.revision.old;return n?b+'/w/index.php?diff='+encodeURIComponent(n)+(o?'&oldid='+encodeURIComponent(o):''):articleUrl(e)}
-function normalize(r){let wiki=r.wiki||'unknownwiki',l=r.length||{},rev=r.revision||{};language(wiki);let ts=Number(r.timestamp)||Date.now()/1000;return{key:[wiki,r.id||'',ts].join('|'),id:String(r.id||''),wiki,title:r.title||'(untitled page)',user:r.user||'Anonymous editor',comment:r.comment||'',type:r.type||'edit',timestamp:ts,bot:!!r.bot,minor:!!r.minor,patrolled:!!r.patrolled,namespace:r.namespace,delta:(Number(l.new)||0)-(Number(l.old)||0),oldLength:l.old==null?null:Number(l.old),newLength:l.new==null?null:Number(l.new),revision:rev,logType:r.log_type||'',logAction:r.log_action||'',server_url:r.server_url||'',isProject:!isWikipediaEdition(wiki)}}
-function isWikipediaEdition(w){return /^[a-z0-9_-]+wiki$/.test(w)&&!/(commons|wikidata|meta|mediawiki|species|incubator|sources|strategy|voyage|quote|news|books|education|foundation|outreach|chapter|test|donate)wiki$/.test(w)}
-function chosen(e){return s.all||s.selected.includes(e.wiki)}
-function record(e){s.total++;s.active.add(e.wiki);s.counts[e.wiki]=(s.counts[e.wiki]||0)+1;let ak=e.wiki+'|'+e.title;s.articles[ak]=(s.articles[ak]||0)+1;let ek=e.wiki+'|'+e.user;s.editors[ek]=(s.editors[ek]||0)+1;s.sizes.push(e.delta);if(s.sizes.length>700)s.sizes.shift();s.botByWiki[e.wiki]=(s.botByWiki[e.wiki]||0)+(e.bot?1:0);s.humanByWiki[e.wiki]=(s.humanByWiki[e.wiki]||0)+(e.bot?0:1);s.newByWiki[e.wiki]=(s.newByWiki[e.wiki]||0)+(e.type==='new'?1:0);(s.sizeByWiki[e.wiki]||(s.sizeByWiki[e.wiki]=[])).push(e.delta);if(s.sizeByWiki[e.wiki].length>700)s.sizeByWiki[e.wiki].shift();s.sessionEvents.push(e);if(s.sessionEvents.length>50000)s.sessionEvents.shift();if(e.type==='edit'||e.type==='new'){let m=Math.floor(e.timestamp/60)*60,d=Math.floor(e.timestamp/86400)*86400;s.history[m]=s.history[m]||{};s.history[m][e.wiki]=(s.history[m][e.wiki]||0)+1;s.history['d'+d]=s.history['d'+d]||{};s.history['d'+d][e.wiki]=(s.history['d'+d][e.wiki]||0)+1;}if(s.total%20===0||Date.now()-s.lastSave>30000){saveHistory();s.lastSave=Date.now()}}
-function selectedCodes(){return s.all?Array.from(langs.keys()).filter(isWikipediaEdition):s.selected.filter(isWikipediaEdition)}
-function selectedEvents(){let codes=new Set(selectedCodes());return s.sessionEvents.filter(e=>codes.has(e.wiki))}
-function selectedCounts(){let out={};selectedCodes().forEach(k=>{if(s.counts[k])out[k]=s.counts[k]});return out}
-function includeWiki(e){return chosen(e)&&(s.projects||isWikipediaEdition(e.wiki))}
-function pruneHistory(){let cutoff=Date.now()/1000-35*86400;Object.keys(s.history).forEach(k=>{let t=Number(k[0]==='d'?k.slice(1):k);if(t<cutoff)delete s.history[k]});saveHistory()}
-function event(raw){return safeRun('event processing',()=>{let before=langs.size,e=normalize(raw),newEdition=langs.size!==before;if(e.type==='categorize'){let dk=[e.wiki,e.type,e.title,e.user,e.comment].join('|'),last=s.dedupeRecent[dk]||0;if(e.timestamp-last<45)return;s.dedupeRecent[dk]=e.timestamp;if(Object.keys(s.dedupeRecent).length>2500){let cutoff=e.timestamp-120;Object.keys(s.dedupeRecent).forEach(k=>{if(s.dedupeRecent[k]<cutoff)delete s.dedupeRecent[k]})}}record(e);s.last=Date.now();s.lastEventAt=s.last;if(s.source&&s.source.readyState===EventSource.OPEN)connection('live','Live stream');if(newEdition&&$('v-languages').classList.contains('active'))languageView();if(s.paused){s.queue.push(e);if(s.queue.length>1500)s.queue.shift()}else show(e);if(!s.renderTimer)s.renderTimer=setTimeout(()=>{s.renderTimer=0;safeRun('feed render',()=>renderAll(false))},350)})}
-function celebrate(n){let el=$('milestoneToast');el.textContent=n.toLocaleString()+' selected-edition edits observed · thank you for exploring';el.classList.add('show');clearTimeout(s.toastTimer);s.toastTimer=setTimeout(()=>el.classList.remove('show'),3200)}function show(e){s.events.unshift(e);if(s.events.length>500)s.events.pop();if(includeWiki(e)){let now=performance.now(),leaders=top(selectedCounts(),4).map(x=>x[0]);if(leaders.includes(e.wiki)){let r=s.ripples.find(x=>x.wiki===e.wiki);if(r){r.hits=(r.hits||1)+1;if(now-r.at>850)r.at=now}else if(s.ripples.length<4)s.ripples.push({wiki:e.wiki,at:now,hits:1});else{let weakest=s.ripples.slice().sort((a,b)=>(s.counts[a.wiki]||0)-(s.counts[b.wiki]||0))[0];if((s.counts[e.wiki]||0)>(s.counts[weakest.wiki]||0)){s.ripples=s.ripples.filter(x=>x!==weakest);s.ripples.push({wiki:e.wiki,at:now,hits:1})}}}tone(e.wiki,false);let n=selectedCodes().reduce((v,k)=>v+(s.counts[k]||0),0);if(n>=s.nextMilestone){celebrate(s.nextMilestone);s.nextMilestone=Math.floor(n/1000+1)*1000}}}
-
-function renderAll(updateMetrics=true){return safeRun('render cycle',()=>{if($('v-live').classList.contains('active')){safeRun('feed render',feed);safeRun('leader render',mini)}if(updateMetrics)safeRun('metrics',stats);if(!document.hidden)safeRun('globe render',draw)})}
-function connection(mode,msg){$('status').textContent=msg;$('footStatus').textContent=msg;$('dot').className='dot '+(mode==='live'?'live':mode==='off'?'off':'');$('feed').classList.toggle('loading',mode==='wait')}
-function connect(){if(s.reconnectTimer){clearTimeout(s.reconnectTimer);s.reconnectTimer=null}if(s.source)s.source.close();connection('wait','Connecting');let es=new EventSource(ENDPOINT);s.source=es;es.onopen=()=>{let reconnected=s.wasReconnected;s.wasReconnected=false;s.reconnectAttempt=0;connection('live',reconnected?'Reconnected':'Live stream')};es.onmessage=e=>{try{let r=JSON.parse(e.data);if(r.meta&&r.meta.domain==='canary')return;if(['edit','new','log','categorize'].includes(r.type))event(r)}catch(x){console.error('[Wikipedia Earth] stream message failed',x);reportRuntimeError('Live stream message',x)}};es.onerror=()=>{s.wasReconnected=true;es.close();let delay=Math.min(30000,1000*Math.pow(2,Math.min(s.reconnectAttempt++,5)));connection('wait','Reconnecting in '+Math.round(delay/1000)+'s');s.reconnectTimer=setTimeout(()=>{if(s.source===es)connect()},delay)}}
-function visible(){let q=$('search').value.trim().toLowerCase(),type=$('type').value,list=s.events.filter(e=>includeWiki(e)&&(!s.hideBots||!e.bot)&&(!s.hideMinor||!e.minor)&&(!s.hideLogs||!['log','categorize'].includes(e.type))&&(type==='all'||e.type===type)&&(!q||(e.title+' '+e.user+' '+language(e.wiki).name+' '+e.comment+' '+e.wiki).toLowerCase().includes(q)));if(s.collapseBursts){let out=[],last='';list.forEach(e=>{let k=e.wiki+'|'+e.user+'|'+e.type,prev=out[out.length-1];if(prev&&k===last&&prev.timestamp-e.timestamp<45){prev.burstCount=(prev.burstCount||1)+1}else{out.push({...e,burstCount:1});last=k}});list=out}return list.slice(0,s.limit)}
-
-function feed(){let list=visible(),topKey=list[0]&&list[0].key,animateTop=topKey&&topKey!==s.lastFeedTopKey;$('feed').innerHTML=list.length?list.map((e,i)=>'<article class="event'+(i===0&&animateTop?' new-arrival':'')+'" data-wiki="'+esc(e.wiki)+'" data-key="'+esc(e.key)+'"><div class="time">'+new Date(e.timestamp*1000).toLocaleTimeString()+'<div class="meta">'+ago(e.timestamp)+'</div></div><div class="langcol"><span class="lang" data-wiki="'+esc(e.wiki)+'" style="--c:'+color(e.wiki)+'"><i class="swatch"></i>'+esc(language(e.wiki).name)+'</span><div class="meta">'+esc(e.wiki)+'</div></div><div><a class="title" data-article-link target="_blank" rel="noopener" href="'+esc(articleUrl(e))+'">'+esc(e.title)+'</a><div class="meta">'+esc(e.user)+(e.bot?' · bot':'')+(e.minor?' · minor':'')+' · '+esc(e.comment||'No summary')+(e.burstCount>1?' · '+e.burstCount+' similar events grouped':'')+'</div><button class="btn detail-open" data-key="'+esc(e.key)+'" aria-label="Details for '+esc(e.title)+'">Inspect edit</button></div><div><span class="type '+esc(e.type)+'">'+esc(e.type)+'</span><div class="delta '+(e.delta>=0?'pos':'neg')+'">'+(e.delta>0?'+':'')+fmt(e.delta)+' B</div></div></article>').join(''):'<div class="empty">'+(s.events.length?'<strong>No events match the current filters.</strong><p>Try clearing search or showing more event types.</p><button class="btn" type="button" id="showAllEvents">Show all events</button>':'Waiting for public Wikimedia changes…')+'</div>';if(topKey)s.lastFeedTopKey=topKey;let showAll=$('showAllEvents');if(showAll)showAll.onclick=()=>{$('search').value='';$('type').value='all';s.hideBots=false;s.hideMinor=false;s.hideLogs=false;$('feedHideBots').checked=false;$('feedHideLogs').checked=false;$('hideBots').checked=false;$('hideMinor').checked=false;savePrefs();feed()}}
-
-function tickMetric(id,value){let el=$(id),next=String(value),old=el.textContent;if(old===next)return;let a=old.match(/^([\d,]+)(.*)$/),b=next.match(/^([\d,]+)(.*)$/);if(a&&b&&a[2]===b[2]&&!reducedMotion()&&s.motion>0){let from=Number(a[1].replace(/,/g,'')),to=Number(b[1].replace(/,/g,''));if(Number.isFinite(from)&&Number.isFinite(to)&&Math.abs(to-from)<1000000){if(s.metricFrames[id])cancelAnimationFrame(s.metricFrames[id]);let start=performance.now(),duration=360;const step=now=>{let p=Math.min(1,(now-start)/duration),ease=1-Math.pow(1-p,3);el.textContent=Math.round(from+(to-from)*ease).toLocaleString()+b[2];if(p<1)s.metricFrames[id]=requestAnimationFrame(step);else{s.metricFrames[id]=0;el.textContent=next}};s.metricFrames[id]=requestAnimationFrame(step);return}}el.textContent=next}function tickPercentPair(h,b){let he=$('human'),be=$('bots'),fh=parseInt(he.textContent,10)||0,fb=parseInt(be.textContent,10)||0;if(!h&&!b){he.textContent='0%';be.textContent='0%';return}if(fh+fb===0||reducedMotion()||s.motion===0){he.textContent=h+'%';be.textContent=b+'%';return}if(s.metricFrames.human)cancelAnimationFrame(s.metricFrames.human);if(s.metricFrames.bots)cancelAnimationFrame(s.metricFrames.bots);let start=performance.now(),duration=360;const step=now=>{let p=Math.min(1,(now-start)/duration),ease=1-Math.pow(1-p,3),human=Math.round(fh+(h-fh)*ease),bot=100-human;he.textContent=human+'%';be.textContent=bot+'%';if(p<1){let id=requestAnimationFrame(step);s.metricFrames.human=id;s.metricFrames.bots=id}else{s.metricFrames.human=0;s.metricFrames.bots=0;he.textContent=h+'%';be.textContent=b+'%'}};let id=requestAnimationFrame(step);s.metricFrames.human=id;s.metricFrames.bots=id}
-function statsUnsafe(){let codes=selectedCodes(),n=codes.reduce((a,k)=>a+(s.counts[k]||0),0),m=selectedEvents().filter(e=>Date.now()/1000-e.timestamp<60).length,bots=codes.reduce((a,k)=>a+(s.botByWiki[k]||0),0),news=codes.reduce((a,k)=>a+(s.newByWiki[k]||0),0),active=codes.filter(k=>(s.counts[k]||0)>0).length,b=n?Math.round(bots/n*100):0,h=n?100-b:0;tickMetric('total',fmt(n));tickMetric('rate',m);tickMetric('active',active);tickPercentPair(h,b);tickMetric('new',fmt(news));tickMetric('minute',m);$('bar').style.width=Math.min(100,m/50*100)+'%';let t=Math.floor((Date.now()-s.start)/1000);$('uptime').textContent=String(Math.floor(t/60)).padStart(2,'0')+':'+String(t%60).padStart(2,'0');$('last').textContent=s.last?ago(s.last/1000):'Waiting';$('started').textContent=s.session.toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'});if(s.showPerf&&(document.hidden||!s.motion||reducedMotion()||!globeObserverVisible))$('fpsValue').textContent=document.hidden?'Paused (tab hidden)':!globeObserverVisible?'Paused (globe off-screen)':'Paused (motion off)';if(s.lastEventAt&&Date.now()-s.lastEventAt>45000&&s.source&&s.source.readyState===EventSource.OPEN)connection('live','Connected · no recent changes')}
-
-function stats(){return safeRun('metrics',statsUnsafe)}function top(obj,n){return Object.entries(obj).sort((a,b)=>b[1]-a[1]).slice(0,n)}
-function table(items,fn){return items.length?'<table class="table"><thead><tr><th>#</th><th>Name</th><th>Count</th></tr></thead><tbody>'+items.map((x,i)=>'<tr>'+fn(x,i)+'</tr>').join('')+'</tbody></table>':'<div class="empty">No observed data yet.</div>'}
-function rankings(){let now=Date.now()/1000,win=$('rankWindow')?$('rankWindow').value:'session',windowCut=win==='10m'?now-600:win==='1h'?now-3600:0,cut=Math.max(s.rankStart||0,windowCut),events=s.sessionEvents.filter(e=>(s.projects||isWikipediaEdition(e.wiki))&&e.timestamp>=cut),lc={},ac={},ec={};events.forEach(e=>{lc[e.wiki]=(lc[e.wiki]||0)+1;if((e.type==='edit'||e.type==='new')&&Number(e.namespace||0)===0){let ak=e.wiki+'|'+e.title;ac[ak]=(ac[ak]||0)+1;let ek=e.wiki+'|'+e.user;ec[ek]=(ec[ek]||0)+1}});let articleLang=$('rankArticleLang')&&$('rankArticleLang').value||'',articleCounts={};Object.entries(ac).forEach(([k,v])=>{if(!articleLang||k.startsWith(articleLang+'|'))articleCounts[k]=v});let ls=top(lc,15),as=top(articleCounts,12),es=top(ec,12),previous=new Map(Array.from($('langrank').querySelectorAll('[data-rank-id]')).map(el=>[el.dataset.rankId,el.getBoundingClientRect().top]));$('langrank').innerHTML=ls.length?'<table class="table"><thead><tr><th>Rank</th><th>Edition</th><th>Events</th><th>Move</th><th>Gap above / below</th></tr></thead><tbody>'+ls.map((x,i)=>{let old=s.lastRank[x[0]],move=old==null?'—':i<old?'▲ overtook':i>old?'▼ fell':'—';s.lastRank[x[0]]=i;return'<tr data-wiki="'+esc(x[0])+'" data-rank-id="'+esc(x[0])+'" class="'+(move==='▲ overtook'?'overtake':'')+'"><td class="rank">'+(i+1)+'</td><td><span class="lang" data-wiki="'+esc(x[0])+'" style="--c:'+color(x[0])+'"><i class="swatch"></i>'+esc(language(x[0]).name)+'</span><div class="meta">'+esc(x[0])+'</div></td><td>'+fmt(x[1])+'</td><td>'+move+'</td><td class="meta">'+(i?fmt(ls[i-1][1]-x[1])+' behind above':'Leader')+' · '+(i<ls.length-1?fmt(x[1]-ls[i+1][1])+' ahead of below':'—')+'</td></tr>'}).join('')+'</tbody></table>':'<div class="empty">No matching Wikipedia activity in this window.</div>';if(!matchMedia('(prefers-reduced-motion: reduce)').matches){$('langrank').querySelectorAll('[data-rank-id]').forEach(el=>{let old=previous.get(el.dataset.rankId);if(old!=null){let dy=old-el.getBoundingClientRect().top;if(Math.abs(dy)>1)el.animate([{transform:'translateY('+dy+'px)'},{transform:'translateY(0)'}],{duration:360,easing:'ease-out'})}})}$('artRank').innerHTML=table(as,(x)=>{let p=x[0].split('|');return'<td>'+esc(p[1])+'</td><td>'+fmt(x[1])+'</td>'});$('editRank').innerHTML=table(es,(x)=>{let p=x[0].split('|');return'<td>'+esc(p[1])+'</td><td>'+fmt(x[1])+'</td>'});$('editors').innerHTML=table(es,(x)=>{let p=x[0].split('|');return'<td>'+esc(p[1])+'</td><td>'+fmt(x[1])+'</td>'});$('articles').innerHTML=as.length?'<table class="table"><thead><tr><th>Rank</th><th>Article</th><th>Edition</th><th>Edit events</th></tr></thead><tbody>'+as.map((x,i)=>{let p=x[0].split('|');return'<tr><td>'+(i+1)+'</td><td>'+esc(p.slice(1).join('|'))+'</td><td>'+esc(language(p[0]).name)+'</td><td>'+fmt(x[1])+'</td></tr>'}).join('')+'</tbody></table>':'<div class="empty">No article edits observed yet. This list populates as namespace-0 edit and new-page events arrive.</div>'}
-
-function mini(){$('mini').innerHTML=table(top(selectedCounts(),5),(x,i)=>'<td class="rank">'+(i+1)+'</td><td><span class="lang" style="--c:'+color(x[0])+'"><i class="swatch"></i>'+esc(language(x[0]).name)+'</span></td><td>'+fmt(x[1])+'</td>')}
-function chart(c,values,compare,label){let w=c.clientWidth||500,h=c.clientHeight||210,d=Math.min(2,devicePixelRatio||1),x=c.getContext('2d');c.width=w*d;c.height=h*d;x.scale(d,d);x.clearRect(0,0,w,h);let p={l:38,r:8,t:14,b:28},cw=w-p.l-p.r,ch=h-p.t-p.b,max=Math.max(1,...values,...(compare||[]));x.strokeStyle=getComputedStyle(document.body).getPropertyValue('--line');x.fillStyle=getComputedStyle(document.body).getPropertyValue('--muted');x.font='10px system-ui';for(let i=0;i<4;i++){let y=p.t+ch*i/3;x.beginPath();x.moveTo(p.l,y);x.lineTo(w-p.r,y);x.stroke();x.fillText(String(Math.round(max*(1-i/3))),2,y+3)}x.fillText('Time →',w/2,h-4);x.save();x.translate(10,h/2);x.rotate(-Math.PI/2);x.fillText('Events',0,0);x.restore();function line(vals,col){if(!vals||!vals.length)return;x.beginPath();vals.forEach((v,i)=>{let xx=p.l+(vals.length===1?0:i/(vals.length-1)*cw),yy=p.t+ch-v/max*ch;i?x.lineTo(xx,yy):x.moveTo(xx,yy)});x.strokeStyle=col;x.lineWidth=2;x.stroke()}line(values,'#7bd1c6');line(compare,'#d9bd88')}
-function chartBars(c,items){let w=c.clientWidth||500,h=c.clientHeight||210,d=Math.min(2,devicePixelRatio||1),x=c.getContext('2d');c.width=w*d;c.height=h*d;x.scale(d, d);x.clearRect(0,0,w,h);let max=Math.max(1,...items.map(z=>z.value)),n=Math.min(18,items.length),slot=(w-40)/Math.max(1,n),barW=Math.max(5,slot*.62);items.slice(0,n).forEach((z,i)=>{let xx=30+i*slot,hh=(h-45)*z.value/max;x.fillStyle='#7bd1c6';x.fillRect(xx,h-25-hh,barW,hh);x.fillStyle=getComputedStyle(document.body).getPropertyValue('--muted');x.font='9px system-ui';x.fillText(String(z.label).slice(0,10),xx,h-8)})}
-function fillHistorySelectors(){let codes=selectedCodes(),opts=codes.map(k=>'<option value="'+esc(k)+'">'+esc(language(k).name)+' ('+esc(k)+')</option>').join(''),a=$('historyLang'),b=$('historyCompare'),av=a.value,bv=b.value;a.innerHTML=opts;b.innerHTML='<option value="">No comparison</option>'+opts;if(codes.includes(av))a.value=av;if(codes.includes(bv))b.value=bv}
-function historyView(){if(!selectedCodes().length){$('chartTitle').textContent='Select a language to view history';$('historyEmpty').hidden=false;$('historyEmpty').textContent='No editions selected. Choose English or All editions in Languages to display history.';chart($('historyChart'),[]);chartBars($('shareChart'),[]);chartBars($('sizeChart'),[]);return}let now=Math.floor(Date.now()/1000),duration={'1h':3600,'24h':86400,'7d':604800,'30d':2592000}[s.range],step=s.range==='1h'?60:s.range==='24h'?3600:86400,count=Math.min(120,Math.ceil(duration/step)),code=$('historyLang')&&$('historyLang').value||selectedCodes()[0]||'enwiki',compare=$('historyCompare')&&$('historyCompare').value||'',totals=new Map(),others=new Map(),start=Math.floor((now-duration)/step)*step;Object.keys(s.history).forEach(k=>{let daily=k[0]==='d';if(step<86400&&daily)return;if(step>=86400&&!daily)return;let ts=Number(daily?k.slice(1):k);if(ts<start||ts>now)return;let bucket=Math.floor(ts/step)*step;totals.set(bucket,(totals.get(bucket)||0)+(s.history[k][code]||0));if(compare)others.set(bucket,(others.get(bucket)||0)+(s.history[k][compare]||0))});let values=[],other=[];for(let i=count-1;i>=0;i--){let t=Math.floor(now/step)*step-i*step;values.push(totals.get(t)||0);other.push(others.get(t)||0)}$('chartTitle').textContent=language(code).name+' · '+s.range+' · edits/new pages per '+(step===60?'minute':step===3600?'hour':'day');$('historyEmpty').hidden=values.some(v=>v>0);$('historyEmpty').textContent=s.range==='1h'?'No edits or new pages have been observed in this hour yet.':'No locally collected edits or new pages in this time range. History starts when this browser begins observing the stream.';chart($('historyChart'),values,compare?other:null);let codes=selectedCodes(),sizes=codes.flatMap(k=>s.sizeByWiki[k]||[]);chartBars($('shareChart'),codes.map(k=>({label:language(k).short,value:s.counts[k]||0})));chartBars($('sizeChart'),[{label:'Removed',value:sizes.filter(x=>x<0).length},{label:'No change',value:sizes.filter(x=>x===0).length},{label:'1–99 B',value:sizes.filter(x=>x>0&&x<100).length},{label:'100–999 B',value:sizes.filter(x=>x>=100&&x<1000).length},{label:'1 KB+',value:sizes.filter(x=>x>=1000).length}])}
-function languageView(){let q=$('langSearch').value.toLowerCase(),items=Array.from(langs.values()).filter(l=>isWikipediaEdition(l.code)&&(l.name+' '+l.code).toLowerCase().includes(q));items.sort((a,b)=>{let x=popular.findIndex(z=>z[2]===a.code),y=popular.findIndex(z=>z[2]===b.code);return(x<0?999:x)-(y<0?999:y)});$('picker').innerHTML=items.map(l=>'<label class="langitem"><input type="checkbox" data-code="'+esc(l.code)+'" '+(s.all||s.selected.includes(l.code)?'checked':'')+'><i class="swatch" style="--c:'+color(l.code)+'"></i>'+esc(l.name)+' <small class="meta">'+esc(l.code)+'</small><span class="count">'+fmt(s.counts[l.code]||0)+'</span></label>').join('');$('selectedLabel').textContent=s.all?'All Wikipedia editions':s.selected.length+' selected';$('legend').innerHTML=items.map(l=>'<div class="legenditem"><i class="swatch" style="--c:'+color(l.code)+'"></i>'+esc(l.name)+' · '+esc(l.code)+'<button class="btn" data-mute="'+esc(l.code)+'">'+(s.muted.has(l.code)?'Unmute':'Mute')+'</button><button class="btn" data-preview="'+esc(l.code)+'" aria-label="Preview this language&#39;s sound and pulse even if live sound is off">Preview identity*</button></div>').join('')}
-function detail(key){let e=s.events.find(x=>x.key===key);if(!e)return;s.detailReturn=document.activeElement;$('detailTitle').textContent=e.title;$('detailBody').innerHTML='<dl><dt>Wiki / edition</dt><dd>'+esc(e.wiki)+' · '+esc(language(e.wiki).name)+'</dd><dt>Namespace</dt><dd>'+esc(e.namespace==null?'Not supplied':e.namespace)+'</dd><dt>Editor</dt><dd><a target="_blank" rel="noopener" href="'+esc(userUrl(e))+'">'+esc(e.user)+'</a></dd><dt>Flags</dt><dd>'+(e.bot?'Bot · ':'')+(e.minor?'Minor · ':'')+(e.patrolled?'Patrolled':'Not marked patrolled')+'</dd><dt>Event type</dt><dd>'+esc(e.type)+(e.logType?' · '+esc(e.logType):'')+(e.logAction?' / '+esc(e.logAction):'')+'</dd><dt>Timestamp</dt><dd>'+new Date(e.timestamp*1000).toLocaleString()+' ('+ago(e.timestamp)+')</dd><dt>Old length</dt><dd>'+esc(e.oldLength==null?'Not supplied':fmt(e.oldLength)+' bytes')+'</dd><dt>New length</dt><dd>'+esc(e.newLength==null?'Not supplied':fmt(e.newLength)+' bytes')+'</dd><dt>Size delta</dt><dd class="'+(e.delta>=0?'pos':'neg')+'">'+(e.delta>0?'+':'')+fmt(e.delta)+' bytes</dd><dt>Revision IDs</dt><dd>Old: '+esc(e.revision.old||'—')+' · New: '+esc(e.revision.new||'—')+'</dd><dt>Summary</dt><dd>'+esc(e.comment||'No summary supplied')+'</dd><dt>Article / log target</dt><dd><a target="_blank" rel="noopener" href="'+esc(articleUrl(e))+'">Open page ↗</a></dd><dt>Revision / diff</dt><dd><a target="_blank" rel="noopener" href="'+esc(diffUrl(e))+'">Open revision or diff ↗</a></dd></dl>';$('detail').classList.add('open');$('close').focus()}
-function ctx(){if(!s.audio){let C=window.AudioContext||window.webkitAudioContext;if(C)s.audio=new C()}if(s.audio&&s.audio.state==='suspended')s.audio.resume();return s.audio}
-function tone(code,preview){if(!s.sound&&!preview)return;if(s.muted.has(code)&&!preview)return;if(!preview&&Date.now()-s.lastSound<500)return;s.lastSound=Date.now();let c=ctx();if(!c)return;let h=hash(code),f=150+(h%97)*5.2,o=c.createOscillator(),g=c.createGain();o.type=['sine','triangle','sawtooth','sine','triangle'][Math.floor(h/71)%5];o.frequency.value=f;g.gain.setValueAtTime(0,c.currentTime);g.gain.linearRampToValueAtTime(s.volume*(preview?.28:.11),c.currentTime+.025);g.gain.setTargetAtTime(.001,c.currentTime+.12,.09);o.connect(g);g.connect(c.destination);o.start();o.stop(c.currentTime+.55)}
-function stopAmbient(){s.ambientNodes.forEach(n=>{try{n.stop()}catch(e){}});s.ambientNodes=[]}
-function ambient(){stopAmbient();if(!s.ambient||!s.sound)return;let c=ctx();if(!c)return;[110,164.81].forEach(f=>{let o=c.createOscillator(),g=c.createGain();o.type='sine';o.frequency.value=f;g.gain.value=s.volume*.015;o.connect(g);g.connect(c.destination);o.start();s.ambientNodes.push(o)})}
-function sound(on){s.sound=on;$('sound').textContent=on?'Sound on':'Sound off';$('soundOn').checked=on;$('ambient').disabled=!on;if(on)ctx();else stopAmbient();ambient();savePrefs()}
-const landPolys=[
-[[-168,72],[-140,70],[-120,58],[-130,48],[-124,38],[-110,28],[-98,18],[-82,8],[-78,25],[-60,48],[-80,60],[-105,72]],
+function fmt(n){return Number(n||0).toLocaleString('en-US')}
+function hash(s){let h=0;for(let i=0;i<s.length;i++)h=(h*31+s.charCodeAt(i))%360;return h}
+const COLORS={enwiki:'#7fe3cf',dewiki:'#e3c88f',frwiki:'#b6a0e1',eswiki:'#f0a58a',jawiki:'#f2a7b8',ruwiki:'#8fb8e8',zhwiki:'#e6d98a',arwiki:'#8fd6a8',ptwiki:'#81c4e8',itwiki:'#e0b18a',urwiki:'#a8e6a1',hiwiki:'#f5c97b',bnwiki:'#9ad6c2'};
+function color(code){return COLORS[code]||('hsl('+hash(code)+' 62% 72%)')}
+function isEdition(w){return /^[a-z0-9_-]+wiki$/.test(w)&&!/(commons|wikidata|meta|mediawiki|species|incubator|sources|voyage|quote|news|books|test|donate|foundation|outreach)wiki$/.test(w)}
+function language(code){if(!langs.has(code)){const short=code.replace(/wiki$/,'');let name=short.toUpperCase();
+ try{const n=new Intl.DisplayNames(['en'],{type:'language'}).of(short.replace(/_/g,'-').split('-')[0]);if(n&&n.toLowerCase()!==short)name=n}catch(e){}
+ langs.set(code,{code,short,name})}return langs.get(code)}
+function base(e){if(e.server_url)return e.server_url.replace(/\/$/,'');const c=(e.wiki||'enwiki').replace(/wiki$/,'');return 'https://'+c+'.wikipedia.org'}
+function articleUrl(wiki,title){return 'https://'+wiki.replace(/wiki$/,'')+'.wikipedia.org/wiki/'+encodeURIComponent(title.replace(/ /g,'_'))}
+function ago(ts){const n=Math.max(0,Math.floor(Date.now()/1000-ts));return n<5?'just now':n<60?n+'s ago':n<3600?Math.floor(n/60)+'m ago':Math.floor(n/3600)+'h ago'}
+function chosen(wiki){return S.all||S.selected.has(wiki)}
+function savePrefs(){try{localStorage.setItem('wm:prefs',JSON.stringify({selected:[...S.selected],all:S.all,sound:S.sound,ambient:S.ambient,volume:S.volume,motion:S.motion,minimal:S.minimal,hideBots:S.hideBots,hideLogs:S.hideLogs,limit:S.limit,muted:[...S.muted]}))}catch(e){}}
+function loadPrefs(){try{const p=JSON.parse(localStorage.getItem('wm:prefs')||'null');if(!p){S.all=true;return}
+ S.selected=new Set((p.selected||['enwiki']).filter(w=>/^[a-z0-9_-]+wiki$/.test(w)));S.all=!!p.all;S.sound=!!p.sound;S.ambient=!!p.ambient;
+ S.volume=Math.min(1,Math.max(0,Number(p.volume)||.18));S.motion=Math.min(1,Math.max(0,Number(p.motion)||.65));S.minimal=!!p.minimal;
+ S.hideBots=p.hideBots!==false;S.hideLogs=p.hideLogs!==false;S.limit=Math.min(100,Math.max(10,Number(p.limit)||35));
+ S.muted=new Set(p.muted||[])}catch(e){}}
+function toast(msg){const t=$('toast');t.textContent=msg;t.classList.add('show');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('show'),3000)}
+function reduced(){return S.minimal||matchMedia('(prefers-reduced-motion: reduce)').matches}
+/* ---- live stream: O(1) counters, throttled rendering (performance) ---- */
+function normalize(r){const l=r.length||{};return{key:(r.wiki||'')+'|'+(r.id||'')+'|'+(r.timestamp||''),wiki:r.wiki||'unknownwiki',
+ title:r.title||'(untitled)',user:r.user||'Anonymous',comment:r.comment||'',type:r.type||'edit',
+ ts:Number(r.timestamp)||Date.now()/1000,bot:!!r.bot,minor:!!r.minor,ns:r.namespace,
+ delta:(Number(l.new)||0)-(Number(l.old)||0),oldLen:l.old==null?null:Number(l.old),newLen:l.new==null?null:Number(l.new),
+ rev:r.revision||{},server_url:r.server_url||''}}
+function record(e){
+ S.total++;S.active.add(e.wiki);S.counts[e.wiki]=(S.counts[e.wiki]||0)+1;
+ if(e.bot)S.botBy[e.wiki]=(S.botBy[e.wiki]||0)+1;
+ if(e.type==='new')S.newBy[e.wiki]=(S.newBy[e.wiki]||0)+1;
+ if((e.type==='edit'||e.type==='new')&&Number(e.ns||0)===0){
+   const ak=e.wiki+'|'+e.title;S.articles[ak]=(S.articles[ak]||0)+1;
+   const ek=e.wiki+'|'+e.user;S.editors[ek]=(S.editors[ek]||0)+1;
+   const m=Math.floor(e.ts/60)*60;S.history[m]=S.history[m]||{};S.history[m][e.wiki]=(S.history[m][e.wiki]||0)+1;
+ }
+ S.sizes.push(e.delta);if(S.sizes.length>600)S.sizes.shift();
+ S.session.push(e);if(S.session.length>20000)S.session.splice(0,4000);
+ S.lastAt=Date.now();
+ if(Date.now()-S.lastSave>20000){S.lastSave=Date.now();try{localStorage.setItem('wm:history',JSON.stringify(S.history))}catch(x){}}
+}
+function onEvent(raw){
+ const e=normalize(raw);language(e.wiki);record(e);
+ if(S.paused){S.queue.push(e);if(S.queue.length>800)S.queue.shift()}
+ else{S.events.unshift(e);if(S.events.length>400)S.events.pop()}
+ if(chosen(e.wiki)&&isEdition(e.wiki)){
+   const now=performance.now();
+   if(S.ripples.length<14)S.ripples.push({wiki:e.wiki,at:now});
+   tone(e.wiki,false);
+   const n=selectedTotal();
+   if(n>=S.milestone){toast('🎉 '+fmt(S.milestone)+' edits observed — knowledge never sleeps');S.milestone+=1000}
+ }
+ S.feedDirty=true;S.rankDirty=true;
+}
+function selectedCodes(){return S.all?[...langs.keys()].filter(isEdition):[...S.selected].filter(isEdition)}
+function selectedTotal(){let n=0;for(const k of selectedCodes())n+=S.counts[k]||0;return n}
+function connect(){
+ if(S.source)S.source.close();
+ setStatus('wait','Connecting…');
+ const es=new EventSource('https://stream.wikimedia.org/v2/stream/recentchange');S.source=es;
+ es.onopen=()=>setStatus('live','Live stream');
+ es.onmessage=ev=>{try{const r=JSON.parse(ev.data);if(r.meta&&r.meta.domain==='canary')return;
+   if(['edit','new','log','categorize'].includes(r.type))onEvent(r)}catch(x){}};
+ es.onerror=()=>{setStatus('wait','Reconnecting…');es.close();setTimeout(()=>{if(S.source===es)connect()},2500)};
+}
+function setStatus(mode,msg){$('status').textContent=msg;$('footStatus').textContent=msg;
+ $('dot').className='dot '+(mode==='live'?'live':mode==='off'?'off':'')}
+/* ---- counters: computed from aggregates, never rescanning events ---- */
+let lastMinuteCache={at:0,val:0};
+function stats(){
+ const codes=selectedCodes();let n=0,bots=0,news=0,active=0;
+ for(const k of codes){const c=S.counts[k]||0;n+=c;bots+=S.botBy[k]||0;news+=S.newBy[k]||0;if(c>0)active++}
+ if(Date.now()-lastMinuteCache.at>2000){lastMinuteCache.at=Date.now();
+   const cut=Date.now()/1000-60;let m=0;
+   for(let i=S.session.length-1;i>=0;i--){const e=S.session[i];if(e.ts<cut)break;if(chosen(e.wiki))m++}
+   lastMinuteCache.val=m}
+ const m=lastMinuteCache.val;
+ $('mTotal').textContent=fmt(n);$('mRate').textContent=fmt(m);$('mActive').textContent=fmt(active);
+ $('mHuman').textContent=n?Math.round((n-bots)/n*100)+'%':'0%';
+ $('mBots').textContent=n?Math.round(bots/n*100)+'%':'0%';
+ $('mNew').textContent=fmt(news);$('pMinute').textContent=fmt(m);
+ $('pBar').style.width=Math.min(100,m/60*100)+'%';
+ const up=Math.floor((Date.now()-S.start)/1000);
+ $('pUptime').textContent=String(Math.floor(up/60)).padStart(2,'0')+':'+String(up%60).padStart(2,'0');
+ $('pLast').textContent=S.lastAt?ago(S.lastAt/1000):'Waiting…';
+ $('pShowing').textContent=S.all?'All languages':[...S.selected].map(w=>language(w).name).join(', ')||'None';
+}
+/* ---- feed: rendered at most ~1.4x/sec, capped rows ---- */
+function visibleEvents(){
+ const q=$('search').value.trim().toLowerCase(),type=$('typeSel').value,out=[];
+ for(const e of S.events){
+   if(!chosen(e.wiki)||!isEdition(e.wiki))continue;
+   if(S.hideBots&&e.bot)continue;
+   if(S.hideLogs&&(e.type==='log'||e.type==='categorize'))continue;
+   if(type!=='all'&&e.type!==type)continue;
+   if(q&&!(e.title+' '+e.user+' '+language(e.wiki).name+' '+e.comment).toLowerCase().includes(q))continue;
+   out.push(e);if(out.length>=S.limit)break;
+ }
+ return out;
+}
+function feed(){
+ const list=visibleEvents();
+ $('feed').innerHTML=list.length?list.map(e=>
+  '<article class="event"><div class="time">'+new Date(e.ts*1000).toLocaleTimeString([],{hour:'2-digit',minute:'2-digit',second:'2-digit'})+
+  '<div class="meta">'+ago(e.ts)+'</div></div>'+
+  '<div class="langcol"><span class="lang" data-langpick="'+esc(e.wiki)+'"><i class="swatch" style="--c:'+color(e.wiki)+'"></i>'+esc(language(e.wiki).name)+'</span>'+
+  '<div class="meta">'+esc(e.wiki)+'</div></div>'+
+  '<div style="min-width:0"><a class="title" target="_blank" rel="noopener" href="'+esc(articleUrl(e.wiki,e.title))+'">'+esc(e.title)+'</a>'+
+  '<div class="meta">'+esc(e.user)+(e.bot?' · bot':'')+(e.minor?' · minor':'')+' · '+esc(e.comment||'No summary')+'</div>'+
+  '<button class="btn inspect" data-inspect="'+esc(e.key)+'">🔍 Inspect + history</button></div>'+
+  '<div><span class="type '+esc(e.type)+'">'+esc(e.type)+'</span><div class="delta '+(e.delta>=0?'pos':'neg')+'">'+(e.delta>0?'+':'')+fmt(e.delta)+' B</div></div></article>'
+ ).join(''):'<div class="empty">'+(S.total?'No edits match these filters.<br><button class="btn" id="showAllBtn">Show all</button>':'<span class="spinner"></span>Waiting for live edits…')+'</div>';
+ const b=$('showAllBtn');if(b)b.onclick=()=>{$('search').value='';$('typeSel').value='all';S.hideBots=false;S.hideLogs=false;$('hideBots').checked=false;$('hideLogs').checked=false;savePrefs();feed()};
+}
+function topOf(obj,n){return Object.entries(obj).sort((a,b)=>b[1]-a[1]).slice(0,n)}
+function langTable(items,max){
+ if(!items.length)return '<div class="empty">Waiting for edits…</div>';
+ return '<table class="table"><thead><tr><th>#</th><th>Edition</th><th>Edits</th><th></th><th>Move</th></tr></thead><tbody>'+
+ items.map(([code,count],i)=>{
+  const old=S.lastRank[code],move=old==null?'<span class="move">—</span>':i<old?'<span class="move up">▲ overtook</span>':i>old?'<span class="move down">▼ fell</span>':'<span class="move">—</span>';
+  return '<tr><td class="rank">'+(i+1)+'</td><td><span class="lang" data-langpick="'+esc(code)+'"><i class="swatch" style="--c:'+color(code)+'"></i>'+esc(language(code).name)+'</span><div class="meta">'+esc(code)+'</div></td>'+
+  '<td class="countCell">'+fmt(count)+'</td><td><div class="rbar"><i style="width:'+Math.max(3,count/max*100)+'%;background:'+color(code)+'"></i></div></td><td>'+move+'</td></tr>'
+ }).join('')+'</tbody></table>';
+}
+function rankings(){
+ const now=Date.now()/1000,win=S.rankWindow,cut=Math.max(S.rankStart,win==='10m'?now-600:win==='1h'?now-3600:0);
+ let lc=S.counts;
+ if(cut>0){lc={};for(const e of S.session){if(e.ts>=cut&&isEdition(e.wiki))lc[e.wiki]=(lc[e.wiki]||0)+1}}
+ const items=topOf(Object.fromEntries(Object.entries(lc).filter(([k])=>isEdition(k))),15);
+ const max=items.length?items[0][1]:1;
+ $('langRank').innerHTML=langTable(items,max);
+ items.forEach(([code],i)=>S.lastRank[code]=i);
+ $('mini').innerHTML=langTable(items.slice(0,5),max);
+ $('globeLeaders').innerHTML=langTable(items.slice(0,8),max);
+ const af=$('rankArticleLang').value;
+ const arts=topOf(Object.fromEntries(Object.entries(S.articles).filter(([k])=>!af||k.startsWith(af+'|'))),12);
+ $('artRank').innerHTML=articleTable(arts);
+ $('articlesList').innerHTML=articleTable(topOf(S.articles,20));
+ const eds=topOf(S.editors,20);
+ $('editorsList').innerHTML=eds.length?'<table class="table"><thead><tr><th>#</th><th>Editor</th><th>Edition</th><th>Edits</th></tr></thead><tbody>'+
+  eds.map(([k,v],i)=>{const[w,...rest]=k.split('|');return '<tr><td class="rank">'+(i+1)+'</td><td>'+esc(rest.join('|'))+'</td><td>'+esc(language(w).name)+'</td><td class="countCell">'+fmt(v)+'</td></tr>'}).join('')+'</tbody></table>'
+  :'<div class="empty">Waiting for edits…</div>';
+}
+function articleTable(items){
+ if(!items.length)return '<div class="empty">Waiting for article edits…</div>';
+ const max=items[0][1];
+ return '<table class="table"><thead><tr><th>#</th><th>Article</th><th>Edits</th><th></th></tr></thead><tbody>'+
+ items.map(([k,v],i)=>{const[w,...rest]=k.split('|'),title=rest.join('|');
+  return '<tr class="clickable" data-article="'+esc(w)+'|'+esc(title)+'"><td class="rank">'+(i+1)+'</td><td><span class="lang"><i class="swatch" style="--c:'+color(w)+'"></i>'+esc(title)+'</span><div class="meta">'+esc(language(w).name)+' · tap for history</div></td>'+
+  '<td class="countCell">'+fmt(v)+'</td><td><div class="rbar"><i style="width:'+Math.max(3,v/max*100)+'%;background:'+color(w)+'"></i></div></td></tr>'}).join('')+'</tbody></table>';
+}
+/* ---- globe: guaranteed paint, capped DPR, pauses off-screen ---- */
+const LAND=[[[-168,72],[-140,70],[-120,58],[-130,48],[-124,38],[-110,28],[-98,18],[-82,8],[-78,25],[-60,48],[-80,60],[-105,72]],
 [[-82,12],[-65,8],[-48,-2],[-42,-20],[-55,-40],[-70,-55],[-78,-25]],
 [[-12,70],[15,72],[35,60],[55,55],[75,60],[100,55],[125,50],[145,58],[160,48],[150,35],[130,20],[110,5],[100,-10],[120,-20],[145,-10],[155,-25],[135,-40],[115,-35],[105,-10],[80,5],[60,25],[40,35],[25,45],[10,35],[-10,35],[-20,15],[-5,0],[10,-10],[25,-35],[35,-25],[45,-15],[50,5],[35,20],[20,10],[10,0],[-10,5],[-20,15],[-35,30]],
-[[-52,82],[-20,80],[-18,65],[-42,58],[-55,68]]
-];
-function insidePoly(lon,lat,poly){let hit=false;for(let i=0,j=poly.length-1;i<poly.length;j=i++){let a=poly[i],b=poly[j];if(((a[1]>lat)!==(b[1]>lat))&&(lon<(b[0]-a[0])*(lat-a[1])/(b[1]-a[1])+a[0]))hit=!hit}return hit}
-let landDots=null,globeFrame=0,globeObserverVisible=true;
-function drawUnsafe(){let c=$('globe'),x=c&&c.getContext&&c.getContext('2d'),fallback=$('globeFallback');if(!c||!x)throw new Error('Canvas 2D context unavailable');if(fallback)fallback.hidden=true;c.style.visibility='visible';let w=c.clientWidth||500,h=c.clientHeight||240,d=Math.min(matchMedia('(max-width:600px)').matches?1.15:1.35,devicePixelRatio||1);if(c.width!==Math.round(w*d)||c.height!==Math.round(h*d)){c.width=Math.round(w*d);c.height=Math.round(h*d)}x.setTransform(d,0,0,d,0,0);x.clearRect(0,0,w,h);let cx=w/2,cy=h/2,r=Math.min(w*.29,h*.44)*s.globeZoom,t=s.globeAngle*2,k=reducedMotion()?0:s.motion;
-if(!landDots){landDots=[];for(let lat=-78;lat<=78;lat+=5)for(let lon=-178;lon<=178;lon+=5)if(landPolys.some(p=>insidePoly(lon,lat,p)))landDots.push([lon,lat])}
-for(let i=0;i<55;i++){let sx=(hash('star'+i)%1000)/1000*w,sy=(hash('sky'+i)%1000)/1000*h,twinkle=.14+.28*(.5+.5*Math.sin(t*1.7+i*2.13));x.fillStyle='rgba(210,230,235,'+twinkle+')';x.fillRect(sx,sy,1.1,1.1)}
-let aura=x.createRadialGradient(cx,cy,r*.78,cx,cy,r*1.32);aura.addColorStop(0,'rgba(85,175,190,.27)');aura.addColorStop(.72,'rgba(85,175,190,.08)');aura.addColorStop(1,'rgba(85,175,190,0)');x.fillStyle=aura;x.beginPath();x.arc(cx,cy,r*1.32,0,Math.PI*2);x.fill();
-let globe=x.createRadialGradient(cx-r*.34,cy-r*.42,2,cx,cy,r);globe.addColorStop(0,'#326d80');globe.addColorStop(.66,'#164257');globe.addColorStop(1,'#061725');x.fillStyle=globe;x.beginPath();x.arc(cx,cy,r,0,Math.PI*2);x.fill();
-x.save();x.beginPath();x.arc(cx,cy,r,0,Math.PI*2);x.clip();
-landDots.forEach(([lon,lat])=>{let la=lat*Math.PI/180,lo=lon*Math.PI/180-s.globeAngle,front=Math.cos(lo)*Math.cos(la);if(front<-.025)return;let xx=Math.sin(lo)*Math.cos(la)*r,yy=-Math.sin(la)*r,shade=.72+Math.max(0,front)*.22;x.fillStyle='rgba(157,205,166,'+shade+')';x.beginPath();x.arc(cx+xx,cy+yy,1.05,0,Math.PI*2);x.fill()});
-let turn=Math.cos(s.globeAngle*.55),night=x.createLinearGradient(cx-r*turn,cy,cx+r*turn,cy);night.addColorStop(0,'rgba(0,0,0,0)');night.addColorStop(.48,'rgba(0,0,0,.02)');night.addColorStop(1,'rgba(0,0,0,.54)');x.fillStyle=night;x.fillRect(cx-r,cy-r,2*r,2*r);
-let edge=x.createRadialGradient(cx,cy,r*.82,cx,cy,r*1.02);edge.addColorStop(0,'rgba(0,0,0,0)');edge.addColorStop(1,'rgba(102,198,216,.28)');x.fillStyle=edge;x.fillRect(cx-r,cy-r,2*r,2*r);x.restore();
-let now=performance.now();s.ripples=s.ripples.filter(p=>now-p.at<1650);s.ripples.forEach(p=>{let age=(now-p.at)/1650,ease=1-Math.pow(1-age,2),ang=hash(p.wiki)*Math.PI/180,px=cx+Math.cos(ang+s.globeAngle)*r*.32,py=cy+Math.sin(ang+s.globeAngle)*r*.22,alpha=Math.sin(Math.PI*age)*.22*k;x.beginPath();x.arc(px,py,2+ease*16,0,Math.PI*2);x.strokeStyle=color(p.wiki);x.globalAlpha=alpha;x.lineWidth=1.05*(1-age)+.25;x.stroke();x.globalAlpha=1});
-(s.globeTop||[]).forEach((a,i)=>{let hs=hash(a[0]),ang=t*(.05+(hs%7)*.01)+i*2.4,rad=r*(.35+(hs%5)*.045),px=cx+Math.cos(ang)*rad,py=cy+Math.sin(ang)*rad*.55,p=(Math.sin(t*(.7+(hs%6)*.15)+i)+1)/2,active=s.highlightWiki===a[0];x.globalAlpha=active?.9:.25+k*.3;x.fillStyle=color(a[0]);x.beginPath();x.arc(px,py,1.6+k*p*(active?4:2.8),0,Math.PI*2);x.fill();x.globalAlpha=1});
-x.strokeStyle='rgba(145,202,210,.56)';x.lineWidth=1;x.beginPath();x.arc(cx,cy,r,0,Math.PI*2);x.stroke();x.fillStyle='#b6d6d0'}
-function draw(){try{return drawUnsafe()}catch(error){let fallback=$('globeFallback');if(fallback)fallback.hidden=false;let canvas=$('globe');if(canvas)canvas.style.visibility='hidden';reportRuntimeError('globe drawing',error);console.error('[Wikipedia Earth] globe drawing failed',error);return false}}function animateGlobe(){if(globeFrame)return;safeRun('initial globe paint',draw);if(reducedMotion()||s.motion===0||document.hidden||!globeObserverVisible){return}let previous=0;const step=now=>{if(document.hidden||reducedMotion()||s.motion===0||!globeObserverVisible){globeFrame=0;return}let dt=previous?Math.min(.05,(now-previous)/1000):0;previous=now;if(s.showPerf)safeRun('FPS monitor',()=>{s.fpsFrames++;if(!s.fpsAt)s.fpsAt=now;if(now-s.fpsAt>=1000){$('fpsValue').textContent=Math.round(s.fpsFrames*1000/(now-s.fpsAt))+' FPS · canvas RAF';s.fpsFrames=0;s.fpsAt=now}});s.globeVelocity*=Math.exp(-dt*1.75);s.globeAngle+=dt*(.085*s.motion+s.globeVelocity);safeRun('animated globe frame',draw);globeFrame=requestAnimationFrame(step)};globeFrame=requestAnimationFrame(step)}
-function nav(v,push=true){if(!document.getElementById('v-'+v))return;if(push&&location.hash!=='#'+v)history.pushState({view:v},'', '#'+v);document.querySelectorAll('.view').forEach(e=>e.classList.toggle('active',e.id==='v-'+v));document.querySelectorAll('.nav button').forEach(e=>e.classList.toggle('active',e.dataset.view===v));if(v==='rank'||v==='articles'){if($('rankArticleLang'))$('rankArticleLang').innerHTML='<option value="">All selected languages</option>'+Array.from(langs.keys()).filter(isWikipediaEdition).map(k=>'<option value="'+esc(k)+'">'+esc(language(k).name)+'</option>').join('');rankings()}if(v==='history'){fillHistorySelectors();historyView()}if(v==='languages')languageView();if(v==='articles'||v==='editors')rankings();if(v==='live'){feed();mini()}if(v==='globe'){let card=document.querySelector('#v-live .globe');if(card)$('globeStage').appendChild(card);requestAnimationFrame(()=>{globeObserverVisible=true;safeRun('globe workspace',animateGlobe)})}else if(v==='live'){let card=document.querySelector('#v-globe .globe');if(card)$('v-live .hero').insertBefore(card,$('v-live .side'))}if(v==='sound'){let card=document.querySelector('#v-settings .setting.sound-setting');if(card)$('soundStage').appendChild(card)}else if(v==='settings'){let card=document.querySelector('#v-sound .sound-setting');if(card)$('v-settings .settings').prepend(card)}if($('moreNav'))$('moreNav').value=['articles','editors','sound','settings','about'].includes(v)?v:'';window.scrollTo({top:0,behavior:reducedMotion()?'auto':'smooth'});$('backTop').classList.remove('visible')}function apply(){if(s.all){savePrefs();renderAll();return}let visible=new Set(Array.from(document.querySelectorAll('[data-code]')).map(e=>e.dataset.code)),checked=new Set(Array.from(document.querySelectorAll('[data-code]:checked')).map(e=>e.dataset.code));s.selected=s.selected.filter(k=>!visible.has(k)||checked.has(k));checked.forEach(k=>{if(!s.selected.includes(k))s.selected.push(k)});s.all=false;if(!s.selected.length){$('selectedLabel').textContent='No editions selected';$('pickerMsg').hidden=false;savePrefs();renderAll();return}savePrefs();$('pickerMsg').hidden=true;renderAll();languageView()}
-function bind(){
-document.querySelectorAll('.nav button').forEach(b=>b.onclick=()=>nav(b.dataset.view));$('moreNav').onchange=e=>{if(e.target.value)nav(e.target.value)};const globe=$('globe');globe.addEventListener('pointerdown',e=>{globe.setPointerCapture(e.pointerId);s.globePointers.set(e.pointerId,{x:e.clientX,y:e.clientY});globe.classList.add('dragging');s.globeVelocity=0});globe.addEventListener('pointermove',e=>{if(!s.globePointers.has(e.pointerId))return;let old=s.globePointers.get(e.pointerId),dx=e.clientX-old.x;s.globePointers.set(e.pointerId,{x:e.clientX,y:e.clientY});if(s.globePointers.size===1){s.globeAngle+=dx*.006;s.globeVelocity=dx*.0025}else{let pts=Array.from(s.globePointers.values()),dist=Math.hypot(pts[0].x-pts[1].x,pts[0].y-pts[1].y),prev=s.globePinch||dist;s.globeZoom=Math.max(.82,Math.min(1.35,s.globeZoom*dist/Math.max(1,prev)));s.globePinch=dist}draw()});const endGlobe=e=>{s.globePointers.delete(e.pointerId);if(s.globePointers.size<2)s.globePinch=0;if(!s.globePointers.size)globe.classList.remove('dragging')};globe.addEventListener('pointerup',endGlobe);globe.addEventListener('pointercancel',endGlobe);globe.addEventListener('wheel',e=>{e.preventDefault();s.globeZoom=Math.max(.82,Math.min(1.35,s.globeZoom*(e.deltaY>0?.96:1.04)));draw()},{passive:false});$('backTop').onclick=()=>window.scrollTo({top:0,behavior:reducedMotion()?'auto':'smooth'});window.addEventListener('popstate',()=>nav(location.hash.slice(1)||'live',false));window.addEventListener('scroll',()=> $('backTop').classList.toggle('visible',window.scrollY>500),{passive:true});document.querySelectorAll('[data-goto]').forEach(b=>b.onclick=()=>nav(b.dataset.goto));
-$('search').oninput=feed;$('clearSearch').onclick=()=>{$('search').value='';feed();$('search').focus()};$('type').onchange=feed;$('feedHideBots').checked=s.hideBots;$('feedHideLogs').checked=s.hideLogs;$('collapseBursts').checked=s.collapseBursts;$('feedHideBots').onchange=e=>{s.hideBots=e.target.checked;$('hideBots').checked=s.hideBots;savePrefs();feed()};$('feedHideLogs').onchange=e=>{s.hideLogs=e.target.checked;savePrefs();feed()};$('collapseBursts').onchange=e=>{s.collapseBursts=e.target.checked;savePrefs();feed()};$('pause').onclick=()=>{s.paused=!s.paused;$('pause').textContent=s.paused?'Resume':'Pause';$('pauseNote').hidden=!s.paused;if(!s.paused){s.queue.splice(0).forEach(show);renderAll()}};
-$('feed').onclick=e=>{let r=e.target.closest('.detail-open');if(r)detail(r.dataset.key)};const closeDetail=()=>{let d=$('detail');if(!d.classList.contains('open'))return;d.classList.add('closing');setTimeout(()=>{d.classList.remove('open','closing');if(s.detailReturn&&s.detailReturn.focus)s.detailReturn.focus()},210)};$('close').onclick=closeDetail;$('detail').onclick=e=>{if(e.target===$('detail'))closeDetail()};document.addEventListener('pointerover',e=>{let chip=e.target.closest('[data-wiki]');if(!chip)return;let code=chip.dataset.wiki;if(!code||s.highlightWiki===code)return;s.highlightWiki=code;document.querySelectorAll('[data-wiki="'+CSS.escape(code)+'"]').forEach(n=>n.classList.add('is-highlighted'));s.ripples.unshift({wiki:code,at:performance.now(),strength:.7});draw()});document.addEventListener('pointerout',e=>{let chip=e.target.closest('[data-wiki]');if(!chip||chip.contains(e.relatedTarget))return;let code=chip.dataset.wiki;if(s.highlightWiki!==code)return;s.highlightWiki='';document.querySelectorAll('.is-highlighted').forEach(n=>n.classList.remove('is-highlighted'))});document.onkeydown=e=>{if(e.key==='Escape'){if($('detail').classList.contains('open'))closeDetail();else if(document.body.classList.contains('focus'))setFocus(false)}};
-$('langSearch').oninput=languageView;$('all').onclick=()=>{s.all=true;s.selected=Array.from(langs.keys()).filter(isWikipediaEdition);languageView()};$('clear').onclick=()=>{s.all=false;s.selected=[];languageView()};$('apply').onclick=apply;$('recoverEnglish').onclick=()=>{s.all=false;s.selected=['enwiki'];savePrefs();$('pickerMsg').hidden=true;renderAll();languageView()};$('recoverAll').onclick=()=>{s.all=true;s.selected=Array.from(langs.keys()).filter(isWikipediaEdition);savePrefs();$('pickerMsg').hidden=true;renderAll();languageView()};$('picker').onchange=e=>{let c=e.target.dataset.code;if(c){if(e.target.checked&&!s.selected.includes(c))s.selected.push(c);if(!e.target.checked)s.selected=s.selected.filter(x=>x!==c);s.all=false;$('selectedLabel').textContent=s.selected.length+' selected'}};$('legend').onclick=e=>{let m=e.target.closest('[data-mute]');if(m){let code=m.dataset.mute;if(s.muted.has(code))s.muted.delete(code);else s.muted.add(code);savePrefs();languageView();return}let b=e.target.closest('[data-preview]');if(b){let code=b.dataset.preview;b.classList.add('previewing');setTimeout(()=>b.classList.remove('previewing'),850);s.ripples.unshift({wiki:code,at:performance.now(),strength:1});if(s.ripples.length>40)s.ripples.pop();tone(code,true);draw()}};
-$('rankWindow').onchange=e=>{s.rankWindow=e.target.value;savePrefs();rankings()};$('rankArticleLang').onchange=rankings;$('resetRank').onclick=()=>{s.sessionEvents=[];s.rankStart=Date.now()/1000;s.lastRank={};rankings();$('rankResetMsg').textContent='Ranking counts reset. All editions count equally from now.'};$('includeProjects').onchange=e=>{s.projects=e.target.checked;savePrefs();rankings()};$('historyLang').onchange=historyView;$('historyCompare').onchange=historyView;$('ranges').onclick=e=>{let b=e.target.closest('[data-range]');if(!b)return;s.range=b.dataset.range;document.querySelectorAll('[data-range]').forEach(x=>x.classList.toggle('selected',x===b));historyView()};
-$('sound').onclick=()=>{if(!s.sound)sound(true);else if(!s.audio||s.audio.state==='suspended'){let a=ctx();if(a)a.resume();ambient()}else sound(false)};$('soundOn').onchange=e=>sound(e.target.checked);$('ambient').onchange=e=>{s.ambient=e.target.checked;ambient();savePrefs()};$('volume').oninput=e=>{s.volume=Number(e.target.value)/100;$('volText').textContent=e.target.value+'%';savePrefs();ambient()};$('motion').oninput=e=>{s.motion=Number(e.target.value)/100;$('motionText').textContent=s.motion===0?'Off':s.motion<=.65?'Gentle':'Full';savePrefs();if(s.motion===0){if(globeFrame)cancelAnimationFrame(globeFrame);globeFrame=0;draw()}else animateGlobe()};$('minimal').onchange=e=>{s.minimal=e.target.checked;savePrefs();if(s.minimal){if(globeFrame)cancelAnimationFrame(globeFrame);globeFrame=0;draw()}else animateGlobe()};$('light').onchange=e=>{s.light=e.target.checked;document.body.classList.toggle('light',s.light);savePrefs()};$('hideBots').onchange=e=>{s.hideBots=e.target.checked;$('feedHideBots').checked=s.hideBots;savePrefs();feed()};$('hideMinor').onchange=e=>{s.hideMinor=e.target.checked;savePrefs();feed()};$('showPerf').onchange=e=>{s.showPerf=e.target.checked;$('perfPanel').hidden=!s.showPerf;if(s.showPerf){s.fpsFrames=0;s.fpsAt=0;$('fpsValue').textContent='Measuring…'}savePrefs()};$('limit').onchange=e=>{s.limit=Number(e.target.value);savePrefs();feed()};
-$('add').onclick=()=>{let c=$('custom').value.trim().toLowerCase();if(!/^[a-z0-9_-]+wiki$/.test(c)){$('customMsg').textContent='Invalid wiki prefix. Use letters, numbers, underscores or hyphens, ending in wiki.';return}$('customMsg').textContent='Checking Wikimedia site matrix…';fetch('https://www.wikipedia.org/w/api.php?action=sitematrix&format=json&origin=*').then(r=>r.json()).then(data=>{let sites=[];Object.keys(data.sitematrix||{}).forEach(k=>{let row=data.sitematrix[k];if(row&&row.site)sites.push(...row.site)});let found=Object.keys(data.sitematrix||{}).some(k=>{let row=data.sitematrix[k];return row&&row.code&&c.slice(0,-4).replace(/_/g,'-')===String(row.code).toLowerCase()&&(row.site||[]).some(site=>site.url&&/^https:\/\/[^/]+\.wikipedia\.org/.test(site.url))});if(!found){$('customMsg').textContent='That code was not found as a Wikipedia language edition in the Wikimedia site matrix.';return}language(c);if(!s.selected.includes(c))s.selected.push(c);s.all=false;$('custom').value='';$('customMsg').textContent=c+' verified and added.';savePrefs();languageView()}).catch(()=>$('customMsg').textContent='Could not verify right now. Check your connection and try again.')};
-function setFocus(on){document.body.classList.toggle('focus',on);$('focus').textContent=on?'Exit focus':'Focus';$('exitFocus').hidden=!on;if(on){$('exitFocus').focus();window.scrollTo({top:0,behavior:reducedMotion()?'auto':'smooth'})}}
-$('focus').onclick=()=>setFocus(!document.body.classList.contains('focus'));$('exitFocus').onclick=()=>setFocus(false);
-$('export').onclick=()=>{let b=new Blob([JSON.stringify({exportedAt:new Date().toISOString(),history:s.history,session:{events:s.total,languageCounts:s.counts}},null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='wikipedia-earth-history.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1500)};$('exportCsv').onclick=()=>{let codes=Array.from(new Set(Object.values(s.history).flatMap(row=>Object.keys(row)))).sort(),rows=[['timestamp_utc','wiki','edits_and_new_pages']];Object.keys(s.history).filter(k=>k[0]!=='d').sort((a,b)=>Number(a)-Number(b)).forEach(k=>codes.forEach(code=>rows.push([new Date(Number(k)*1000).toISOString(),code,s.history[k][code]||0])));let csv=rows.map(row=>row.map(v=>{let z=String(v);return /[",\n]/.test(z)?'"'+z.replace(/"/g,'""')+'"':z}).join(',')).join('\n'),b=new Blob([csv],{type:'text/csv;charset=utf-8'}),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='wikipedia-earth-history.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1500)};
-$('erase').onclick=()=>{if(confirm('Clear locally collected history?')){s.history={};saveHistory();historyView()}};window.addEventListener('resize',()=>{if($('v-history').classList.contains('active'))safeRun('history resize',historyView)});
+[[-52,82],[-20,80],[-18,65],[-42,58],[-55,68]]];
+function inPoly(lon,lat,p){let hit=false;for(let i=0,j=p.length-1;i<p.length;j=i++){const a=p[i],b=p[j];
+ if(((a[1]>lat)!==(b[1]>lat))&&(lon<(b[0]-a[0])*(lat-a[1])/(b[1]-a[1])+a[0]))hit=!hit}return hit}
+let landDots=null,globeVisible=true,globeRAF=0,lastFrame=0;
+function drawGlobe(){
+ const c=$('globe');if(!c)return;const x=c.getContext('2d');if(!x)return;
+ const w=c.clientWidth||600,h=c.clientHeight||340,d=Math.min(1.4,devicePixelRatio||1);
+ if(c.width!==Math.round(w*d)||c.height!==Math.round(h*d)){c.width=Math.round(w*d);c.height=Math.round(h*d)}
+ x.setTransform(d,0,0,d,0,0);x.clearRect(0,0,w,h);
+ const cx=w/2,cy=h/2,r=Math.min(w*.30,h*.44)*S.zoom,t=S.angle;
+ if(!landDots){landDots=[];for(let lat=-76;lat<=78;lat+=4.5)for(let lon=-178;lon<=178;lon+=4.5)
+   if(LAND.some(p=>inPoly(lon,lat,p)))landDots.push([lon,lat])}
+ for(let i=0;i<70;i++){const sx=(hash('s'+i)%1000)/1000*w,sy=(hash('y'+i)%1000)/1000*h;
+   x.fillStyle='rgba(205,232,238,'+(.12+.3*(.5+.5*Math.sin(t*2+i)))+')';x.fillRect(sx,sy,1.2,1.2)}
+ const aura=x.createRadialGradient(cx,cy,r*.8,cx,cy,r*1.35);
+ aura.addColorStop(0,'rgba(90,190,205,.30)');aura.addColorStop(1,'rgba(90,190,205,0)');
+ x.fillStyle=aura;x.beginPath();x.arc(cx,cy,r*1.35,0,7);x.fill();
+ const g=x.createRadialGradient(cx-r*.35,cy-r*.42,2,cx,cy,r);
+ g.addColorStop(0,'#35738a');g.addColorStop(.65,'#17465e');g.addColorStop(1,'#071a2c');
+ x.fillStyle=g;x.beginPath();x.arc(cx,cy,r,0,7);x.fill();
+ x.save();x.beginPath();x.arc(cx,cy,r,0,7);x.clip();
+ for(const[lon,lat]of landDots){const la=lat*Math.PI/180,lo=lon*Math.PI/180-S.angle;
+   const front=Math.cos(lo)*Math.cos(la);if(front<-.02)continue;
+   x.fillStyle='rgba(165,216,172,'+(.55+Math.max(0,front)*.4)+')';
+   x.beginPath();x.arc(cx+Math.sin(lo)*Math.cos(la)*r,cy-Math.sin(la)*r,1.25,0,7);x.fill()}
+ const night=x.createLinearGradient(cx-r,cy,cx+r,cy);
+ night.addColorStop(0,'rgba(0,0,0,0)');night.addColorStop(1,'rgba(0,0,0,.5)');
+ x.fillStyle=night;x.fillRect(cx-r,cy-r,2*r,2*r);x.restore();
+ x.strokeStyle='rgba(150,210,218,.6)';x.lineWidth=1;x.beginPath();x.arc(cx,cy,r,0,7);x.stroke();
+ const leaders=topOf(S.counts,6),now=performance.now();
+ leaders.forEach(([code],i)=>{const a=t*.35+i*1.05,rad=r*(.42+(hash(code)%5)*.07);
+   const px=cx+Math.cos(a)*rad,py=cy+Math.sin(a)*rad*.58,p=.5+.5*Math.sin(now/450+i*1.7);
+   x.globalAlpha=.55+.45*p;x.fillStyle=color(code);
+   x.beginPath();x.arc(px,py,2.2+2.6*p*S.motion,0,7);x.fill();x.globalAlpha=1});
+ S.ripples=S.ripples.filter(p=>now-p.at<1700);
+ for(const p of S.ripples){const age=(now-p.at)/1700,a=hash(p.wiki)*Math.PI/180+S.angle;
+   const px=cx+Math.cos(a)*r*.55,py=cy+Math.sin(a)*r*.38;
+   x.globalAlpha=Math.sin(Math.PI*age)*.5;x.strokeStyle=color(p.wiki);x.lineWidth=1.4;
+   x.beginPath();x.arc(px,py,3+age*30,0,7);x.stroke();x.globalAlpha=1}
 }
-function safeRun(label,fn){try{return fn()}catch(error){console.error('[Wikipedia Earth] '+label+' failed',error);reportRuntimeError(label,error);return undefined}}function reportRuntimeError(label,error){let box=$('runtimeError');if(!box)return;let message=error&&error.message?String(error.message):String(error||'Unknown error'),stack=error&&error.stack?String(error.stack).split('\n').slice(1,2)[0].trim():'',detail=$('runtimeErrorDetail');box.hidden=false;$('runtimeErrorText').textContent='Something went wrong ('+label+'). Data collection is isolated from the globe renderer.';if(detail)detail.textContent=(message+' '+stack).slice(0,320)}function retryRuntime(){let box=$('runtimeError');if(box)box.hidden=true;let canvas=$('globe');if(canvas)canvas.style.visibility='visible';let ok=safeRun('globe retry',draw);safeRun('metrics retry',stats);safeRun('feed retry',feed);if(!s.source||s.source.readyState===EventSource.CLOSED)safeRun('stream reconnect',connect);return ok}window.addEventListener('error',e=>{console.error('[Wikipedia Earth] uncaught error',e.error||e.message);reportRuntimeError('Application',e.error||new Error(e.message))});window.addEventListener('unhandledrejection',e=>{console.error('[Wikipedia Earth] unhandled promise rejection',e.reason);reportRuntimeError('Async task',e.reason)});function init(){prefs();setInterval(()=>safeRun('metrics timer',stats),1000);safeRun('stream connection',connect);if(matchMedia('(prefers-reduced-motion: reduce)').matches)s.minimal=true;document.body.classList.toggle('light',s.light);$('sound').textContent=s.sound?'Sound on':'Sound off';$('soundOn').checked=s.sound;$('ambient').checked=s.ambient;$('ambient').disabled=!s.sound;$('volume').value=Math.round(s.volume*100);$('volText').textContent=Math.round(s.volume*100)+'%';$('motion').value=Math.round(s.motion*100);$('motionText').textContent=s.motion===0?'Off':s.motion<=.65?'Gentle':'Full';$('minimal').checked=s.minimal;$('light').checked=s.light;$('hideBots').checked=s.hideBots;$('hideMinor').checked=s.hideMinor;$('showPerf').checked=s.showPerf;$('perfPanel').hidden=!s.showPerf;$('limit').value=String(s.limit);$('started').textContent=s.session.toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'});bind();$('runtimeRetry').onclick=retryRuntime;document.addEventListener('visibilitychange',()=>{if(document.hidden){if(globeFrame)cancelAnimationFrame(globeFrame);globeFrame=0}else animateGlobe()});if('IntersectionObserver'in window){try{let io=new IntersectionObserver(entries=>{globeObserverVisible=!!entries[0].isIntersecting;if(globeObserverVisible)animateGlobe();else if(globeFrame){cancelAnimationFrame(globeFrame);globeFrame=0}},{threshold:0});io.observe($('globe'))}catch(error){console.error('[Wikipedia Earth] IntersectionObserver unavailable',error);globeObserverVisible=true}}else{globeObserverVisible=true;window.addEventListener('scroll',()=>{if(globeObserverVisible)animateGlobe()},{passive:true})}window.addEventListener('resize',()=>safeRun('globe resize',draw));safeRun('language picker initialization',languageView);safeRun('history selector initialization',fillHistorySelectors);$('includeProjects').checked=s.projects;$('rankWindow').value=s.rankWindow;$('feedHideBots').checked=s.hideBots;$('feedHideLogs').checked=s.hideLogs;$('collapseBursts').checked=s.collapseBursts;$('rankArticleLang').innerHTML='<option value="">All selected languages</option>'+Array.from(langs.keys()).filter(isWikipediaEdition).map(k=>'<option value="'+esc(k)+'">'+esc(language(k).name)+'</option>').join('');safeRun('rankings initialization',rankings);safeRun('history initialization',historyView);safeRun('initial metrics',stats);if(location.hash&&document.getElementById('v-'+location.hash.slice(1)))safeRun('initial navigation',()=>nav(location.hash.slice(1),false));else safeRun('initial navigation',()=>nav('live',false));safeRun('globe initialization',animateGlobe);setInterval(()=>{if($('v-rank').classList.contains('active'))safeRun('rankings timer',rankings);if($('v-history').classList.contains('active'))safeRun('history timer',historyView)},2500);setInterval(pruneHistory,3600000);setInterval(()=>{if(s.source&&s.source.readyState===EventSource.CONNECTING&&!s.reconnectTimer)connection('wait','Reconnecting…');if(s.lastEventAt&&Date.now()-s.lastEventAt>60000&&s.source&&s.source.readyState===EventSource.OPEN){connection('wait','No events for 60s · reconnecting');s.wasReconnected=true;s.source.close();let old=s.source;s.reconnectTimer=setTimeout(()=>{if(s.source===old)connect()},1000)}},5000)}
-safeRun('application startup',init);
-})();
-</script></body></html>
+function animateGlobe(now){
+ globeRAF=0;
+ if(document.hidden||!globeVisible||reduced()||S.motion===0){drawGlobe();return}
+ const dt=lastFrame?Math.min(.05,(now-lastFrame)/1000):0;lastFrame=now;
+ S.velocity*=Math.exp(-dt*1.6);S.angle+=dt*(.09*S.motion+S.velocity);
+ drawGlobe();globeRAF=requestAnimationFrame(animateGlobe);
+}
+function startGlobe(){drawGlobe();if(!globeRAF&&!reduced()&&S.motion>0)globeRAF=requestAnimationFrame(animateGlobe)}
+/* ---- sound: per-language gentle tones ---- */
+function audioCtx(){if(!S.audio){const C=window.AudioContext||window.webkitAudioContext;if(C)S.audio=new C()}
+ if(S.audio&&S.audio.state==='suspended')S.audio.resume();return S.audio}
+function tone(code,preview){
+ if(!S.sound&&!preview)return;if(S.muted.has(code)&&!preview)return;
+ if(!preview&&Date.now()-S.lastSound<420)return;S.lastSound=Date.now();
+ const c=audioCtx();if(!c)return;const h=hash(code);
+ const scale=[0,2,4,7,9,12,14,16];const f=196*Math.pow(2,scale[h%8]/12)*(h%3===0?1.5:1);
+ const o=c.createOscillator(),g=c.createGain(),o2=c.createOscillator(),g2=c.createGain();
+ o.type='sine';o.frequency.value=f;o2.type='triangle';o2.frequency.value=f*2;
+ const peak=S.volume*(preview?.30:.13);
+ g.gain.setValueAtTime(0,c.currentTime);g.gain.linearRampToValueAtTime(peak,c.currentTime+.03);
+ g.gain.setTargetAtTime(.0008,c.currentTime+.14,.12);
+ g2.gain.setValueAtTime(0,c.currentTime);g2.gain.linearRampToValueAtTime(peak*.18,c.currentTime+.02);
+ g2.gain.setTargetAtTime(.0005,c.currentTime+.08,.06);
+ o.connect(g);g.connect(c.destination);o2.connect(g2);g2.connect(c.destination);
+ o.start();o2.start();o.stop(c.currentTime+.8);o2.stop(c.currentTime+.5);
+}
+function stopAmbient(){S.ambientNodes.forEach(n=>{try{n.stop()}catch(e){}});S.ambientNodes=[]}
+function ambient(){stopAmbient();if(!S.ambient||!S.sound)return;const c=audioCtx();if(!c)return;
+ [110,164.81,220].forEach((f,i)=>{const o=c.createOscillator(),g=c.createGain();
+  o.type='sine';o.frequency.value=f;g.gain.value=S.volume*(i===2?.006:.014);
+  o.connect(g);g.connect(c.destination);o.start();S.ambientNodes.push(o)})}
+function setSound(on){S.sound=on;$('soundBtn').textContent=on?'🔊 Sound on':'🔇 Sound off';
+ $('soundBtn').classList.toggle('on',on);$('soundOn').checked=on;
+ if(on){audioCtx();ambient()}else stopAmbient();savePrefs()}
+/* ---- detail panel + real article history (Wikimedia APIs) ---- */
+let detailReturn=null;
+function openDetail(html,eyebrow,title){detailReturn=document.activeElement;
+ $('detailEyebrow').textContent=eyebrow;$('detailTitle').textContent=title;$('detailBody').innerHTML=html;
+ $('detail').classList.add('open');$('detailClose').focus()}
+function closeDetail(){$('detail').classList.remove('open');if(detailReturn&&detailReturn.focus)detailReturn.focus()}
+function inspect(key){
+ const e=S.events.find(x=>x.key===key)||S.session.find(x=>x.key===key);if(!e)return;
+ openDetail('<dl><dt>Edition</dt><dd><span class="lang"><i class="swatch" style="--c:'+color(e.wiki)+'"></i>'+esc(language(e.wiki).name)+'</span> · '+esc(e.wiki)+'</dd>'+
+ '<dt>Editor</dt><dd>'+esc(e.user)+(e.bot?' (bot)':'')+'</dd><dt>Type</dt><dd>'+esc(e.type)+(e.minor?' · minor':'')+'</dd>'+
+ '<dt>When</dt><dd>'+new Date(e.ts*1000).toLocaleString()+' ('+ago(e.ts)+')</dd>'+
+ '<dt>Summary</dt><dd>'+esc(e.comment||'No summary')+'</dd>'+
+ '<dt>Size change</dt><dd class="'+(e.delta>=0?'pos':'neg')+'">'+(e.delta>0?'+':'')+fmt(e.delta)+' bytes'+(e.oldLen!=null?' ('+fmt(e.oldLen)+' → '+fmt(e.newLen)+')':'')+'</dd>'+
+ '<dt>Links</dt><dd><a target="_blank" rel="noopener" href="'+esc(articleUrl(e.wiki,e.title))+'">Open article ↗</a>'+
+ (e.rev&&e.rev.new?' · <a target="_blank" rel="noopener" href="'+esc(base(e))+'/w/index.php?diff='+encodeURIComponent(e.rev.new)+'">Open diff ↗</a>':'')+'</dd></dl>'+
+ '<div id="histZone"></div>','Change details',e.title);
+ loadArticleHistory(e.wiki,e.title,$('histZone'));
+}
+const RANGES=[['daily','Daily · 30d'],['monthly','Monthly · 1y'],['yearly','Yearly · 5y'],['3y','3 years'],['5y','5 years'],['all','All time']];
+function rangeDates(range){
+ const now=new Date(),end=new Date(now);let start=new Date(now),gran='daily';
+ if(range==='daily')start.setDate(start.getDate()-30);
+ else if(range==='monthly'){start.setFullYear(start.getFullYear()-1);gran='monthly'}
+ else if(range==='yearly'){start.setFullYear(start.getFullYear()-5);gran='monthly'}
+ else if(range==='3y'){start.setFullYear(start.getFullYear()-3);gran='monthly'}
+ else if(range==='5y'){start.setFullYear(start.getFullYear()-5);gran='monthly'}
+ else{start=new Date(2001,0,1);gran='monthly'}
+ return{start,end,gran};
+}
+function ymd(d){return d.getFullYear()+String(d.getMonth()+1).padStart(2,'0')+String(d.getDate()).padStart(2,'0')}
+async function loadArticleHistory(wiki,title,zone){
+ if(!zone)return;
+ const short=wiki.replace(/wiki$/,'');
+ zone.innerHTML='<div class="head" style="margin-top:18px"><div><h2>📜 Article history</h2><p>Real data from Wikimedia for this exact article.</p></div></div>'+
+  '<div class="chips" data-histchips>'+RANGES.map(([v,l],i)=>'<button class="chip'+(i===0?' on':'')+'" data-hrange="'+v+'">'+l+'</button>').join('')+'</div>'+
+  '<div data-histbody><div class="empty"><span class="spinner"></span>Loading history…</div></div>';
+ const body=zone.querySelector('[data-histbody]');
+ async function run(range){
+   zone.querySelectorAll('[data-hrange]').forEach(b=>b.classList.toggle('on',b.dataset.hrange===range));
+   body.innerHTML='<div class="empty"><span class="spinner"></span>Loading '+range+' history…</div>';
+   const{start,end,gran}=rangeDates(range);
+   try{
+     const api='https://'+short+'.wikipedia.org/w/api.php?origin=*&format=json&action=query&prop=info|revisions&inprop=url&titles='+encodeURIComponent(title)+
+       '&rvprop=ids|timestamp|size|user|comment&rvlimit=500&rvstart='+end.toISOString()+'&rvend='+start.toISOString()+'&rvdir=older';
+     const pv='https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/'+short+'.wikipedia/all-access/all-agents/'+
+       encodeURIComponent(title.replace(/ /g,'_'))+'/'+gran+'/'+ymd(start)+'/'+ymd(end);
+     const[infoRes,pvRes]=await Promise.allSettled([fetch(api).then(r=>r.json()),fetch(pv).then(r=>r.ok?r.json():null)]);
+     if(infoRes.status!=='fulfilled'||!infoRes.value.query){body.innerHTML='<div class="empty">Could not reach Wikimedia API. Check connection and tap a range again.</div>';return}
+     const page=Object.values(infoRes.value.query.pages)[0];
+     if(!page||page.missing!==undefined){body.innerHTML='<div class="empty">Article not found in '+esc(language(wiki).name)+' Wikipedia.</div>';return}
+     const revs=page.revisions||[];
+     const editors=new Set(revs.map(r=>r.user));
+     const bytes=revs.reduce((a,r)=>a+Math.abs(r.size||0),0);
+     const views=pvRes.status==='fulfilled'&&pvRes.value&&pvRes.value.items?pvRes.value.items:[];
+     const totalViews=views.reduce((a,v)=>a+v.views,0);
+     body.innerHTML='<div class="kpis">'+
+      '<div class="kpi"><strong>'+fmt(revs.length)+(revs.length>=500?'+':'')+'</strong><span>Revisions in range'+(revs.length>=500?' (first 500 shown)':'')+'</span></div>'+
+      '<div class="kpi"><strong>'+fmt(editors.size)+'</strong><span>Editors in range</span></div>'+
+      '<div class="kpi"><strong>'+fmt(totalViews)+'</strong><span>Pageviews in range</span></div>'+
+      '<div class="kpi"><strong>'+fmt(page.length||0)+'</strong><span>Article size · bytes</span></div></div>'+
+      (views.length?'<h3>Pageviews ('+gran+')</h3><canvas class="chart" data-pvchart></canvas>':'<p class="sub">No pageview data for this range (pageviews start July 2015).</p>')+
+      '<h3>Latest revisions in range</h3>'+(revs.length?
+       '<table class="table"><thead><tr><th>When</th><th>Editor</th><th>Size</th><th>Summary</th></tr></thead><tbody>'+
+       revs.slice(0,15).map(r=>'<tr><td>'+new Date(r.timestamp).toLocaleDateString()+'</td><td>'+esc(r.user||'')+'</td><td>'+fmt(r.size||0)+' B</td><td class="meta" style="white-space:normal">'+esc((r.comment||'').slice(0,90))+'</td></tr>').join('')+'</tbody></table>'
+       :'<div class="empty">No revisions in this range.</div>')+
+      '<p class="sub" style="margin-top:10px"><a target="_blank" rel="noopener" href="'+esc(articleUrl(wiki,title))+'">Open article ↗</a> · '+
+      '<a target="_blank" rel="noopener" href="https://'+short+'.wikipedia.org/w/index.php?title='+encodeURIComponent(title.replace(/ /g,'_'))+'&action=history">Full revision history ↗</a></p>';
+     const cv=body.querySelector('[data-pvchart]');
+     if(cv)drawBars(cv,views.map(v=>({label:v.timestamp.slice(0,8),value:v.views})),color(wiki));
+   }catch(err){body.innerHTML='<div class="empty">Could not load history. Check connection and tap a range again.<br><small>'+esc(err.message)+'</small></div>'}
+ }
+ zone.querySelector('[data-histchips]').onclick=e=>{const b=e.target.closest('[data-hrange]');if(b)run(b.dataset.hrange)};
+ run('daily');
+}
+function drawBars(c,items,col){
+ const w=c.clientWidth||520,h=c.clientHeight||220,d=Math.min(2,devicePixelRatio||1),x=c.getContext('2d');
+ c.width=w*d;c.height=h*d;x.setTransform(d,0,0,d,0,0);x.clearRect(0,0,w,h);
+ if(!items.length)return;
+ const max=Math.max(...items.map(z=>z.value),1),slot=(w-46)/items.length,bw=Math.max(2,slot*.68);
+ x.font='9px system-ui';x.fillStyle='#93aebe';x.fillText(fmt(max),2,12);
+ items.forEach((z,i)=>{const bh=(h-42)*z.value/max,xx=40+i*slot;
+   x.fillStyle=col||'#7fe3cf';x.beginPath();
+   if(x.roundRect)x.roundRect(xx,h-26-bh,bw,bh,2);else x.rect(xx,h-26-bh,bw,bh);x.fill()});
+ x.fillStyle='#93aebe';
+ if(items[0])x.fillText(items[0].label,40,h-8);
+ if(items.length>1){const last=items[items.length-1].label;x.fillText(last,w-40-x.measureText(last).width,h-8)}
+}
+function drawLine(c,series){
+ const w=c.clientWidth||520,h=c.clientHeight||220,d=Math.min(2,devicePixelRatio||1),x=c.getContext('2d');
+ c.width=w*d;c.height=h*d;x.setTransform(d,0,0,d,0,0);x.clearRect(0,0,w,h);
+ const max=Math.max(1,...series.flatMap(s=>s.values));
+ x.strokeStyle='#23405a';x.fillStyle='#93aebe';x.font='10px system-ui';
+ for(let i=0;i<4;i++){const y=14+(h-44)*i/3;x.beginPath();x.moveTo(38,y);x.lineTo(w-8,y);x.stroke();
+   x.fillText(String(Math.round(max*(1-i/3))),2,y+3)}
+ for(const s of series){if(!s.values.length)continue;x.beginPath();
+   s.values.forEach((v,i)=>{const xx=38+(s.values.length===1?0:i/(s.values.length-1)*(w-46)),yy=14+(h-44)*(1-v/max);
+     i?x.lineTo(xx,yy):x.moveTo(xx,yy)});
+   x.strokeStyle=s.col;x.lineWidth=2.2;x.lineJoin='round';x.stroke();
+   x.lineTo(38+(w-46),h-30);x.lineTo(38,h-30);x.closePath();
+   x.globalAlpha=.13;x.fillStyle=s.col;x.fill();x.globalAlpha=1}
+}
+/* ---- languages tab ---- */
+function languageView(){
+ const q=$('langSearch').value.trim().toLowerCase();
+ const items=[...langs.values()].filter(l=>isEdition(l.code)&&(l.name+' '+l.code).toLowerCase().includes(q))
+  .sort((a,b)=>(S.counts[b.code]||0)-(S.counts[a.code]||0));
+ $('picker').innerHTML=items.map(l=>'<div class="langitem'+((S.all||S.selected.has(l.code))?' sel':'')+'" data-pick="'+esc(l.code)+'" role="checkbox" aria-checked="'+(S.all||S.selected.has(l.code))+'" tabindex="0">'+
+  '<i class="swatch" style="--c:'+color(l.code)+'"></i>'+esc(l.name)+' <small class="meta">'+esc(l.code)+'</small><span class="count">'+fmt(S.counts[l.code]||0)+'</span></div>').join('')
+  ||'<div class="empty">No language matches.</div>';
+ $('selLabel').textContent=S.all?'All languages':S.selected.size+' selected';
+ $('legend').innerHTML=items.slice(0,24).map(l=>'<div class="legenditem"><i class="swatch" style="--c:'+color(l.code)+'"></i>'+esc(l.name)+
+  '<button class="btn" data-preview="'+esc(l.code)+'">▶ Preview</button>'+
+  '<button class="btn" data-mute="'+esc(l.code)+'">'+(S.muted.has(l.code)?'Unmute':'Mute')+'</button></div>').join('');
+ quickLangs();
+}
+function quickLangs(){
+ const quick=[['__all','🌐 All'],['enwiki','English'],['urwiki','Urdu'],['hiwiki','Hindi'],['arwiki','Arabic'],['dewiki','German'],['frwiki','French'],['eswiki','Spanish'],['jawiki','Japanese']];
+ $('quickLangs').innerHTML=quick.map(([code,label])=>{
+  const on=code==='__all'?S.all:(!S.all&&S.selected.size===1&&S.selected.has(code));
+  return '<button class="chip'+(on?' on':'')+'" data-quick="'+code+'">'+label+'</button>'}).join('');
+}
+function setSelection(all,codes){S.all=all;if(codes)S.selected=new Set(codes);savePrefs();
+ S.feedDirty=true;S.rankDirty=true;stats();feed();languageView();
+ toast(all?'🌐 Showing all languages':'Showing '+[...S.selected].map(w=>language(w).name).join(', '))}
+/* ---- history tab (locally observed) ---- */
+function fillHistSelectors(){
+ const codes=selectedCodes().length?selectedCodes():['enwiki'];
+ const opts=codes.map(k=>'<option value="'+esc(k)+'">'+esc(language(k).name)+'</option>').join('');
+ const a=$('histLang'),b=$('histCompare'),av=a.value,bv=b.value;
+ a.innerHTML=opts;b.innerHTML='<option value="">No comparison</option>'+opts;
+ if(codes.includes(av))a.value=av;if(codes.includes(bv))b.value=bv;
+}
+function historyView(){
+ fillHistSelectors();
+ const dur={'1h':3600,'24h':86400,'7d':604800,'30d':2592000}[S.range];
+ const step=S.range==='1h'?60:S.range==='24h'?3600:86400;
+ const now=Math.floor(Date.now()/1000),count=Math.min(90,Math.ceil(dur/step));
+ const code=$('histLang').value||'enwiki',cmp=$('histCompare').value;
+ const vals=new Array(count).fill(0),vals2=new Array(count).fill(0);
+ for(const[k,row]of Object.entries(S.history)){
+   const ts=Number(k);if(!Number.isFinite(ts))continue;
+   const idx=count-1-Math.floor((now-ts)/step);
+   if(idx<0||idx>=count)continue;
+   vals[idx]+=row[code]||0;if(cmp)vals2[idx]+=row[cmp]||0;
+ }
+ $('chartTitle').textContent=language(code).name+' · observed edits · '+S.range;
+ $('histEmpty').hidden=vals.some(v=>v>0);
+ const series=[{values:vals,col:color(code)}];
+ if(cmp)series.push({values:vals2,col:color(cmp)});
+ drawLine($('histChart'),series);
+ drawBars($('shareChart'),topOf(S.counts,14).map(([k,v])=>({label:language(k).short,value:v})),'#7fe3cf');
+ drawBars($('sizeChart'),[{label:'Removed',value:S.sizes.filter(x=>x<0).length},
+  {label:'Small +',value:S.sizes.filter(x=>x>=0&&x<200).length},
+  {label:'Medium +',value:S.sizes.filter(x=>x>=200&&x<2000).length},
+  {label:'Large +',value:S.sizes.filter(x=>x>=2000).length}],'#e3c88f');
+}
+/* ---- article search ---- */
+async function articleSearch(){
+ const wiki=$('artLang').value,title=$('artSearch').value.trim();
+ if(!title){toast('Type an article name first');return}
+ $('artResults').innerHTML='<div class="empty"><span class="spinner"></span>Searching '+esc(language(wiki).name)+' Wikipedia…</div>';
+ try{
+  const short=wiki.replace(/wiki$/,'');
+  const r=await fetch('https://'+short+'.wikipedia.org/w/api.php?origin=*&format=json&action=query&list=search&srsearch='+encodeURIComponent(title)+'&srlimit=8');
+  const data=await r.json(),hits=(data.query&&data.query.search)||[];
+  if(!hits.length){$('artResults').innerHTML='<div class="empty">No article found for “'+esc(title)+'”.</div>';return}
+  $('artResults').innerHTML='<table class="table"><tbody>'+hits.map(h=>
+   '<tr class="clickable" data-article="'+esc(wiki)+'|'+esc(h.title)+'"><td><b style="color:var(--txt)">'+esc(h.title)+'</b><div class="meta" style="white-space:normal">'+
+   esc(h.snippet.replace(/<[^>]+>/g,''))+'</div></td><td>'+fmt(h.wordcount||0)+' words</td></tr>').join('')+'</tbody></table>';
+ }catch(e){$('artResults').innerHTML='<div class="empty">Search failed: '+esc(e.message)+'</div>'}
+}
+function openArticle(wiki,title){
+ openDetail('<p class="sub"><span class="lang"><i class="swatch" style="--c:'+color(wiki)+'"></i>'+esc(language(wiki).name)+' Wikipedia</span> · '+
+  '<a target="_blank" rel="noopener" href="'+esc(articleUrl(wiki,title))+'">Open article ↗</a></p><div id="histZone2"></div>',
+  'Article history',title);
+ loadArticleHistory(wiki,title,$('histZone2'));
+}
+/* ---- navigation: many clean tabs ---- */
+function nav(view,push=true){
+ if(!$('v-'+view))return;
+ document.querySelectorAll('.view').forEach(v=>v.classList.toggle('active',v.id==='v-'+view));
+ document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('active',b.dataset.view===view));
+ if(push&&location.hash!=='#'+view)history.pushState({view},'','#'+view);
+ const globeCard=$('globeCard');
+ if(view==='globe')$('globeStage').appendChild(globeCard);
+ else if(view==='live')document.querySelector('#v-live .hero').prepend(globeCard);
+ const soundCard=$('soundSetting');
+ if(view==='sound')$('soundStage').appendChild(soundCard);
+ else if(view==='settings')document.querySelector('#v-settings .settings').prepend(soundCard);
+ if(view==='live'){feed();rankings()}
+ if(view==='rank'||view==='articles'||view==='editors'||view==='globe')rankings();
+ if(view==='history')historyView();
+ if(view==='languages')languageView();
+ window.scrollTo({top:0,behavior:reduced()?'auto':'smooth'});
+ requestAnimationFrame(startGlobe);
+}
+/* ---- wiring ---- */
+function fillLangSelects(){
+ const opts=[...langs.values()].filter(l=>isEdition(l.code))
+  .map(l=>'<option value="'+esc(l.code)+'">'+esc(l.name)+'</option>').join('');
+ $('artLang').innerHTML=opts;$('artLang').value='enwiki';
+ $('rankArticleLang').innerHTML='<option value="">All editions</option>'+opts;
+}
+function bind(){
+ $('nav').onclick=e=>{const b=e.target.closest('[data-view]');if(b)nav(b.dataset.view)};
+ document.addEventListener('click',e=>{
+  const g=e.target.closest('[data-goto]');if(g){nav(g.dataset.goto);return}
+  const ins=e.target.closest('[data-inspect]');if(ins){inspect(ins.dataset.inspect);return}
+  const art=e.target.closest('[data-article]');if(art){const[w,...rest]=art.dataset.article.split('|');openArticle(w,rest.join('|'));return}
+  const pick=e.target.closest('[data-langpick]');if(pick){setSelection(false,[pick.dataset.langpick]);return}
+  const quick=e.target.closest('[data-quick]');if(quick){
+    if(quick.dataset.quick==='__all')setSelection(true);
+    else setSelection(false,[quick.dataset.quick]);return}
+  const pv=e.target.closest('[data-preview]');if(pv){S.ripples.push({wiki:pv.dataset.preview,at:performance.now()});
+    tone(pv.dataset.preview,true);drawGlobe();return}
+  const mu=e.target.closest('[data-mute]');if(mu){const c=mu.dataset.mute;
+    S.muted.has(c)?S.muted.delete(c):S.muted.add(c);savePrefs();languageView();return}
+  const pk=e.target.closest('[data-pick]');if(pk){const c=pk.dataset.pick;
+    if(S.all){S.all=false;S.selected=new Set([c])}
+    else{S.selected.has(c)?S.selected.delete(c):S.selected.add(c);if(!S.selected.size)S.selected.add('enwiki')}
+    savePrefs();S.feedDirty=true;stats();feed();languageView();return}
+ });
+ $('search').oninput=()=>{S.feedDirty=true};
+ $('typeSel').onchange=feed;
+ $('pauseBtn').onclick=()=>{S.paused=!S.paused;
+   $('pauseBtn').textContent=S.paused?'▶ Resume':'⏸ Pause';
+   if(!S.paused){S.queue.splice(0).forEach(e=>S.events.unshift(e));
+     S.events=S.events.slice(0,400);feed();toast('Live again — counters never stopped')}
+   else toast('Feed paused — counters keep counting')};
+ $('soundBtn').onclick=()=>setSound(!S.sound);
+ $('soundOn').onchange=e=>setSound(e.target.checked);
+ $('ambientOn').onchange=e=>{S.ambient=e.target.checked;ambient();savePrefs()};
+ $('volume').oninput=e=>{S.volume=Number(e.target.value)/100;$('volText').textContent=e.target.value+'%';savePrefs();ambient()};
+ $('motion').oninput=e=>{S.motion=Number(e.target.value)/100;
+   $('motionText').textContent=S.motion===0?'Off':S.motion<=.65?'Gentle':'Full';savePrefs();startGlobe()};
+ $('minimal').onchange=e=>{S.minimal=e.target.checked;savePrefs();startGlobe()};
+ $('hideBots').onchange=e=>{S.hideBots=e.target.checked;savePrefs();feed()};
+ $('hideLogs').onchange=e=>{S.hideLogs=e.target.checked;savePrefs();feed()};
+ $('feedLimit').onchange=e=>{S.limit=Number(e.target.value);savePrefs();feed()};
+ $('rankWindow').onchange=e=>{S.rankWindow=e.target.value;rankings()};
+ $('rankArticleLang').onchange=rankings;
+ $('resetRank').onclick=()=>{S.counts={};S.articles={};S.editors={};S.botBy={};S.newBy={};
+   S.session=[];S.rankStart=Date.now()/1000;S.lastRank={};S.milestone=1000;rankings();stats();
+   toast('Counts reset — every edition starts equal')};
+ $('langSearch').oninput=languageView;
+ $('langAll').onclick=()=>setSelection(true);
+ $('langEnglish').onclick=()=>setSelection(false,['enwiki']);
+ $('langClear').onclick=()=>setSelection(false,['enwiki']);
+ $('ranges').onclick=e=>{const b=e.target.closest('[data-range]');if(!b)return;S.range=b.dataset.range;
+   document.querySelectorAll('#ranges .chip').forEach(x=>x.classList.toggle('on',x===b));historyView()};
+ $('histLang').onchange=historyView;$('histCompare').onchange=historyView;
+ $('artGo').onclick=articleSearch;
+ $('artSearch').onkeydown=e=>{if(e.key==='Enter')articleSearch()};
+ $('detailClose').onclick=closeDetail;
+ $('detail').onclick=e=>{if(e.target===$('detail'))closeDetail()};
+ document.onkeydown=e=>{if(e.key==='Escape')closeDetail()};
+ window.addEventListener('popstate',()=>nav(location.hash.slice(1)||'live',false));
+ window.addEventListener('resize',()=>{drawGlobe();
+   if($('v-history').classList.contains('active'))historyView()});
+ $('exportJson').onclick=()=>download('wikipedia-multiverse-history.json',
+   JSON.stringify({exportedAt:new Date().toISOString(),history:S.history,counts:S.counts},null,2),'application/json');
+ $('exportCsv').onclick=()=>{const rows=[['timestamp_utc','wiki','edits']];
+   Object.keys(S.history).sort().forEach(k=>Object.entries(S.history[k]).forEach(([w,v])=>
+     rows.push([new Date(Number(k)*1000).toISOString(),w,v])));
+   download('wikipedia-multiverse-history.csv',rows.map(r=>r.join(',')).join('\n'),'text/csv')};
+ $('eraseHist').onclick=()=>{if(confirm('Clear locally observed history?')){S.history={};
+   localStorage.removeItem('wm:history');historyView();toast('Local history cleared')}};
+ const c=$('globe');
+ c.addEventListener('pointerdown',e=>{c.setPointerCapture(e.pointerId);
+   S.pointers.set(e.pointerId,{x:e.clientX,y:e.clientY});S.velocity=0});
+ c.addEventListener('pointermove',e=>{if(!S.pointers.has(e.pointerId))return;
+   const old=S.pointers.get(e.pointerId),dx=e.clientX-old.x;
+   S.pointers.set(e.pointerId,{x:e.clientX,y:e.clientY});
+   if(S.pointers.size===1){S.angle+=dx*.006;S.velocity=dx*.0028}
+   else{const p=[...S.pointers.values()],dist=Math.hypot(p[0].x-p[1].x,p[0].y-p[1].y);
+     if(S.pinch)S.zoom=Math.max(.8,Math.min(1.4,S.zoom*dist/S.pinch));S.pinch=dist}
+   drawGlobe()});
+ const endP=e=>{S.pointers.delete(e.pointerId);if(S.pointers.size<2)S.pinch=0;startGlobe()};
+ c.addEventListener('pointerup',endP);c.addEventListener('pointercancel',endP);
+ c.addEventListener('wheel',e=>{e.preventDefault();
+   S.zoom=Math.max(.8,Math.min(1.4,S.zoom*(e.deltaY>0?.96:1.04)));drawGlobe()},{passive:false});
+ new IntersectionObserver(en=>{globeVisible=en[0].isIntersecting;if(globeVisible)startGlobe()}).observe(c);
+ document.addEventListener('visibilitychange',()=>{if(!document.hidden)startGlobe()});
+}
+function download(name,text,type){const a=document.createElement('a');
+ a.href=URL.createObjectURL(new Blob([text],{type}));a.download=name;a.click();
+ setTimeout(()=>URL.revokeObjectURL(a.href),1500)}
+function init(){
+ loadPrefs();
+ $('pStarted').textContent=new Date(S.start).toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'});
+ $('soundOn').checked=S.sound;$('ambientOn').checked=S.ambient;
+ $('volume').value=Math.round(S.volume*100);$('volText').textContent=Math.round(S.volume*100)+'%';
+ $('motion').value=Math.round(S.motion*100);
+ $('motionText').textContent=S.motion===0?'Off':S.motion<=.65?'Gentle':'Full';
+ $('minimal').checked=S.minimal;$('hideBots').checked=S.hideBots;$('hideLogs').checked=S.hideLogs;
+ $('feedLimit').value=String(S.limit);
+ fillLangSelects();bind();quickLangs();
+ if(S.sound)setSound(true);
+ connect();stats();drawGlobe();startGlobe();
+ const startView=location.hash.slice(1);
+ if(startView&&$('v-'+startView))nav(startView,false);
+ /* one calm scheduler: counters 1s, feed/rankings only when dirty + visible */
+ setInterval(()=>{stats();
+   const live=$('v-live').classList.contains('active');
+   if(S.feedDirty&&live&&!S.paused){feed();S.feedDirty=false}
+   if(S.rankDirty&&(live||$('v-rank').classList.contains('active')||
+       $('v-articles').classList.contains('active')||$('v-editors').classList.contains('active')||
+       $('v-globe').classList.contains('active'))){rankings();S.rankDirty=false}
+ },900);
+}
+init();
+
+</script>
+</body></html>

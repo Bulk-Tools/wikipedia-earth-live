@@ -105,3 +105,14 @@ Live events: https://stream.wikimedia.org/v2/stream/recentchange. This independe
 ## Public launch
 
 Public deployment instructions will be added only after Saud explicitly approves public release.
+## Round 8 — Muse rewrite (18 Dec 2026)
+Saud ordered Muse to edit code itself; ChatGPT only for specific technical questions, not code.
+Clean rewrite: many clean tabs (Live/Globe/Rankings/Articles/History/Languages/Editors/Sound/Settings/About),
+O(1) counters, throttled feed rendering (calm, capped rows), guaranteed globe paint with capped DPR and
+off-screen pause, working Articles + Inspect panel, real per-article history via MediaWiki + Pageviews APIs
+with Daily/Monthly/Yearly/3y/5y/All-time filters, English/All quick language chips, per-language colour/pulse/tone,
+live ranking bars with overtake markers. CSP widened for *.wikipedia.org + wikimedia.org APIs.
+QA: Chromium screenshots (mobile+desktop), CDP injection of 60 events verified counters=60, active=5,
+feed capped 35, rankings/articles populated, inspect opens, 6 history range chips, English-only total correct,
+globe canvas non-blank. Live stream/API verified via curl (headless Chromium cannot use the sandbox proxy auth).
+Vercel preview stays private (wikipedia-multiverse); not public until Saud says.
