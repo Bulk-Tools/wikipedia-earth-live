@@ -10,7 +10,12 @@ const scriptEnd = html.indexOf('</script>', scriptStart);
 assert.ok(scriptStart >= 8 && scriptEnd > scriptStart, 'inline application script exists');
 const script = html.slice(scriptStart, scriptEnd);
 new Function(script);
-console.log('PASS: complete inline application JavaScript parses');
+assert.match(script, /function reducedMotion\\(\\)/, 'reduced-motion helper is defined before runtime use');
+assert.match(script, /function animateGlobe\\(\\)[\\s\\S]*?reducedMotion\\(\\)/, 'globe animation uses the defined reduced-motion helper');
+assert.match(script, /id=\"v-articles\"[\\s\\S]*?id=\"articles\"/, 'articles workspace has a render target');
+assert.match(script, /id=\"v-editors\"[\\s\\S]*?id=\"editors\"/, 'editors workspace has a render target');
+assert.match(script, /Private preview/, 'private preview status is visible in the header');
+console.log('PASS: complete inline application JavaScript parses and key runtime references exist');
 
 const storageStart = script.indexOf('const PREFS_VERSION=2;');
 const storageEnd = script.indexOf('function savePrefs()', storageStart);
