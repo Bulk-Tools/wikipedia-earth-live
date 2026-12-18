@@ -4,7 +4,7 @@ A calm, responsive, local-first observatory for watching real public Wikipedia c
 
 ## Status and release safety
 
-This repository is under active development. **Do not publish a public deployment yet.** Saud will explicitly authorize public launch when the project is complete. Do not enable GitHub Pages or create a public Vercel deployment. The automatic GitHub Pages workflow has been removed. Muse reports that protected Vercel previews are deployed automatically from the feature branch; repository changes do not themselves verify deployment or change its protection.
+Public launch authorized by Saud on 18 December 2026. Production deploys from the `main` branch to https://wikipedia-multiverse.vercel.app/ .
 
 ## Run locally (recommended)
 
@@ -16,9 +16,9 @@ This repository is under active development. **Do not publish a public deploymen
 
 Open http://127.0.0.1:8080 in your browser. On desktop, run the same Python command from the project root. No build tools, API keys, Node.js, or Python packages are required.
 
-## Private preview only (optional)
+## Public site
 
-Saud selected the Vercel project name **`wikipedia-multiverse`**. Muse reports the project is connected to `Bulk-Tools/wikipedia-earth-live`, with Vercel Authentication (Require Log In) enabled for **all deployments** on the Hobby plan. Password protection is a Pro add-on and is not enabled. Muse's earlier private preview was `https://wikipedia-multiverse-6axyx717y-neonic-tools.vercel.app/` (tested on `79f7f39`). The Round 5 preview reported by Saud was `https://wikipedia-multiverse-2z49z3dtb-neonic-tools.vercel.app/` on `5978a06`; it was protected by Vercel Authentication. A separate browser session used for this QA was redirected to Vercel login, so it could not inspect the application. Do not assume a later commit has deployed until Muse confirms the exact preview commit. Production domain `https://wikipedia-multiverse.vercel.app/` currently serves the `main` branch README-only 404 and is also protected. This report comes from Muse; verify authentication again in a signed-out browser after each deployment. Never publish or promote a public deployment.
+Live at https://wikipedia-multiverse.vercel.app/ (Vercel project `wikipedia-multiverse`, production branch `main`).
 
 ## Features
 
@@ -50,7 +50,7 @@ Some event types do not provide every metadata field. Missing namespace, revisio
 ## Project structure
 
 - index.html — static application (no build step).
-- vercel.json — security headers, restrictive Content Security Policy, clean URLs and no-index headers for preview safety.
+- vercel.json — security headers, restrictive Content Security Policy and clean URLs.
 - README.md — project documentation.
 - .nojekyll — inert Pages compatibility marker only; no public Pages workflow is configured.
 
@@ -58,7 +58,7 @@ Some event types do not provide every metadata field. Missing namespace, revisio
 
 Muse's Round 7 test identified the exact exception: `reducedMotion is not defined` in `animateGlobe`. The helper was referenced by globe drawing, metric tweening, and navigation but was absent from the application. This shared missing function explains the reported Application error and why the error boundary was not sufficient to keep every downstream update healthy. A single helper now combines the app's Minimal Motion setting with the browser's `prefers-reduced-motion` media preference.
 
-The first-visit preference default is now All Wikipedia editions. Existing stored choices are preserved, so a returning visitor who chose English-only stays English-only. The header displays a `Private preview` indicator; this is an informational UI label, not an authentication mechanism. Vercel Authentication remains the actual access control and must continue to be verified in signed-out sessions.
+The first-visit preference default is now All Wikipedia editions. Existing stored choices are preserved, so a returning visitor who chose English-only stays English-only.
 
 Navigation now provides focused Live, Globe, Rankings, History and Languages tabs, with Articles, Editors, Sound, Settings and About grouped under More. The existing globe card is moved between Live and its dedicated Globe workspace rather than duplicating its canvas. Sound settings are similarly moved between Settings and Sound, preserving one set of controls and IDs. Article and editor ranking workspaces now receive their own rendered data; article rows are based on namespace-0 edit/new events. Inspect detail returns focus to its invoking control and closes with Escape; the detail sheet is responsive.
 
