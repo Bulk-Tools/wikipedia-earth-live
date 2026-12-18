@@ -84,7 +84,7 @@ button,input,select{font:inherit}button{cursor:pointer}a{color:#9ce6dc;text-deco
 .kpi span{display:block;color:var(--muted);font-size:9.5px;letter-spacing:.09em;text-transform:uppercase;margin-top:5px;line-height:1.5}
 .detail{display:none;position:fixed;inset:0;z-index:30;background:#020812c9;backdrop-filter:blur(8px);justify-content:flex-end}
 .detail.open{display:flex;animation:veil .22s both}@keyframes veil{from{opacity:0}}
-.detailbox{width:min(560px,96vw);height:100%;overflow:auto;background:#0d2036;border-left:1px solid #33536e;padding:20px;animation:slideIn .34s cubic-bezier(.2,.8,.25,1) both}
+.detailbox{width:min(560px,96vw);max-width:100vw;height:100%;overflow-y:auto;overflow-x:hidden;overflow-wrap:anywhere;background:#0d2036;border-left:1px solid #33536e;padding:20px;animation:slideIn .34s cubic-bezier(.2,.8,.25,1) both}
 @keyframes slideIn{from{opacity:.5;transform:translateX(46px)}to{opacity:1;transform:none}}
 .detailtop{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}.detailbox h2{font-size:20px;margin:8px 0 14px;overflow-wrap:anywhere}
 .detailbox dl{display:grid;grid-template-columns:118px 1fr;gap:9px;font-size:12px}.detailbox dt{color:var(--muted)}.detailbox dd{margin:0;overflow-wrap:anywhere}
@@ -109,13 +109,39 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
  #toast{bottom:92px}.table th,.table td{padding:8px 5px;font-size:11px}.chart{height:190px}
 }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
-.detail{z-index:40}.view#v-globe #globeCard{width:100%;min-height:calc(100vh - 170px)}.view#v-globe #globeCard .orb{height:68vh;min-height:420px}.view.active{animation-duration:.16s}@media(max-width:650px){.view#v-globe #globeCard .orb{height:55vh;min-height:280px}.detailbox{width:100vw}}[hidden]{display:none!important}.articleTitle{border:0;background:transparent;color:#9ce6dc;text-align:left;padding:0;font:inherit;font-weight:650;cursor:pointer}.articleTitle:hover{text-decoration:underline}.globeFallback[hidden]{display:none!important}[hidden]{display:none!important}.filterDetails{display:flex;flex-direction:column;gap:5px}.filterDetails summary{cursor:pointer;color:var(--muted);font-size:11px;padding:8px 10px;border:1px solid var(--line);border-radius:10px}.filterDetails[open]{min-width:130px}.filterDetails select{margin-top:4px}[hidden]{display:none!important}.heartCatch{position:absolute;z-index:3;left:50%;top:50%;font-size:42px;color:#f2a7b8;opacity:0;pointer-events:none;filter:drop-shadow(0 0 12px #f2a7b899);transform:translate(-50%,-50%)}.heartCatch.pop{animation:heartCatch .9s ease-out both}@keyframes heartCatch{0%{opacity:0;transform:translate(-50%,-50%) scale(.35)}25%{opacity:1;transform:translate(-50%,-60%) scale(1.15)}100%{opacity:0;transform:translate(-50%,-100%) scale(.8)}}@media(prefers-reduced-motion:reduce){.heartCatch.pop{animation:none}}.homeHero{text-align:center;padding:34px 18px 26px}.homeHero h2{font-size:clamp(28px,6vw,52px);margin:8px 0}.bigSearch{display:flex;gap:8px;max-width:760px;margin:20px auto 6px;flex-wrap:wrap;justify-content:center}.bigSearch .search{flex:1 1 280px;font-size:17px;padding:15px 18px;border-radius:999px}.bigSearch select{border-radius:999px;padding:0 14px}.bigSearch .btn{border-radius:999px;padding:0 22px;font-size:15px}.homeStats{display:flex;gap:22px;justify-content:center;flex-wrap:wrap;margin-top:16px;color:var(--muted);font-size:13px}.homeStats b{color:var(--txt);font-size:20px;display:block}.editorFloat{position:absolute;z-index:4;pointer-events:none;font-size:12px;font-weight:650;color:#eafff8;text-shadow:0 2px 14px #000,0 0 18px #7fe3cf88;white-space:nowrap;animation:editorFloat 3s ease-out both}.editorFloat small{display:block;font-size:10px;font-weight:500;color:#bfe9df;text-align:center}@keyframes editorFloat{0%{opacity:0;transform:translate(-50%,10px) scale(.85)}18%{opacity:1;transform:translate(-50%,0) scale(1)}70%{opacity:.95}100%{opacity:0;transform:translate(-50%,-46px) scale(.96)}}@media(prefers-reduced-motion:reduce){.editorFloat{display:none}}.globeLegend{display:flex;gap:14px;flex-wrap:wrap;margin-top:10px;font-size:12px;color:var(--muted)}[hidden]{display:none!important}</style></head>
+.detail{z-index:40}.view#v-globe #globeCard{width:100%;min-height:calc(100vh - 170px)}.view#v-globe #globeCard .orb{height:68vh;min-height:420px}.view.active{animation-duration:.16s}@media(max-width:650px){.view#v-globe #globeCard .orb{height:55vh;min-height:280px}.detailbox{width:100vw}}[hidden]{display:none!important}.articleTitle{border:0;background:transparent;color:#9ce6dc;text-align:left;padding:0;font:inherit;font-weight:650;cursor:pointer}.articleTitle:hover{text-decoration:underline}.globeFallback[hidden]{display:none!important}[hidden]{display:none!important}.filterDetails{display:flex;flex-direction:column;gap:5px}.filterDetails summary{cursor:pointer;color:var(--muted);font-size:11px;padding:8px 10px;border:1px solid var(--line);border-radius:10px}.filterDetails[open]{min-width:130px}.filterDetails select{margin-top:4px}[hidden]{display:none!important}.heartCatch{position:absolute;z-index:3;left:50%;top:50%;font-size:42px;color:#f2a7b8;opacity:0;pointer-events:none;filter:drop-shadow(0 0 12px #f2a7b899);transform:translate(-50%,-50%)}.heartCatch.pop{animation:heartCatch .9s ease-out both}@keyframes heartCatch{0%{opacity:0;transform:translate(-50%,-50%) scale(.35)}25%{opacity:1;transform:translate(-50%,-60%) scale(1.15)}100%{opacity:0;transform:translate(-50%,-100%) scale(.8)}}@media(prefers-reduced-motion:reduce){.heartCatch.pop{animation:none}}.homeHero{text-align:center;padding:34px 18px 26px}.homeHero h2{font-size:clamp(28px,6vw,52px);margin:8px 0}.bigSearch{display:flex;gap:8px;max-width:760px;margin:20px auto 6px;flex-wrap:wrap;justify-content:center}.bigSearch .search{flex:1 1 280px;font-size:17px;padding:15px 18px;border-radius:999px}.bigSearch select{border-radius:999px;padding:0 14px}.bigSearch .btn{border-radius:999px;padding:0 22px;font-size:15px}.homeStats{display:flex;gap:22px;justify-content:center;flex-wrap:wrap;margin-top:16px;color:var(--muted);font-size:13px}.homeStats b{color:var(--txt);font-size:20px;display:block}.editorFloat{position:absolute;z-index:4;pointer-events:none;font-size:12px;font-weight:650;color:#eafff8;text-shadow:0 2px 14px #000,0 0 18px #7fe3cf88;white-space:nowrap;animation:editorFloat 3s ease-out both}.editorFloat small{display:block;font-size:10px;font-weight:500;color:#bfe9df;text-align:center}@keyframes editorFloat{0%{opacity:0;transform:translate(-50%,10px) scale(.85)}18%{opacity:1;transform:translate(-50%,0) scale(1)}70%{opacity:.95}100%{opacity:0;transform:translate(-50%,-46px) scale(.96)}}@media(prefers-reduced-motion:reduce){.editorFloat{display:none}}.globeLegend{display:flex;gap:14px;flex-wrap:wrap;margin-top:10px;font-size:12px;color:var(--muted)}[hidden]{display:none!important}.detailbox table{display:block;max-width:100%;overflow-x:auto}.detailbox td,.detailbox th{overflow-wrap:anywhere;word-break:break-word}.detailbox canvas{max-width:100%}.orb{overflow:hidden}
+.suggest{position:relative;max-width:760px;margin:0 auto;text-align:left}.suggestList{position:absolute;z-index:30;left:0;right:0;top:4px;background:#0d2036;border:1px solid #33536e;border-radius:14px;overflow:hidden;box-shadow:0 18px 44px #000a}.suggestItem{display:flex;gap:11px;align-items:center;width:100%;text-align:left;background:transparent;border:0;border-bottom:1px solid #1b3049;color:var(--txt);padding:9px 12px;cursor:pointer}.suggestItem:hover,.suggestItem.sel{background:#173a52}.suggestItem img{width:46px;height:46px;object-fit:cover;border-radius:9px;flex:none;background:#12273d}.suggestItem b{display:block;font-size:14px}.suggestItem span{display:block;color:var(--muted);font-size:11.5px;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+html[data-theme=light]{color-scheme:light;--bg:#eef6f8;--card:#ffffff;--card2:#f4fafb;--line:#c9dde6;--txt:#12303f;--muted:#5b7a8a;--soft:#33586b;--mint:#0d7a6a;--gold:#9a7b2d;--rose:#b84a63}
+html[data-theme=light] body{background:radial-gradient(1000px 520px at 50% -12%,#cfeaf2 0,transparent 60%),radial-gradient(700px 400px at 95% 10%,#e6ddf5 0,transparent 55%),var(--bg)}
+html[data-theme=light] .card{background:linear-gradient(150deg,#ffffffee,#f2f9fbf5);box-shadow:0 16px 44px #7aa7bb33}
+html[data-theme=light] .nav{background:#eef6f8e8}
+html[data-theme=light] .status,html[data-theme=light] .pill{background:#ffffffcc}
+html[data-theme=light] .btn{background:#e8f2f5}html[data-theme=light] .btn:hover{background:#d9ebf0}
+html[data-theme=light] .btn.primary{background:#0d7a6a;color:#fff;border-color:#0d7a6a}
+html[data-theme=light] .btn.on,html[data-theme=light] .chip.on,html[data-theme=light] .nav button.active{background:#d7f0e9;color:#0a5c50;border-color:#3b9c8a}
+html[data-theme=light] .chip{background:#e8f2f5}
+html[data-theme=light] .field{background:#fff;border-color:#b9d2de}
+html[data-theme=light] .metric,html[data-theme=light] .kpi,html[data-theme=light] .langitem{background:#f7fcfd}
+html[data-theme=light] .langitem.sel{background:#e2f4ee}
+html[data-theme=light] .event:hover,html[data-theme=light] .table tbody tr:hover{background:#eef7fa}
+html[data-theme=light] .event,html[data-theme=light] .table td{border-bottom-color:#dcebf1}
+html[data-theme=light] .bar,html[data-theme=light] .rbar{background:#d9e9ef}
+html[data-theme=light] .detailbox{background:#fbfefe;border-left-color:#b9d2de}
+html[data-theme=light] .suggestList{background:#fff;border-color:#b9d2de}
+html[data-theme=light] .suggestItem{border-bottom-color:#e2eef3}
+html[data-theme=light] .suggestItem:hover,html[data-theme=light] .suggestItem.sel{background:#e8f4f2}
+html[data-theme=light] a,html[data-theme=light] .articleTitle{color:#0d7a6a}
+html[data-theme=light] .type{background:#e2eef3;color:#33586b}
+html[data-theme=light] #toast{background:#0d7a6a;color:#fff}
+@media(max-width:600px){html[data-theme=light] .nav{background:#f4fafbf2}}
+</style></head>
 <body><div class="shell">
 <header class="top">
  <div class="brand"><div class="logo" aria-hidden="true">◎</div><div><h1>WIKIPEDIA MULTIVERSE</h1><p>Live knowledge observatory</p></div></div>
  <div class="actions"><span class="status" role="status"><i class="dot" id="dot"></i><span id="status">Connecting…</span></span>
  <span class="pill" title="Private preview — not public yet">🔒 Private preview</span>
- <button class="btn" id="soundBtn">🔇 Sound off</button></div>
+ <button class="btn" id="themeBtn" aria-label="Toggle dark or light mode">☀️ Light</button><button class="btn" id="soundBtn">🔇 Sound off</button></div>
 </header>
 <nav class="nav" aria-label="Main navigation" id="nav">
  <button class="active" data-view="home">🏠 Home</button><button data-view="live">🌍 Live edits</button>
@@ -133,10 +159,10 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
    <input class="field search" id="homeSearch" type="search" placeholder="Search article… e.g. Pakistan, Earth, Cricket" aria-label="Search article">
    <button class="btn primary" id="homeGo">Search</button>
   </div>
-  <div id="homeResults" style="text-align:left;max-width:760px;margin:0 auto"></div>
+  <div class="suggest"><div id="homeSuggest" hidden></div></div><div id="homeResults" style="text-align:left;max-width:760px;margin:0 auto"></div>
   <div class="homeStats">
    <span><b id="homeTotal">0</b>edits seen</span>
-   <span><b id="homeRate">0</b>edits / minute</span>
+   <span><b id="homeRate">0</b>edits in last 60 sec</span>
    <span><b id="homeActive">0</b>languages active</span>
   </div>
   <p class="sub" id="funnyLine" style="margin-top:14px">☕ Somewhere, a volunteer just fixed a comma. The world is healing.</p>
@@ -170,7 +196,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
     <div class="metric"><strong id="mBots">0%</strong><span>Bot share</span></div>
    </section>
    <section class="card pulseCard" id="pulseCard"><div class="eyebrow">Activity pulse</div>
-    <div class="line"><span>Edits in last minute</span><b id="pMinute">0</b></div><div class="bar"><i id="pBar"></i></div>
+    <div class="line"><span>Edits in last 60 seconds (bar full = 600)</span><b id="pMinute">0</b></div><div class="bar"><i id="pBar"></i></div>
     <div class="line"><span>Watching since</span><b id="pStarted">—</b></div>
     <div class="line"><span>Uptime</span><b id="pUptime">00:00</b></div>
     <div class="line"><span>Last edit</span><b id="pLast">Waiting…</b></div>
@@ -189,7 +215,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
 
 <section class="view" id="v-globe">
  <div class="head"><div><div class="eyebrow">Planetary activity</div><h2>Earth observatory</h2>
- <p>Drag to spin, pinch or scroll to zoom. Ripples are leading language editions — never editor locations.</p></div></div>
+ <p>Drag to spin, pinch or Ctrl+scroll to zoom. Ripples are leading language editions — never editor locations.</p></div></div>
  <div class="tools" style="margin-bottom:10px"><button class="btn" id="zoomReset">⟲ Reset zoom & spin</button></div><div id="globeStage"></div><div class="globeLegend" id="globeLegend"></div><div id="pulseStage"></div>
  <div class="card pad" style="margin-top:12px"><h3 style="margin-top:0">Top editions right now</h3><div id="globeLeaders"></div></div>
 </section>
@@ -276,11 +302,13 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
     <option value="piano">🎹 Piano</option><option value="bells">🔔 Soft bells</option>
     <option value="pluck">🎸 Gentle pluck</option><option value="marimba">🪵 Marimba</option></select></label>
    <label>Background music <select class="field" id="ambientSel">
-    <option value="none">None</option><option value="breeze">🍃 Soft breeze</option>
-    <option value="ocean">🌊 Ocean breeze</option><option value="forest">🌲 Forest breeze</option>
-    <option value="night">🌙 Night pad</option></select></label>
-   <label>Volume <b id="volText">18%</b></label><input type="range" id="volume" min="0" max="50" value="18">
-   <p class="sub">Each language plays a different piano note. Background music is generated live — no files, no ads.</p></div>
+    <option value="none">None</option><option value="piano">🎹 Real piano (Chopin, Debussy, Satie…)</option>
+    <option value="breeze">🍃 Breeze &amp; forest</option><option value="ocean">🌊 Ocean &amp; stream</option>
+    <option value="rain">🌧️ Rain</option><option value="night">🌙 Night piano</option></select></label>
+   <div class="tools"><button class="btn" id="musicPrev">⏮ Prev</button><button class="btn" id="musicNext">Next ⏭</button></div>
+   <p class="sub" id="musicNow">Real recordings only — CC0 / public domain, streamed from Wikimedia Commons.</p>
+   <label>Volume <b id="volText">18%</b></label><input type="range" id="volume" min="0" max="100" value="18">
+   <p class="sub">Each language plays a different piano note. Background music is real CC0 / public-domain recordings streamed from Wikimedia Commons. Credits below each track name.</p></div>
   <div class="card setting"><h3>✨ Motion</h3>
    <label>Animation <b id="motionText">Gentle</b></label><input type="range" id="motion" min="0" max="100" value="65">
    <label><input type="checkbox" id="minimal"> Minimal motion</label></div>
@@ -314,11 +342,11 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
 <script>
 'use strict';
 const $=id=>document.getElementById(id);
-const POPULAR=[['en','English'],['de','German'],['fr','French'],['es','Spanish'],['ja','Japanese'],['ru','Russian'],['zh','Chinese'],['ar','Arabic'],['pt','Portuguese'],['it','Italian'],['pl','Polish'],['uk','Ukrainian'],['fa','Persian'],['nl','Dutch'],['sv','Swedish'],['ko','Korean'],['tr','Turkish'],['id','Indonesian'],['he','Hebrew'],['simple','Simple English'],['bn','Bengali'],['hi','Hindi'],['ur','Urdu'],['ta','Tamil'],['vi','Vietnamese'],['cs','Czech'],['fi','Finnish'],['no','Norwegian'],['el','Greek'],['th','Thai'],['ceb','Cebuano'],['vi','Vietnamese']];
+const POPULAR=[['en','English'],['de','German'],['fr','French'],['es','Spanish'],['ja','Japanese'],['ru','Russian'],['zh','Chinese'],['ar','Arabic'],['pt','Portuguese'],['it','Italian'],['pl','Polish'],['uk','Ukrainian'],['fa','Persian'],['nl','Dutch'],['sv','Swedish'],['ko','Korean'],['tr','Turkish'],['id','Indonesian'],['he','Hebrew'],['simple','Simple English'],['bn','Bengali'],['hi','Hindi'],['ur','Urdu'],['ta','Tamil'],['vi','Vietnamese'],['cs','Czech'],['fi','Finnish'],['no','Norwegian'],['el','Greek'],['th','Thai'],['ceb','Cebuano'],['sr','Serbian'],['ms','Malay'],['eu','Basque'],['hy','Armenian'],['ca','Catalan'],['as','Assamese'],['az','Azerbaijani'],['bg','Bulgarian'],['da','Danish'],['et','Estonian'],['ga','Irish'],['hr','Croatian'],['kk','Kazakh'],['lt','Lithuanian'],['lv','Latvian'],['mk','Macedonian'],['ml','Malayalam'],['mr','Marathi'],['my','Burmese'],['ne','Nepali'],['pa','Punjabi'],['ro','Romanian'],['si','Sinhala'],['sk','Slovak'],['sl','Slovenian'],['sq','Albanian'],['te','Telugu'],['uz','Uzbek'],['gl','Galician'],['ka','Georgian'],['kn','Kannada'],['sw','Swahili'],['af','Afrikaans'],['be','Belarusian'],['bs','Bosnian'],['gu','Gujarati'],['is','Icelandic'],['ky','Kyrgyz'],['lb','Luxembourgish'],['mn','Mongolian'],['or','Odia'],['ps','Pashto'],['sd','Sindhi'],['tg','Tajik'],['tt','Tatar'],['yi','Yiddish'],['dag','Dagbani'],['hif','Fiji Hindi'],['zza','Zaza'],['pdc','Pennsylvania German'],['kaa','Karakalpak'],['pag','Pangasinan'],['vo','Volapük'],['gpe','Ghanaian Pidgin English'],['zh-min-nan','Min Nan Chinese'],['zh-yue','Cantonese'],['bat-smg','Samogitian'],['cbk-zam','Chavacano'],['fiu-vro','Võro'],['map-bms','Banyumasan'],['nds-nl','Dutch Low Saxon'],['roa-rup','Aromanian'],['roa-tara','Tarantino']];
 const langs=new Map();POPULAR.forEach(([c,n])=>langs.set(c+'wiki',{code:c+'wiki',short:c,name:n}));
 const S={events:[],counts:{},articles:{},editors:{},botBy:{},newBy:{},sizes:[],session:[],total:0,active:new Set(),
  selected:new Set(['enwiki']),all:true,paused:false,queue:[],source:null,start:Date.now(),lastAt:0,
- sound:false,ambient:'none',soundType:'piano',volume:.18,motion:.65,minimal:false,hideBots:true,hideLogs:true,limit:25,groupBursts:true,
+ sound:false,theme:'dark',ambient:'none',soundType:'piano',volume:.18,motion:.65,minimal:false,hideBots:true,hideLogs:true,limit:25,groupBursts:true,
  muted:new Set(),seen:new Set(),logBy:{},botLogBy:{},topPeriod:'today',audio:null,ambientNodes:[],lastSound:0,ripples:[],angle:0,velocity:0,zoom:1,pointers:new Map(),
  range:'1h',rankWindow:'session',rankStart:0,lastRank:{},history:{},lastSave:0,milestone:1000,feedDirty:true,rankDirty:true,recent:[],recentBy:{},showPerf:false,fpsFrames:0,fpsAt:0,longTasks:0};
 try{S.history=JSON.parse(localStorage.getItem('wm:history')||'{}')||{}}catch(e){S.history={}}
@@ -329,18 +357,18 @@ const COLORS={enwiki:'#7fe3cf',dewiki:'#e3c88f',frwiki:'#b6a0e1',eswiki:'#f0a58a
 function color(code){return COLORS[code]||('hsl('+hash(code)+' 62% 72%)')}
 function isEdition(w){return /^[a-z0-9_-]+wiki$/.test(w)&&!/(commons|wikidata|meta|mediawiki|species|incubator|sources|voyage|quote|news|books|test|donate|foundation|outreach)wiki$/.test(w)}
 function language(code){if(!langs.has(code)){const short=code.replace(/wiki$/,'');let name=short.toUpperCase();
- try{const n=new Intl.DisplayNames(['en'],{type:'language'}).of(short.replace(/_/g,'-').split('-')[0]);if(n&&n.toLowerCase()!==short)name=n}catch(e){}
+ const SPECIAL={simple:'Simple English','zh-min-nan':'Min Nan Chinese','zh-yue':'Cantonese',dag:'Dagbani',hif:'Fiji Hindi',zza:'Zaza',pdc:'Pennsylvania German',kaa:'Karakalpak',pag:'Pangasinan',vo:'Volapük',gpe:'Ghanaian Pidgin English',ceb:'Cebuano',war:'Waray',min:'Minangkabau',ace:'Acehnese',bug:'Buginese',bjn:'Banjar',gor:'Gorontalo',mad:'Madurese',sco:'Scots',ang:'Old English',got:'Gothic',la:'Latin',sa:'Sanskrit',pi:'Pali',cu:'Old Church Slavonic',nv:'Navajo',chr:'Cherokee',iu:'Inuktitut',kl:'Kalaallisut',haw:'Hawaiian',mi:'Māori',sm:'Samoan',to:'Tongan',fj:'Fijian',mg:'Malagasy',rw:'Kinyarwanda',sn:'Shona',st:'Sesotho',tn:'Tswana',ts:'Tsonga',ve:'Venda',xh:'Xhosa',zu:'Zulu',wo:'Wolof',yo:'Yoruba',ig:'Igbo',ha:'Hausa',am:'Amharic',ti:'Tigrinya',so:'Somali',om:'Oromo',ff:'Fula',kab:'Kabyle',shi:'Tachelhit',zgh:'Standard Moroccan Tamazight'};if(SPECIAL[short])name=SPECIAL[short];else try{const n=new Intl.DisplayNames(['en'],{type:'language'}).of(short.replace(/_/g,'-'));if(n&&n.toLowerCase()!==short.toLowerCase())name=n}catch(e){}
  langs.set(code,{code,short,name})}return langs.get(code)}
 function base(e){if(e.server_url)return e.server_url.replace(/\/$/,'');const c=(e.wiki||'enwiki').replace(/wiki$/,'');return 'https://'+c+'.wikipedia.org'}
 function articleUrl(wiki,title){return 'https://'+wiki.replace(/wiki$/,'').replace(/_/g,'-')+'.wikipedia.org/wiki/'+encodeURIComponent(title.replace(/ /g,'_'))}
 function ago(ts){const n=Math.max(0,Math.floor(Date.now()/1000-ts));return n<5?'just now':n<60?n+'s ago':n<3600?Math.floor(n/60)+'m ago':Math.floor(n/3600)+'h ago'}
 function chosen(wiki){return S.all||S.selected.has(wiki)}
-function savePrefs(){try{localStorage.setItem('wm:prefs',JSON.stringify({selected:[...S.selected],all:S.all,sound:S.sound,ambient:S.ambient,soundType:S.soundType,volume:S.volume,motion:S.motion,minimal:S.minimal,hideBots:S.hideBots,hideLogs:S.hideLogs,limit:S.limit,muted:[...S.muted],showPerf:S.showPerf,groupBursts:S.groupBursts}))}catch(e){}}
+function savePrefs(){try{localStorage.setItem('wm:prefs',JSON.stringify({selected:[...S.selected],all:S.all,sound:S.sound,ambient:S.ambient,soundType:S.soundType,volume:S.volume,motion:S.motion,minimal:S.minimal,hideBots:S.hideBots,hideLogs:S.hideLogs,limit:S.limit,muted:[...S.muted],theme:S.theme,showPerf:S.showPerf,groupBursts:S.groupBursts}))}catch(e){}}
 function loadPrefs(){try{const p=JSON.parse(localStorage.getItem('wm:prefs')||'null');if(!p){S.all=true;return}
- S.selected=new Set((p.selected||['enwiki']).filter(w=>/^[a-z0-9_-]+wiki$/.test(w)));S.all=!!p.all;S.sound=!!p.sound;S.ambient=p.ambient===true?'breeze':(p.ambient||'none');S.soundType=p.soundType||'piano';
+ S.selected=new Set((p.selected||['enwiki']).filter(w=>/^[a-z0-9_-]+wiki$/.test(w)));S.all=!!p.all;S.sound=!!p.sound;S.ambient=p.ambient===true?'piano':(p.ambient==='forest'?'breeze':(p.ambient||'none'));if(!['none','piano','breeze','ocean','rain','night'].includes(S.ambient))S.ambient='none';S.soundType=p.soundType||'piano';
  S.volume=Math.min(1,Math.max(0,Number(p.volume)||.18));S.motion=Math.min(1,Math.max(0,Number(p.motion)||.65));S.minimal=!!p.minimal;
- S.hideBots=p.hideBots!==false;S.hideLogs=p.hideLogs!==false;S.limit=Math.min(60,Math.max(10,Number(p.limit)||25));
- S.muted=new Set(p.muted||[]);S.showPerf=!!p.showPerf;S.groupBursts=p.groupBursts!==false}catch(e){}}
+ S.hideBots=p.hideBots!==false;S.hideLogs=p.hideLogs!==false;S.limit=Math.min(100,Math.max(10,Number(p.limit)||25));
+ S.muted=new Set(p.muted||[]);S.theme=p.theme==='light'?'light':'dark';S.showPerf=!!p.showPerf;S.groupBursts=p.groupBursts!==false}catch(e){}}
 let lastFloat=0;
 function editorFloat(e){
  if(reduced()||e.bot)return;
@@ -448,7 +476,7 @@ function stats(){
  $('mHuman').textContent=n?Math.round((n-bots)/n*100)+'%':'0%';
  $('mBots').textContent=n?Math.round(bots/n*100)+'%':'0%';
  $('mNew').textContent=fmt(news);$('pMinute').textContent=fmt(m);
- $('pBar').style.width=Math.min(100,m/60*100)+'%';
+ $('pBar').style.width=Math.min(100,m/600*100)+'%'; /* bar full = 600 edits/min */
  const up=Math.floor((Date.now()-S.start)/1000);
  $('pUptime').textContent=String(Math.floor(up/60)).padStart(2,'0')+':'+String(up%60).padStart(2,'0');
  $('pLast').textContent=S.lastAt?ago(S.lastAt/1000):'Waiting…';
@@ -487,11 +515,11 @@ function feed(){
  const b=$('showAllBtn');if(b)b.onclick=()=>{$('search').value='';$('typeSel').value='all';S.hideBots=false;S.hideLogs=false;$('hideBots').checked=false;$('hideLogs').checked=false;savePrefs();feed()};
 }
 function topOf(obj,n){return Object.entries(obj).sort((a,b)=>b[1]-a[1]).slice(0,n)}
-function langTable(items,max){
+function langTable(items,max){const prev=S.prevRank||{};
  if(!items.length)return '<div class="empty">Waiting for edits…</div>';
  return '<table class="table"><thead><tr><th>#</th><th>Edition</th><th>Edits</th><th></th><th>Move</th></tr></thead><tbody>'+
  items.map(([code,count],i)=>{
-  const old=S.lastRank[code],move=old==null?'<span class="move">—</span>':i<old?'<span class="move up">▲ overtook</span>':i>old?'<span class="move down">▼ fell</span>':'<span class="move">—</span>';
+  const old=prev[code],move=old==null?'<span class="move">—</span>':i<old?'<span class="move up">▲ overtook</span>':i>old?'<span class="move down">▼ fell</span>':'<span class="move">—</span>';
   return '<tr><td class="rank">'+(i+1)+'</td><td><span class="lang" data-langpick="'+esc(code)+'"><i class="swatch" style="--c:'+color(code)+'"></i>'+esc(language(code).name)+'</span><div class="meta">'+esc(code)+'</div></td>'+
   '<td class="countCell">'+fmt(count)+'</td><td><div class="rbar"><i style="width:'+Math.max(3,count/max*100)+'%;background:'+color(code)+'"></i></div></td><td>'+move+'</td></tr>'
  }).join('')+'</tbody></table>';
@@ -503,8 +531,8 @@ function rankings(){
  const items=topOf(Object.fromEntries(Object.entries(lc).filter(([k])=>isEdition(k))),15);
  const max=items.length?items[0][1]:1;
  $('langRank').innerHTML=langTable(items,max);
- items.forEach(([code],i)=>S.lastRank[code]=i);
- $('globeLeaders').innerHTML=langTable(items.slice(0,8),max);
+ const newRank={};items.forEach(([code],i)=>newRank[code]=i);
+ $('globeLeaders').innerHTML=langTable(items.slice(0,8),max);S.prevRank=newRank;S.lastRank=newRank;
  const af=$('rankArticleLang').value;
  const arts=topOf(Object.fromEntries(Object.entries(S.articles).filter(([k])=>!af||k.startsWith(af+'|'))),12);
  $('artRank').innerHTML=articleTable(arts);
@@ -535,8 +563,8 @@ function drawGlobeUnsafe(){
  const w=c.clientWidth||600,h=c.clientHeight||340,d=Math.min(1.2,devicePixelRatio||1);
  if(c.width!==Math.round(w*d)||c.height!==Math.round(h*d)){c.width=Math.round(w*d);c.height=Math.round(h*d)}
  x.setTransform(d,0,0,d,0,0);x.clearRect(0,0,w,h);
- const cx=w/2,cy=h/2,r=Math.min(w*.30,h*.44)*S.zoom,t=S.angle;
- if(!landDots){landDots=[];for(let lat=-76;lat<=78;lat+=4.5)for(let lon=-178;lon<=178;lon+=4.5)
+ const cx=w/2,cy=h/2,r=Math.min(w,h)*.46*S.zoom,t=S.angle;
+ if(!landDots){landDots=[];for(let lat=-76;lat<=78;lat+=2.6)for(let lon=-178;lon<=178;lon+=2.6)
    if(LAND.some(p=>inPoly(lon,lat,p)))landDots.push([lon,lat])}
  for(let i=0;i<70;i++){const sx=(hash('s'+i)%1000)/1000*w,sy=(hash('y'+i)%1000)/1000*h;
    x.fillStyle='rgba(205,232,238,'+(.12+.3*(.5+.5*Math.sin(t*2+i)))+')';x.fillRect(sx,sy,1.2,1.2)}
@@ -550,12 +578,12 @@ function drawGlobeUnsafe(){
  for(const[lon,lat]of landDots){const la=lat*Math.PI/180,lo=lon*Math.PI/180-S.angle;
    const front=Math.cos(lo)*Math.cos(la);if(front<-.02)continue;
    x.fillStyle='rgba(165,216,172,'+(.55+Math.max(0,front)*.4)+')';
-   x.beginPath();x.arc(cx+Math.sin(lo)*Math.cos(la)*r,cy-Math.sin(la)*r,1.25,0,7);x.fill()}
+   x.beginPath();x.arc(cx+Math.sin(lo)*Math.cos(la)*r,cy-Math.sin(la)*r,Math.max(1.1,r/150),0,7);x.fill()}
  const night=x.createLinearGradient(cx-r,cy,cx+r,cy);
  night.addColorStop(0,'rgba(0,0,0,0)');night.addColorStop(1,'rgba(0,0,0,.5)');
  x.fillStyle=night;x.fillRect(cx-r,cy-r,2*r,2*r);x.restore();
  x.strokeStyle='rgba(150,210,218,.6)';x.lineWidth=1;x.beginPath();x.arc(cx,cy,r,0,7);x.stroke();
- const leaders=topOf(S.counts,6),now=performance.now();
+ const leaders=topOf(Object.fromEntries(Object.entries(S.counts).filter(([k])=>isEdition(k))),6),now=performance.now();x.save();x.beginPath();x.arc(cx,cy,r,0,7);x.clip();
  leaders.forEach(([code],i)=>{const a=t*.35+i*1.05,rad=r*(.42+(hash(code)%5)*.07);
    const px=cx+Math.cos(a)*rad,py=cy+Math.sin(a)*rad*.58,p=.5+.5*Math.sin(now/450+i*1.7);
    x.globalAlpha=.55+.45*p;x.fillStyle=color(code);
@@ -564,7 +592,8 @@ function drawGlobeUnsafe(){
  for(const p of S.ripples){const age=(now-p.at)/1700,a=hash(p.wiki)*Math.PI/180+S.angle;
    const px=cx+Math.cos(a)*r*.55,py=cy+Math.sin(a)*r*.38;
    x.globalAlpha=Math.sin(Math.PI*age)*.5;x.strokeStyle=color(p.wiki);x.lineWidth=1.4;
-   x.beginPath();x.arc(px,py,3+age*30,0,7);x.stroke();x.globalAlpha=1}
+   x.beginPath();x.arc(px,py,Math.min(3+age*30,r*.22),0,7);x.stroke();x.globalAlpha=1}
+x.restore();
 }
 function drawGlobe(){try{drawGlobeUnsafe();$('globeFallback').hidden=true;$('globe').style.visibility='visible'}catch(error){$('globeFallback').hidden=false;$('globe').style.visibility='hidden';console.error('[Wikipedia Multiverse] Canvas unavailable; showing SVG fallback',error)}}
 function animateGlobe(now){
@@ -600,37 +629,53 @@ function tone(code,preview){
   o.connect(g);g.connect(master);o.start(t);o.stop(t+dec+.1);
  }
 }
-function stopAmbient(){S.ambientNodes.forEach(n=>{try{n.stop()}catch(e){}});S.ambientNodes=[]}
-function ambient(){
- stopAmbient();
- if(!S.sound||!S.ambient||S.ambient==='none')return;
- const c=audioCtx();if(!c)return;
- const kind=S.ambient;
- if(kind!=='night'){
-  /* filtered noise = breeze / ocean / forest */
-  const len=c.sampleRate*3,buf=c.createBuffer(1,len,c.sampleRate),d=buf.getChannelData(0);
-  let last=0;for(let i=0;i<len;i++){const w=Math.random()*2-1;last=(last+.02*w)/1.02;d[i]=last*3.2}
-  const src=c.createBufferSource();src.buffer=buf;src.loop=true;
-  const filt=c.createBiquadFilter();filt.type='lowpass';
-  filt.frequency.value=kind==='ocean'?420:kind==='forest'?750:600;filt.Q.value=.6;
-  const g=c.createGain();g.gain.value=S.volume*(kind==='ocean'?.20:.13);
-  const lfo=c.createOscillator(),lfoG=c.createGain();
-  lfo.frequency.value=kind==='ocean'?.08:kind==='forest'?.16:.11;
-  lfoG.gain.value=g.gain.value*.65;lfo.connect(lfoG);lfoG.connect(g.gain);
-  const lfo2=c.createOscillator(),lfo2G=c.createGain();
-  lfo2.frequency.value=.05;lfo2G.gain.value=180;lfo2.connect(lfo2G);lfo2G.connect(filt.frequency);
-  src.connect(filt);filt.connect(g);g.connect(c.destination);
-  src.start();lfo.start();lfo2.start();
-  S.ambientNodes.push(src,lfo,lfo2);
- }
- if(kind==='forest'||kind==='night'){
-  /* soft warm pad chords under the breeze */
-  const notes=kind==='night'?[110,164.81,220,261.63]:[130.81,196,261.63];
-  notes.forEach((f,i)=>{const o=c.createOscillator(),g=c.createGain();
-   o.type='sine';o.frequency.value=f;g.gain.value=S.volume*(i===0?.016:.009);
-   o.connect(g);g.connect(c.destination);o.start();S.ambientNodes.push(o)});
- }
+
+/* ---- real music library: CC0 / public-domain recordings, Wikimedia Commons ----
+   Licence verified per file via Commons API extmetadata (LicenseShortName
+   CC0 or Public domain) on 2026-12-18. No generated or copyrighted audio. */
+const U='https://upload.wikimedia.org/wikipedia/commons/';
+const MUSIC={
+ piano:[
+  ['Chopin — Nocturne Op. 37 No. 1','CC0',U+'6/6d/Chopin-_Nocturne_op._37_no._1.ogg','Chopin_-_Nocturne_op._37_no._1.ogg'],
+  ['Chopin — Nocturne Op. 55 No. 1','CC0 · Luke Faulkner',U+'2/2f/Chopin_-_Nocturne-op-55-no-1.ogg','Chopin_-_Nocturne-op-55-no-1.ogg'],
+  ['Chopin — Nocturne Op. 55 No. 2','CC0',U+'8/8f/Chopin_-_Nocturne-op-55-no-2.ogg','Chopin_-_Nocturne-op-55-no-2.ogg'],
+  ['Debussy — Clair de Lune','Public domain',U+'6/67/Clair_de_Lune_by_Claude_Debussy_%281905%2C_piano_solo%29.opus','Clair_de_Lune_by_Claude_Debussy_(1905,_piano_solo).opus'],
+  ['Satie — Gymnopédie No. 1','CC0',U+'b/b7/Gymnopedie_No._1..ogg','Gymnopedie_No._1..ogg'],
+  ['Satie — Gymnopédie No. 3','CC0',U+'c/ce/Gymnop%C3%A9die_no.3.ogg','Gymnopédie_no.3.ogg'],
+  ['Beethoven — Moonlight Sonata (Allegretto)','Public domain',U+'f/f5/Moonlight_Sonata_Allegretto.ogg','Moonlight_Sonata_Allegretto.ogg'],
+  ['Bach — Prelude No. 1 in C major','CC0',U+'a/ac/JS_Bach_-_Well_Tempered_Clavier_-_Prelude_in_Fugue_No.1_in_C_major.ogg','JS_Bach_-_Well_Tempered_Clavier_-_Prelude_in_Fugue_No.1_in_C_major.ogg'],
+  ['Liszt — Consolation No. 3','Public domain',U+'5/5f/Franz_Liszt_-_Consolation_3.ogg','Franz_Liszt_-_Consolation_3.ogg'],
+  ['Schubert — Impromptu D 946 No. 3','CC0',U+'a/ab/Franz_Schubert%2C_Impromptu_Opus_post._D_946_-_No._3_in_C_major_%28Allegro%29.ogg','Franz_Schubert,_Impromptu_Opus_post._D_946_-_No._3_in_C_major_(Allegro).ogg'],
+  ['Brahms — Intermezzo Op. 118 No. 2','Public domain',U+'7/7e/Johannes_Brahms_-_klavierstucke%2C_op._118_-_ii._intermezzo.ogg','Johannes_Brahms_-_klavierstucke,_op._118_-_ii._intermezzo.ogg']],
+ night:[
+  ['Satie — Gymnopédie No. 1 (Robin Alciatore)','Public domain',U+'9/90/Erik_Satie_-_gymnopedies_-_la_1_ere._lent_et_douloureux.ogg','Erik_Satie_-_gymnopedies_-_la_1_ere._lent_et_douloureux.ogg'],
+  ['Chopin — Nocturne Op. 27 No. 1','Public domain',U+'e/e0/Chopin_Nocturne_Op.27_No.1.oga','Chopin_Nocturne_Op.27_No.1.oga'],
+  ['Beethoven — Moonlight Sonata','Public domain',U+'3/34/Moonlight_Sonata_2.ogg','Moonlight_Sonata_2.ogg']],
+ breeze:[
+  ['Forest ambience','Public domain',U+'0/0a/20090610_0_ambience.ogg','20090610_0_ambience.ogg'],
+  ['Hemlock stream in the forest','Public domain',U+'3/32/Hemlock_stream.ogg','Hemlock_stream.ogg']],
+ ocean:[
+  ['On a pebble beach','Public domain',U+'7/73/On_a_pebble_beach.ogg','On_a_pebble_beach.ogg'],
+  ['Flowing, pouring, trickling water','Public domain',U+'4/4f/Water_flowing_pouring_trickling.ogg','Water_flowing_pouring_trickling.ogg']],
+ rain:[
+  ['Rain','Public domain',U+'0/0e/Rain_%281%29.ogg','Rain_(1).ogg'],
+  ['Rain against the window','Public domain',U+'4/41/Rain_against_the_window.ogg','Rain_against_the_window.ogg'],
+  ['Rain and thunder','Public domain',U+'4/42/Rain_and_thunder.ogg','Rain_and_thunder.ogg'],
+  ['Rain on a veranda','Public domain',U+'7/7c/Rain_on_a_veranda_and_t.ogg','Rain_on_a_veranda_and_t.ogg']]};
+let musicEl=null,musicIdx=0;
+function stopAmbient(){if(musicEl){musicEl.pause();musicEl.removeAttribute('src');musicEl.load()}const n=$('musicNow');if(n)n.textContent='Real recordings only — CC0 / public domain, streamed from Wikimedia Commons.'}
+function playMusic(step){
+ const list=MUSIC[S.ambient];if(!list||!list.length){stopAmbient();return}
+ musicIdx=((musicIdx+(step||0))%list.length+list.length)%list.length;
+ const[title,lic,url,file]=list[musicIdx];
+ if(!musicEl){musicEl=new Audio();musicEl.preload='auto';musicEl.addEventListener('ended',()=>playMusic(1));
+  musicEl.addEventListener('error',()=>{toast('Track failed to load — trying next');setTimeout(()=>playMusic(1),600)})}
+ musicEl.src=url;musicEl.volume=Math.min(1,S.volume*1.6);
+ musicEl.play().catch(()=>toast('Tap Sound on to start music'));
+ const n=$('musicNow');if(n)n.innerHTML='▶ '+esc(title)+' · '+esc(lic)+' · <a target="_blank" rel="noopener" href="https://commons.wikimedia.org/wiki/File:'+encodeURIComponent(file)+'">source &amp; licence ↗</a> ('+(musicIdx+1)+'/'+list.length+')';
 }
+function ambient(){if(!S.sound||!S.ambient||S.ambient==='none'){stopAmbient();return}musicIdx=0;playMusic(0)}
+
 function setSound(on){S.sound=on;$('soundBtn').textContent=on?'🔊 Sound on':'🔇 Sound off';
  $('soundBtn').classList.toggle('on',on);$('soundOn').checked=on;
  if(on){audioCtx();ambient()}else stopAmbient();savePrefs()}
@@ -679,8 +724,8 @@ async function loadArticleHistory(wiki,title,zone){
      const data=await response.json();if(data.error)throw new Error(data.error.info||'MediaWiki API error');if(!data.query)throw new Error('Unexpected MediaWiki API response.');
      const page=Object.values(data.query.pages||{})[0];if(!page||page.missing!==undefined){body.innerHTML='<div class="empty">Article not found in '+esc(language(wiki).name)+' Wikipedia.</div>';return}
      revisions.push(...(page.revisions||[]));continuation=data.continue||null;requests++;
-     if(continuation&&revisions.length<5000)await new Promise(resolve=>setTimeout(resolve,500));
-    }while(continuation&&revisions.length<5000);
+     if(continuation&&revisions.length<25000){body.innerHTML='<div class="empty"><span class="spinner"></span>Loading full history… '+fmt(revisions.length)+' revisions fetched</div>';await new Promise(resolve=>setTimeout(resolve,60))}
+    }while(continuation&&revisions.length<25000);
     hasMore=!!continuation;if(id!==requestId||signal.aborted)return;viewsData=await pvPromise;if(id!==requestId||signal.aborted)return;
     articleHistoryCache.set(cacheKey,{at:Date.now(),revisions,hasMore,requests,viewsData});if(articleHistoryCache.size>40)articleHistoryCache.delete(articleHistoryCache.keys().next().value);
    }
@@ -689,14 +734,14 @@ async function loadArticleHistory(wiki,title,zone){
    const editors=new Map(),buckets=new Map();revisions.forEach(r=>{const key=articleBucket(r.timestamp,bucket),row=buckets.get(key)||{edits:0,editors:new Set(),size:0};row.edits++;if(r.user)row.editors.add(r.user);row.size=Number(r.size)||row.size;buckets.set(key,row);const name=r.user||'Unknown editor';editors.set(name,(editors.get(name)||0)+1)});
    const rows=[...buckets.entries()].sort((a,b)=>a[0].localeCompare(b[0])),editSeries=rows.map(x=>x[1].edits),cumulative=[];let total=0;editSeries.forEach(v=>{total+=v;cumulative.push(total)});
    const editorSeries=rows.map(x=>x[1].editors.size),sizeSeries=rows.map(x=>x[1].size),topEditors=[...editors.entries()].sort((a,b)=>b[1]-a[1]).slice(0,10),peak=rows.reduce((best,row)=>!best||row[1].edits>best[1].edits?row:best,null);
-   const views=viewsData&&viewsData.items?viewsData.items:[],totalViews=views.reduce((a,v)=>a+(Number(v.views)||0),0),oldest=revisions[0],newest=revisions[revisions.length-1],truncated=hasMore&&revisions.length>=5000;
+   const views=viewsData&&viewsData.items?viewsData.items:[],totalViews=views.reduce((a,v)=>a+(Number(v.views)||0),0),oldest=revisions[0],newest=revisions[revisions.length-1],truncated=hasMore&&revisions.length>=25000;
    body.innerHTML='<div class="kpis"><div class="kpi"><strong>'+fmt(revisions.length)+(truncated?'+':'')+'</strong><span>'+(truncated?'Revisions fetched (sample)':'Revisions in range')+'</span></div><div class="kpi"><strong>'+fmt(editors.size)+'</strong><span>Distinct editors fetched</span></div><div class="kpi"><strong>'+fmt(totalViews)+'</strong><span>Pageviews in range</span></div><div class="kpi"><strong>'+fmt(newest?newest.size||0:0)+' B</strong><span>Latest fetched page size</span></div></div>'+
     '<div class="two"><div><p class="sub">Oldest fetched: '+(oldest?new Date(oldest.timestamp).toLocaleString():'—')+'</p><p class="sub">Newest fetched: '+(newest?new Date(newest.timestamp).toLocaleString():'—')+'</p></div><div><p class="sub">Peak period: '+(peak?esc(peak[0])+' · '+fmt(peak[1].edits)+' edits':'—')+'</p><p class="sub">Top editor: '+(topEditors[0]?esc(topEditors[0][0])+' · '+fmt(topEditors[0][1]):'—')+'</p></div></div>'+
     '<h3>Edits over time</h3><canvas class="chart" data-edits-chart></canvas><h3>Cumulative revisions</h3><canvas class="chart" data-cumulative-chart></canvas><h3>Distinct editors over time</h3><canvas class="chart" data-editors-chart></canvas><h3>Page size growth · bytes</h3><canvas class="chart" data-size-chart></canvas>'+
     (views.length?'<h3>Pageviews ('+gran+')</h3><canvas class="chart" data-pvchart></canvas>':'<p class="sub">Pageview data unavailable for this period or article. This does not affect revision history.</p>')+
     '<h3>Top editors in fetched revisions</h3>'+(topEditors.length?'<table class="table"><thead><tr><th>Editor</th><th>Revisions</th></tr></thead><tbody>'+topEditors.map(x=>'<tr><td>'+esc(x[0])+'</td><td>'+fmt(x[1])+'</td></tr>').join('')+'</tbody></table>':'<div class="empty">No editor names supplied.</div>')+
     '<h3>Latest revisions in range</h3>'+(revisions.length?'<table class="table"><thead><tr><th>When</th><th>Editor</th><th>Size</th><th>Summary</th></tr></thead><tbody>'+revisions.slice(-15).reverse().map(r=>'<tr><td>'+new Date(r.timestamp).toLocaleDateString()+'</td><td>'+esc(r.user||'')+'</td><td>'+fmt(r.size||0)+' B</td><td class="meta" style="white-space:normal">'+esc((r.comment||'').slice(0,90))+'</td></tr>').join('')+'</tbody></table>':'<div class="empty">No revisions in this range.</div>')+
-    '<p class="sub">MediaWiki revision API + Wikimedia Pageviews API. '+(truncated?'Latest 5,000 matching revisions only; older revisions are excluded from charts and editor counts. ':'')+'The browser paginates sequentially and caps requests at 5,000 revisions to avoid unbounded downloads. '+(range==='all'?'All time is sampled at up to 5,000 revisions; it is not guaranteed to be the complete lifetime count.':'')+'</p>'+
+    '<p class="sub">MediaWiki revision API + Wikimedia Pageviews API. '+(truncated?'Latest 25,000 matching revisions only; older revisions are excluded from charts and editor counts. ':'')+'The browser paginates sequentially and caps requests at 25,000 revisions to avoid unbounded downloads. '+(range==='all'?'All time fetches the article actual full revision history (up to 25,000 revisions); only articles edited more than that are sampled.':'')+'</p>'+
     '<p class="sub"><a target="_blank" rel="noopener" href="'+esc(articleUrl(wiki,title))+'">Open article ↗</a> · <a target="_blank" rel="noopener" href="https://'+short+'.wikipedia.org/w/index.php?title='+encodeURIComponent(title.replace(/ /g,'_'))+'&action=history">Full revision history ↗</a></p>';
    const a=body.querySelector('[data-edits-chart]'),b=body.querySelector('[data-cumulative-chart]'),c=body.querySelector('[data-editors-chart]'),d=body.querySelector('[data-size-chart]'),p=body.querySelector('[data-pvchart]');
    if(a)drawLine(a,[{values:editSeries,col:color(wiki)}]);if(b)drawLine(b,[{values:cumulative,col:'#e3c88f'}]);if(c)drawLine(c,[{values:editorSeries,col:'#b6a0e1'}]);if(d)drawLine(d,[{values:sizeSeries,col:'#8fb8e8'}]);if(p)drawBars(p,views.map(v=>({label:v.timestamp.slice(0,8),value:v.views})),color(wiki));
@@ -812,12 +857,16 @@ function openArticle(wiki,title){
 
 /* ---- home: most edited articles by period (real Wikimedia APIs) ---- */
 const topCache=new Map();
+try{const saved=JSON.parse(localStorage.getItem('wm:top')||'{}');for(const[k,v]of Object.entries(saved))topCache.set(k,v)}catch(e){}
+function saveTopCache(){try{const o={};for(const[k,v]of[...topCache].slice(-12))o[k]=v;localStorage.setItem('wm:top',JSON.stringify(o))}catch(e){}}
+let topRequest=0;
 async function loadTop(){
  const wiki=$('homeLang').value||'enwiki',period=S.topPeriod,short=wiki.replace(/wiki$/,'').replace(/_/g,'-');
  const zone=$('homeTop'),note=$('topNote');if(!zone)return;
- const ck=wiki+'|'+period,cached=topCache.get(ck);
- if(cached&&Date.now()-cached.at<300000){zone.innerHTML=cached.html;note.textContent=cached.note;return}
- zone.innerHTML='<div class="empty"><span class="spinner"></span>Counting edits in '+esc(language(wiki).name)+' Wikipedia…</div>';
+ const ck=wiki+'|'+period,cached=topCache.get(ck),req=++topRequest;
+ const fresh=cached&&Date.now()-cached.at<600000;
+ if(cached){zone.innerHTML=cached.html;note.textContent=cached.note+(fresh?'':' (refreshing…)');if(fresh)return}
+ else zone.innerHTML='<div class="empty"><span class="spinner"></span>Counting edits in '+esc(language(wiki).name)+' Wikipedia…</div>';
  try{
   let items=[],noteText='';
   if(period==='all'){
@@ -830,24 +879,81 @@ async function loadTop(){
    if(period==='today')start.setHours(0,0,0,0);
    else if(period==='month')start.setDate(1),start.setHours(0,0,0,0);
    else start.setMonth(0,1),start.setHours(0,0,0,0);
-   const counts={},pages=period==='today'?4:6;let cont=null,sampled=0;
-   for(let i=0;i<pages;i++){
+   /* Paginate the real period. Small editions finish fully; busy editions
+      (e.g. English month/year = hundreds of thousands of edits) hit the cap
+      and are honestly labelled as a latest-edits sample with its time window. */
+   const CAP=period==='today'?20000:30000,PAGE=500;
+   const counts={};let cont=null,sampled=0,oldest=null,complete=false;
+   while(sampled<CAP){
     const params=new URLSearchParams({origin:'*',format:'json',action:'query',list:'recentchanges',
-     rcnamespace:'0',rctype:'edit|new',rclimit:'500',rcprop:'title|timestamp|flags',
+     rcnamespace:'0',rctype:'edit|new',rclimit:String(PAGE),rcprop:'title|timestamp|flags',
      rcstart:now.toISOString(),rcend:start.toISOString(),rcdir:'older'});
     if(cont)params.set('rccontinue',cont);
     const r=await fetch('https://'+short+'.wikipedia.org/w/api.php?'+params.toString());
-    const d=await r.json(),rows=(d.query&&d.query.recentchanges)||[];
-    for(const row of rows){if(row.bot!==undefined)continue;counts[row.title]=(counts[row.title]||0)+1;sampled++}
-    cont=d.continue&&d.continue.rccontinue;if(!cont||!rows.length)break;
+    if(!r.ok)throw new Error('HTTP '+r.status);
+    const d=await r.json();if(d.error)throw new Error(d.error.info||'API error');
+    const rows=(d.query&&d.query.recentchanges)||[];
+    for(const row of rows){if(row.bot!==undefined)continue;counts[row.title]=(counts[row.title]||0)+1;sampled++;oldest=row.timestamp}
+    cont=d.continue&&d.continue.rccontinue;
+    if(req===topRequest&&!cached)zone.innerHTML='<div class="empty"><span class="spinner"></span>Counting… '+fmt(sampled)+' edits so far</div>';
+    if(!cont||!rows.length){complete=true;break}
    }
    items=Object.entries(counts).sort((a,b)=>b[1]-a[1]).slice(0,20).map(([t,v])=>[wiki+'|'+t,v]);
-   noteText='Counted from the latest '+fmt(sampled)+' human article edits '+(period==='today'?'today':period==='month'?'this month':'this year')+' in '+language(wiki).name+' Wikipedia. Tap for history.';
+   const label=period==='today'?'today':period==='month'?'this month':'this year';
+   noteText=complete
+    ?'Complete count: all '+fmt(sampled)+' human article edits '+label+' in '+language(wiki).name+' Wikipedia. Tap for history.'
+    :'Sampled count: latest '+fmt(sampled)+' human article edits in '+language(wiki).name+' Wikipedia (back to '+(oldest?new Date(oldest).toLocaleString():'—')+'). Full '+label+' total is too large to count in-browser, so this is not the whole period. Tap for history.';
   }
+  if(req!==topRequest)return;
   const html=articleTable(items);
-  topCache.set(ck,{at:Date.now(),html,note:noteText});
+  topCache.set(ck,{at:Date.now(),html,note:noteText});saveTopCache();
   if($('homeLang').value===wiki&&S.topPeriod===period){zone.innerHTML=html;note.textContent=noteText}
- }catch(e){zone.innerHTML='<div class="empty">Could not load top articles: '+esc(e.message)+'</div>'}
+ }catch(e){if(req===topRequest&&!cached)zone.innerHTML='<div class="empty">Could not load top articles: '+esc(e.message)+'</div>'}
+}
+
+/* ---- Wikipedia-style search suggestions: title, thumbnail, description ---- */
+let suggestTimer=0,suggestItems=[],suggestSel=-1;
+function hideSuggest(){$('homeSuggest').hidden=true;$('homeSuggest').innerHTML='';suggestItems=[];suggestSel=-1}
+async function fetchSuggest(){
+ const q=$('homeSearch').value.trim(),wiki=$('homeLang').value||'enwiki';
+ if(q.length<2){hideSuggest();return}
+ const short=wiki.replace(/wiki$/,'').replace(/_/g,'-');
+ try{
+  const params=new URLSearchParams({origin:'*',format:'json',action:'query',generator:'prefixsearch',
+   gpssearch:q,gpslimit:'7',gpsnamespace:'0',prop:'pageimages|pageterms|description',
+   piprop:'thumbnail',pithumbsize:'92',wbptterms:'description'});
+  const r=await fetch('https://'+short+'.wikipedia.org/w/api.php?'+params.toString());
+  const d=await r.json(),pages=Object.values((d.query&&d.query.pages)||{});
+  pages.sort((a,b)=>(a.index||99)-(b.index||99));
+  if($('homeSearch').value.trim()!==q)return;
+  suggestItems=pages;suggestSel=-1;
+  if(!pages.length){hideSuggest();return}
+  $('homeSuggest').innerHTML='<div class="suggestList" role="listbox">'+pages.map((pg,i)=>{
+   const desc=pg.description||((pg.terms&&pg.terms.description)||[])[0]||'';
+   const thumb=pg.thumbnail&&pg.thumbnail.source;
+   return '<button class="suggestItem" role="option" data-suggest="'+i+'">'+
+    (thumb?'<img src="'+esc(thumb)+'" alt="" loading="lazy">':'<img alt="">')+
+    '<span style="min-width:0"><b>'+esc(pg.title)+'</b>'+(desc?'<span>'+esc(desc)+'</span>':'')+'</span></button>'}).join('')+'</div>';
+  $('homeSuggest').hidden=false;
+ }catch(e){hideSuggest()}
+}
+function bindSuggest(){
+ const input=$('homeSearch');
+ input.addEventListener('input',()=>{clearTimeout(suggestTimer);suggestTimer=setTimeout(fetchSuggest,180)});
+ input.addEventListener('keydown',e=>{
+  const items=[...document.querySelectorAll('[data-suggest]')];
+  if(e.key==='ArrowDown'||e.key==='ArrowUp'){if(!items.length)return;e.preventDefault();
+   suggestSel=(suggestSel+(e.key==='ArrowDown'?1:-1)+items.length)%items.length;
+   items.forEach((el,i)=>el.classList.toggle('sel',i===suggestSel));
+   input.value=suggestItems[suggestSel].title}
+  else if(e.key==='Escape')hideSuggest();
+  else if(e.key==='Enter'&&suggestSel>=0&&suggestItems[suggestSel]){e.preventDefault();
+   const t=suggestItems[suggestSel].title;hideSuggest();openArticle($('homeLang').value,t)}
+ });
+ $('homeSuggest').addEventListener('click',e=>{const b=e.target.closest('[data-suggest]');if(!b)return;
+  const pg=suggestItems[Number(b.dataset.suggest)];if(!pg)return;
+  $('homeSearch').value=pg.title;hideSuggest();openArticle($('homeLang').value,pg.title)});
+ document.addEventListener('click',e=>{if(!e.target.closest('.bigSearch')&&!e.target.closest('.suggest'))hideSuggest()});
 }
 /* ---- navigation: five clean tabs ---- */
 function nav(view,push=true){
@@ -904,14 +1010,17 @@ function bind(){
    if(!S.paused){S.queue.splice(0).forEach(e=>S.events.unshift(e));
      S.events=S.events.slice(0,400);feed();toast('Live again — counters never stopped')}
    else toast('Feed paused — counters keep counting')};
+ function applyTheme(){document.documentElement.dataset.theme=S.theme;$('themeBtn').textContent=S.theme==='light'?'🌙 Dark':'☀️ Light';document.querySelector('meta[name=theme-color]').content=S.theme==='light'?'#eef6f8':'#050b16'}
+ $('themeBtn').onclick=()=>{S.theme=S.theme==='light'?'dark':'light';applyTheme();savePrefs();drawGlobe()};
+ applyTheme();
  $('soundBtn').onclick=()=>setSound(!S.sound);
  $('soundOn').onchange=e=>setSound(e.target.checked);
  $('ambientSel').onchange=e=>{S.ambient=e.target.value;if(S.ambient!=='none'&&!S.sound)setSound(true);ambient();savePrefs()};
  $('soundType').onchange=e=>{S.soundType=e.target.value;savePrefs();tone('enwiki',true)};
- $('volume').oninput=e=>{S.volume=Number(e.target.value)/100;$('volText').textContent=e.target.value+'%';savePrefs();ambient()};
+ let volTimer=0;$('volume').oninput=e=>{S.volume=Number(e.target.value)/100;$('volText').textContent=e.target.value+'%';savePrefs();if(musicEl)musicEl.volume=Math.min(1,S.volume*1.6)};
  $('motion').oninput=e=>{S.motion=Number(e.target.value)/100;
    $('motionText').textContent=S.motion===0?'Off':S.motion<=.65?'Gentle':'Full';savePrefs();startGlobe()};
- $('minimal').onchange=e=>{S.minimal=e.target.checked;savePrefs();startGlobe()};
+ $('minimal').onchange=e=>{S.minimal=e.target.checked;$('motion').disabled=S.minimal;$('motionText').textContent=S.minimal?'Minimal (slider off)':(S.motion===0?'Off':S.motion<=.65?'Gentle':'Full');savePrefs();startGlobe()};
  $('hideBots').onchange=e=>{S.hideBots=e.target.checked;savePrefs();feed()};
  $('hideLogs').onchange=e=>{S.hideLogs=e.target.checked;savePrefs();feed()};
  $('groupBursts').checked=S.groupBursts;$('groupBursts').onchange=e=>{S.groupBursts=e.target.checked;savePrefs();feed()};
@@ -935,6 +1044,9 @@ function bind(){
  $('homeLang').onchange=loadTop;
  $('topPeriods').onclick=e=>{const b=e.target.closest('[data-period]');if(!b)return;S.topPeriod=b.dataset.period;
    document.querySelectorAll('#topPeriods .chip').forEach(x=>x.classList.toggle('on',x===b));loadTop()};
+ $('musicNext').onclick=()=>{if(S.ambient==='none')toast('Choose background music first');else playMusic(1)};
+ $('musicPrev').onclick=()=>{if(S.ambient==='none')toast('Choose background music first');else playMusic(-1)};
+ bindSuggest();
  $('zoomReset').onclick=()=>{S.zoom=1;S.angle=0;S.velocity=0;drawGlobe();toast('Globe view reset')};
  $('artSearch').onkeydown=e=>{if(e.key==='Enter')articleSearch()};
  $('detailClose').onclick=closeDetail;
@@ -963,7 +1075,7 @@ function bind(){
    drawGlobe()});
  const endP=e=>{S.pointers.delete(e.pointerId);if(S.pointers.size<2)S.pinch=0;startGlobe()};
  c.addEventListener('pointerup',endP);c.addEventListener('pointercancel',endP);
- c.addEventListener('wheel',e=>{e.preventDefault();
+ c.addEventListener('wheel',e=>{if(!e.ctrlKey&&!e.metaKey)return;e.preventDefault();
    S.zoom=Math.max(.8,Math.min(1.4,S.zoom*(e.deltaY>0?.96:1.04)));drawGlobe()},{passive:false});
  new IntersectionObserver(en=>{globeVisible=en[0].isIntersecting;if(globeVisible)startGlobe()}).observe(c);
  document.addEventListener('visibilitychange',()=>{if(!document.hidden)startGlobe()});
@@ -980,7 +1092,7 @@ function init(){
  $('volume').value=Math.round(S.volume*100);$('volText').textContent=Math.round(S.volume*100)+'%';
  $('motion').value=Math.round(S.motion*100);
  $('motionText').textContent=S.motion===0?'Off':S.motion<=.65?'Gentle':'Full';
- $('minimal').checked=S.minimal;$('hideBots').checked=S.hideBots;$('hideLogs').checked=S.hideLogs;
+ $('minimal').checked=S.minimal;$('motion').disabled=S.minimal;if(S.minimal)$('motionText').textContent='Minimal (slider off)';$('hideBots').checked=S.hideBots;$('hideLogs').checked=S.hideLogs;
  $('feedLimit').value=String(S.limit);$('showPerf').checked=S.showPerf;$('perfPanel').hidden=!S.showPerf;
  fillLangSelects();bind();quickLangs();
  if(S.sound)setSound(true);
