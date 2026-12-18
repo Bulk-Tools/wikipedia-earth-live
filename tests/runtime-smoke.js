@@ -15,7 +15,7 @@ console.log('PASS: complete inline application JavaScript parses');
 const storageStart = script.indexOf('const PREFS_VERSION=2;');
 const storageEnd = script.indexOf('function savePrefs()', storageStart);
 assert.ok(storageStart >= 0 && storageEnd > storageStart, 'storage migration functions found');
-const storageCode = script.slice(storageStart, storageEnd) + "\\nglobalThis.storageApi={prefs,loadHistory};";
+const storageCode = script.slice(storageStart, storageEnd) + "\nglobalThis.storageApi={prefs,loadHistory};";
 
 function storageCase(seed) {
   const values = new Map(Object.entries(seed || {}));
@@ -66,7 +66,7 @@ function storageCase(seed) {
   const start=script.indexOf('function draw(){');
   const end=script.indexOf('function animateGlobe()',start);
   assert.ok(start>=0&&end>start,'globe draw wrapper exists');
-  const drawCode=script.slice(start,end)+'\\nglobalThis.draw=draw;';
+  const drawCode=script.slice(start,end)+'\nglobalThis.draw=draw;';
   const fallback={hidden:true}, canvas={style:{visibility:'visible'}};
   let message='';
   const context={$:id=>id==='globeFallback'?fallback:canvas,drawUnsafe(){throw new Error('Canvas 2D context unavailable')},reportRuntimeError:(label,error)=>{message=label+': '+error.message},console};
