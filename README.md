@@ -116,3 +116,13 @@ QA: Chromium screenshots (mobile+desktop), CDP injection of 60 events verified c
 feed capped 35, rankings/articles populated, inspect opens, 6 history range chips, English-only total correct,
 globe canvas non-blank. Live stream/API verified via curl (headless Chromium cannot use the sandbox proxy auth).
 Vercel preview stays private (wikipedia-multiverse); not public until Saud says.
+
+## Round 8 follow-up — revision history and performance (18 Dec 2026)
+
+- Article history now paginates the MediaWiki revision API (500 revisions per request), caches each article/range in memory for 15 minutes, and stops at 5,000 revisions per range to bound mobile network and memory use. If the cap is reached, the UI labels the result as a sample and explicitly states that older revisions are excluded. All time is therefore a bounded sample for very active pages, not a guaranteed lifetime total.
+- Article analytics include edits per period, cumulative revisions, distinct editors per period, page-size growth, oldest/newest fetched revisions, peak period, top editors, and optional pageviews from Wikimedia's Pageviews API. Pageviews may be unavailable for some ranges/pages; revision data remains separate.
+- Feed article titles open Inspect + Article History. Articles search and article ranking rows use the same history workflow. The Wikipedia page and full revision-history links remain available inside the panel.
+- Performance work: event batches are processed on animation frames; the feed is capped; feed rendering is dirty-flagged and search is debounced; counters use per-edition rolling 60-second aggregates rather than rescanning the event list; globe/chart DPR is capped; the globe pauses when the document or globe is off-screen; Live no longer duplicates the language-leader panel, and the activity pulse is grouped with the Globe workspace. Settings exposes a canvas FPS estimate and Long Tasks API count where supported.
+- The globe uses one canvas Earth. The SVG fallback is hidden during normal canvas rendering and is shown only if canvas setup/drawing fails. Inspect overlay z-index is above the sticky navigation.
+- Validation: GitHub Actions npm run qa is required for this branch. Source-level checks are not a substitute for authenticated live preview QA or a physical Galaxy A16 performance measurement. Do not claim 60 FPS until measured on the target device.
+- Release guardrail unchanged: keep PR #1 open/unmerged, Vercel Authentication enabled for all deployments, and no public deployment until Saud explicitly approves.
