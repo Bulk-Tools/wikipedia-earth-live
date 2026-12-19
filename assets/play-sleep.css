@@ -1,0 +1,52 @@
+/* Phase 2+3: Pulsekeeper lite (Play) + Nocturne (Sleep). Original code. */
+.pkCard{margin-top:13px;padding:16px;display:none}
+body[data-mode="play"] .pkCard{display:block}
+.pkTop{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between}
+.pkStats{display:flex;gap:14px;flex-wrap:wrap;font-size:14px}
+.pkStats b{font-size:20px;font-variant-numeric:tabular-nums}
+#pkArena{position:relative;height:340px;margin-top:12px;border-radius:18px;overflow:hidden;
+ background:radial-gradient(ellipse at 50% 120%,#123a4d 0%,#08182b 55%,#040b16 100%);
+ border:1px solid var(--line);touch-action:manipulation}
+html[data-theme=light] #pkArena{background:radial-gradient(ellipse at 50% 120%,#bfe3ea,#e8f4f8 60%,#f4fafc)}
+.pkBloom{position:absolute;border:none;cursor:pointer;border-radius:50%;display:grid;place-items:center;
+ font-size:20px;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.5);min-width:48px;min-height:48px;
+ transform:translate(-50%,-50%);animation:pkPop .45s cubic-bezier(.2,1.6,.4,1),pkFloat 3.2s ease-in-out infinite alternate;
+ box-shadow:0 0 22px 4px rgba(255,210,120,.35),inset 0 -8px 16px rgba(0,0,0,.25)}
+.pkBloom.golden{box-shadow:0 0 34px 10px rgba(255,200,60,.75);font-size:26px}
+.pkBloom:active{scale:.88}
+@keyframes pkPop{from{scale:0}to{scale:1}}
+@keyframes pkFloat{from{margin-top:-5px}to{margin-top:7px}}
+.pkSpark{position:absolute;pointer-events:none;font-weight:800;color:#ffd76e;text-shadow:0 1px 4px #000;
+ transform:translate(-50%,-50%);animation:pkRise 1s ease-out forwards;z-index:3}
+@keyframes pkRise{to{transform:translate(-50%,-190%);opacity:0}}
+#pkFlash{position:absolute;inset:auto 12px 12px 12px;z-index:4;display:none;gap:12px;align-items:center;
+ background:rgba(6,18,32,.88);color:#eaf6fb;border:1px solid rgba(255,255,255,.18);
+ border-radius:14px;padding:10px 14px;backdrop-filter:blur(8px)}
+#pkFlash.show{display:flex}
+#pkFlash img{width:54px;height:54px;object-fit:cover;border-radius:10px;background:#123}
+#pkFlash b{display:block;font-size:16px}
+#pkFlash span{font-size:12px;opacity:.85}
+.pkGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;margin-top:12px}
+.pkGoal{display:flex;gap:8px;align-items:center;padding:7px 0;font-size:14px}
+.pkGoal.done{opacity:.65;text-decoration:line-through}
+.pkRelics{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.pkRelic{border:1px solid var(--line);border-radius:12px;padding:8px 10px;font-size:12px;max-width:170px;
+ overflow:hidden;text-overflow:ellipsis;white-space:nowrap;background:rgba(255,215,110,.07)}
+.adSlot{margin-top:12px;border:1.5px dashed var(--line);border-radius:14px;padding:14px;text-align:center;
+ color:var(--muted);font-size:12px;letter-spacing:.08em}
+body[data-mode="sleep"] .adSlot{display:none!important}
+/* Sleep / Nocturne */
+#sleepVeil{background:#000}
+#sleepVeil .noct{max-width:560px;width:100%}
+.noctMix{display:grid;grid-template-columns:1fr auto;gap:8px 14px;align-items:center;text-align:left;margin:16px 0;font-size:14px}
+.noctMix input[type=range]{width:150px;accent-color:#7fd4c1}
+.noctRow{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:12px 0}
+.noctRow button{border:1px solid #23404f;background:#06121d;color:#b9d4de;border-radius:999px;padding:9px 15px;min-height:44px;cursor:pointer}
+.noctRow button.on{background:#123a3a;color:#d8fff5;border-color:#3b9c8a}
+#noctStreams{max-height:180px;overflow:auto;text-align:left;margin-top:10px;display:none}
+#noctStreams.open{display:block}
+#noctStreams button{display:flex;width:100%;justify-content:space-between;gap:10px;background:none;border:none;
+ border-bottom:1px solid #12262f;color:#a9c6d2;padding:10px 6px;cursor:pointer;font-size:13px;text-align:left;min-height:44px}
+#noctStreams button.on{color:#ffe9a8}
+#sleepClock{font-size:15px;opacity:.55;font-variant-numeric:tabular-nums}
+@media (prefers-reduced-motion:reduce){.pkBloom{animation:none}.pkSpark{animation:none;opacity:0}}

@@ -146,3 +146,13 @@ edit voices, exponentially weighted edits/min (recent edits count most),
 log feed/visual cap of 3/sec (counters still count every log), early
 canary/non-edition/type filtering before queueing, and pooled canvas
 stars/gradients/land dots.
+
+## Phase 2+3 (19 Dec 2026)
+- Play = Pulsekeeper lite: tap live-edit blooms, sparks/level/combo, Daily 5,
+  streak, relic cards, share card. Ads-ready slot in Play only, no ads yet.
+- Sleep = Nocturne: live edits become soft felt piano (density-capped),
+  procedural rain/ocean/fire/crickets mixer, sleep timer with slow fade,
+  black OLED veil, wake lock, media session. No ads in Sleep, ever.
+- 100 endless mixes: licence-verified CC0/public-domain Commons stems from
+  the existing music library combined with procedural layers, looping
+  forever (10-20h). No unverified stream URLs.
