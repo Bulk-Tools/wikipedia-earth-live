@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://wikipedia-multiverse.vercel.app/sitemap.xml

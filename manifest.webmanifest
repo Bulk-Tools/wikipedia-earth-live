@@ -1,0 +1,19 @@
+{
+ "name": "Wikipedia Multiverse \u2014 Live Observatory",
+ "short_name": "Multiverse",
+ "description": "Watch Wikipedia being edited live across every language. Play, listen, sleep.",
+ "start_url": "/",
+ "scope": "/",
+ "display": "standalone",
+ "orientation": "portrait",
+ "background_color": "#050b16",
+ "theme_color": "#050b16",
+ "icons": [
+  {
+   "src": "assets/icon.svg",
+   "sizes": "any",
+   "type": "image/svg+xml",
+   "purpose": "any maskable"
+  }
+ ]
+}

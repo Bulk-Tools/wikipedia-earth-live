@@ -1,11 +1,12 @@
 {
   "name": "wikipedia-earth-observatory",
   "private": true,
-  "version": "0.1.0",
+  "version": "0.2.0",
   "scripts": {
     "test": "node tests/runtime-smoke.js",
-    "lint": "node scripts/lint-inline.js",
-    "qa": "npm test && npm run lint"
+    "lint": "node scripts/lint-assets.js",
+    "validate:streams": "node scripts/validate-streams.js",
+    "qa": "npm test && npm run lint && npm run validate:streams"
   },
   "devDependencies": {
     "eslint": "^9.39.1",

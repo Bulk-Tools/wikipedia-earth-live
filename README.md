@@ -162,3 +162,25 @@ stars/gradients/land dots.
 
 - Phase 4 informative/advanced: zero-typing topic chips + Surprise me, Why-it-matters 3-icon strip, Live Twin (English vs Urdu/German), knowledge-graph link chips, deep-time year slider, voice narration (speechSynthesis), provenance badge on every card. `assets/advanced.js` + `assets/advanced.css`.
 - Phase 5 coding check: smoke tests extended to advanced.js, duplicate-id check, voice sound-leak guard into Sleep mode, escaped untrusted API text, CSP already restricts connect/img/media to Wikimedia. Known limit: lint needs `npm install` (eslint) — CI installs it; local lint without install fails with module-not-found, not a code error.
+
+## Gemini audit quick wins (19 Dec 2026)
+
+- Cache-bust: every CSS/JS asset carries `?v=20261219-1`; Vercel serves
+  `/assets/*` immutable for a year, shell/`sw.js`/manifest `no-cache`.
+  Bump the version in `index.html` and `sw.js` together on each deploy.
+- Lint covers all 12 JS files (`assets/*`, `scripts/*`, `tests/*`, `sw.js`,
+  eslint config) via `scripts/lint-assets.js`; cross-file browser globals
+  are declared in `eslint.config.js` so `no-undef` stays meaningful.
+- Play/Sleep split: `assets/piano.js` (shared felt piano + helpers),
+  `assets/play.js` (Pulsekeeper), `assets/sleep.js` (Nocturne),
+  `assets/play-sleep.js` is now only the edit/mode coordinator.
+- `assets/streams.json`: machine-readable catalogue of the 22
+  licence-verified CC0/public-domain stems; `npm run validate:streams`
+  enforces licence, Commons source, no duplicates, sync with `MUSIC`
+  in `app.js`, and >=100 derivable endless mixes.
+- Repo hygiene: `package-lock.json` (CI uses `npm ci`, runs on `main`),
+  `LICENSE` (MIT code; content/music licences noted), `.gitignore`,
+  `robots.txt`, `sitemap.xml`, Open Graph/Twitter cards (`assets/og.svg`).
+- PWA: `manifest.webmanifest` + `sw.js` (versioned cache-first shell,
+  network-first page, offline fallback; live streams/audio never cached)
+  + SVG icon. Installable; sleep audio still needs a tap to start.

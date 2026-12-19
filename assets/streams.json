@@ -1,0 +1,149 @@
+{
+ "version": 1,
+ "verified": "2026-12-18",
+ "note": "Licence verified per file via Commons API extmetadata (CC0 or Public domain). 100 endless mixes = these stems x procedural layers, looping; no invented stream URLs. Keep in sync with MUSIC in assets/app.js; scripts/validate-streams.js enforces it.",
+ "categories": {
+  "piano": [
+   {
+    "title": "Chopin — Nocturne Op. 37 No. 1",
+    "licence": "CC0",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/6/6d/Chopin-_Nocturne_op._37_no._1.ogg",
+    "source": "https://commons.wikimedia.org/wiki/File:Chopin_-_Nocturne_op._37_no._1.ogg"
+   },
+   {
+    "title": "Chopin — Nocturne Op. 55 No. 1",
+    "licence": "CC0 · Luke Faulkner",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/2/2f/Chopin_-_Nocturne-op-55-no-1.ogg",
+    "source": "https://commons.wikimedia.org/wiki/File:Chopin_-_Nocturne-op-55-no-1.ogg"
+   },
+   {
+    "title": "Chopin — Nocturne Op. 55 No. 2",
+    "licence": "CC0",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/8/8f/Chopin_-_Nocturne-op-55-no-2.ogg",
+    "source": "https://commons.wikimedia.org/wiki/File:Chopin_-_Nocturne-op-55-no-2.ogg"
+   },
+   {
+    "title": "Debussy — Clair de Lune",
+    "licence": "Public domain",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/6/67/Clair_de_Lune_by_Claude_Debussy_%281905%2C_piano_solo%29.opus",
+    "source": "https://commons.wikimedia.org/wiki/File:Clair_de_Lune_by_Claude_Debussy_(1905,_piano_solo).opus"
+   },
+   {
+    "title": "Satie — Gymnopédie No. 1",
+    "licence": "CC0",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/b/b7/Gymnopedie_No._1..ogg",
+    "source": "https://commons.wikimedia.org/wiki/File:Gymnopedie_No._1..ogg"
+   },
+   {
+    "title": "Satie — Gymnopédie No. 3",
+    "licence": "CC0",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/c/ce/Gymnop%C3%A9die_no.3.ogg",
+    "source": "https://commons.wikimedia.org/wiki/File:Gymnopédie_no.3.ogg"
+   },
+   {
+    "title": "Beethoven — Moonlight Sonata (Allegretto)",
+    "licence": "Public domain",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/f/f5/Moonlight_Sonata_Allegretto.ogg",
+    "source": "https://commons.wikimedia.org/wiki/File:Moonlight_Sonata_Allegretto.ogg"
+   },
+   {
+    "title": "Bach — Prelude No. 1 in C major",
+    "licence": "CC0",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/a/ac/JS_Bach_-_Well_Tempered_Clavier_-_Prelude_in_Fugue_No.1_in_C_major.ogg",
+    "source": "https://commons.wikimedia.org/wiki/File:JS_Bach_-_Well_Tempered_Clavier_-_Prelude_in_Fugue_No.1_in_C_major.ogg"
+   },
+   {
+    "title": "Liszt — Consolation No. 3",
+    "licence": "Public domain",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/5/5f/Franz_Liszt_-_Consolation_3.ogg",
+    "source": "https://commons.wikimedia.org/wiki/File:Franz_Liszt_-_Consolation_3.ogg"
+   },
+   {
+    "title": "Schubert — Impromptu D 946 No. 3",
+    "licence": "CC0",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/a/ab/Franz_Schubert%2C_Impromptu_Opus_post._D_946_-_No._3_in_C_major_%28Allegro%29.ogg",
+    "source": "https://commons.wikimedia.org/wiki/File:Franz_Schubert,_Impromptu_Opus_post._D_946_-_No._3_in_C_major_(Allegro).ogg"
+   },
+   {
+    "title": "Brahms — Intermezzo Op. 118 No. 2",
+    "licence": "Public domain",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/7/7e/Johannes_Brahms_-_klavierstucke%2C_op._118_-_ii._intermezzo.ogg",
+    "source": "https://commons.wikimedia.org/wiki/File:Johannes_Brahms_-_klavierstucke,_op._118_-_ii._intermezzo.ogg"
+   }
+  ],
+  "night": [
+   {
+    "title": "Satie — Gymnopédie No. 1 (Robin Alciatore)",
+    "licence": "Public domain",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/9/90/Erik_Satie_-_gymnopedies_-_la_1_ere._lent_et_douloureux.ogg",
+    "source": "https://commons.wikimedia.org/wiki/File:Erik_Satie_-_gymnopedies_-_la_1_ere._lent_et_douloureux.ogg"
+   },
+   {
+    "title": "Chopin — Nocturne Op. 27 No. 1",
+    "licence": "Public domain",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/e/e0/Chopin_Nocturne_Op.27_No.1.oga",
+    "source": "https://commons.wikimedia.org/wiki/File:Chopin_Nocturne_Op.27_No.1.oga"
+   },
+   {
+    "title": "Beethoven — Moonlight Sonata",
+    "licence": "Public domain",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/3/34/Moonlight_Sonata_2.ogg",
+    "source": "https://commons.wikimedia.org/wiki/File:Moonlight_Sonata_2.ogg"
+   }
+  ],
+  "breeze": [
+   {
+    "title": "Forest ambience",
+    "licence": "Public domain",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/0/0a/20090610_0_ambience.ogg",
+    "source": "https://commons.wikimedia.org/wiki/File:20090610_0_ambience.ogg"
+   },
+   {
+    "title": "Hemlock stream in the forest",
+    "licence": "Public domain",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/3/32/Hemlock_stream.ogg",
+    "source": "https://commons.wikimedia.org/wiki/File:Hemlock_stream.ogg"
+   }
+  ],
+  "ocean": [
+   {
+    "title": "On a pebble beach",
+    "licence": "Public domain",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/7/73/On_a_pebble_beach.ogg",
+    "source": "https://commons.wikimedia.org/wiki/File:On_a_pebble_beach.ogg"
+   },
+   {
+    "title": "Flowing, pouring, trickling water",
+    "licence": "Public domain",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/4/4f/Water_flowing_pouring_trickling.ogg",
+    "source": "https://commons.wikimedia.org/wiki/File:Water_flowing_pouring_trickling.ogg"
+   }
+  ],
+  "rain": [
+   {
+    "title": "Rain",
+    "licence": "Public domain",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/0/0e/Rain_%281%29.ogg",
+    "source": "https://commons.wikimedia.org/wiki/File:Rain_(1).ogg"
+   },
+   {
+    "title": "Rain against the window",
+    "licence": "Public domain",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/4/41/Rain_against_the_window.ogg",
+    "source": "https://commons.wikimedia.org/wiki/File:Rain_against_the_window.ogg"
+   },
+   {
+    "title": "Rain and thunder",
+    "licence": "Public domain",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/4/42/Rain_and_thunder.ogg",
+    "source": "https://commons.wikimedia.org/wiki/File:Rain_and_thunder.ogg"
+   },
+   {
+    "title": "Rain on a veranda",
+    "licence": "Public domain",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/7/7c/Rain_on_a_veranda_and_t.ogg",
+    "source": "https://commons.wikimedia.org/wiki/File:Rain_on_a_veranda_and_t.ogg"
+   }
+  ]
+ }
+}
