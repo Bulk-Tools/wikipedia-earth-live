@@ -1,17 +1,14 @@
 import { readFile } from "node:fs/promises";
 import { ESLint } from "eslint";
-
-const html = await readFile(new URL("../index.html", import.meta.url), "utf8");
-const start = html.indexOf("<script>") + "<script>".length;
-const end = html.indexOf("</script>", start);
-if (start < 8 || end <= start) throw new Error("Could not locate application script in index.html");
-
 const eslint = new ESLint({ overrideConfigFile: "eslint.config.js" });
-const results = await eslint.lintText(html.slice(start, end), { filePath: "src/app.js" });
-const formatter = await eslint.loadFormatter("stylish");
-const report = formatter.format(results);
-if (report) process.stdout.write(report);
-const errors = results.reduce((sum, result) => sum + result.errorCount, 0);
-const warnings = results.reduce((sum, result) => sum + result.warningCount, 0);
-console.log(`Inline application lint: ${errors} errors, ${warnings} warnings`);
+let errors = 0, warnings = 0;
+for (const f of ["assets/app.js", "assets/modes.js"]) {
+  const code = await readFile(new URL("../" + f, import.meta.url), "utf8");
+  const results = await eslint.lintText(code, { filePath: f });
+  const report = await eslint.loadFormatter("stylish").then(x => x.format(results));
+  if (report) process.stdout.write(report);
+  errors += results.reduce((a, r) => a + r.errorCount, 0);
+  warnings += results.reduce((a, r) => a + r.warningCount, 0);
+}
+console.log(`Asset lint: ${errors} errors, ${warnings} warnings`);
 if (errors) process.exitCode = 1;
