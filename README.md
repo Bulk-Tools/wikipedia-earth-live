@@ -178,7 +178,8 @@ stars/gradients/land dots.
   licence-verified CC0/public-domain stems; `npm run validate:streams`
   enforces licence, Commons source, no duplicates, sync with `MUSIC`
   in `app.js`, and >=100 derivable endless mixes.
-- Repo hygiene: `package-lock.json` (CI uses `npm ci`, runs on `main`),
+- Repo hygiene: `package-lock.json` (local/CI `npm ci`; workflow file update to run on
+  `main` is pending — GitHub App lacks workflows permission, local commit has it),
   `LICENSE` (MIT code; content/music licences noted), `.gitignore`,
   `robots.txt`, `sitemap.xml`, Open Graph/Twitter cards (`assets/og.svg`).
 - PWA: `manifest.webmanifest` + `sw.js` (versioned cache-first shell,
