@@ -156,3 +156,9 @@ stars/gradients/land dots.
 - 100 endless mixes: licence-verified CC0/public-domain Commons stems from
   the existing music library combined with procedural layers, looping
   forever (10-20h). No unverified stream URLs.
+
+
+## Phase 4+5 (19 Dec 2026)
+
+- Phase 4 informative/advanced: zero-typing topic chips + Surprise me, Why-it-matters 3-icon strip, Live Twin (English vs Urdu/German), knowledge-graph link chips, deep-time year slider, voice narration (speechSynthesis), provenance badge on every card. `assets/advanced.js` + `assets/advanced.css`.
+- Phase 5 coding check: smoke tests extended to advanced.js, duplicate-id check, voice sound-leak guard into Sleep mode, escaped untrusted API text, CSP already restricts connect/img/media to Wikimedia. Known limit: lint needs `npm install` (eslint) — CI installs it; local lint without install fails with module-not-found, not a code error.

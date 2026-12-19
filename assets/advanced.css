@@ -1,0 +1,9 @@
+/* Phase 4 advanced panel */
+.advCard{margin-top:12px}
+.whyStrip{display:grid;gap:6px;margin:8px 0}
+.whyStrip span{background:rgba(127,227,207,.08);border:1px solid rgba(127,227,207,.25);border-radius:12px;padding:8px 10px;font-size:14px}
+.advThumb{max-width:220px;width:100%;border-radius:14px;margin:6px 0}
+.provBadge{display:inline-block;font-size:12px;opacity:.85;border:1px solid rgba(150,210,218,.4);border-radius:999px;padding:3px 9px;margin:4px 0}
+.twinGrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.twinCol{border:1px solid rgba(150,210,218,.25);border-radius:14px;padding:10px}
+@media(max-width:640px){.twinGrid{grid-template-columns:1fr}}
